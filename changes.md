@@ -2134,6 +2134,7 @@
 - added type `RecurringPaymentSetRecurringOrderUpdateAction`
 - added type `RecurringPaymentUpdateAction`
 - added type `RecurringPaymentUpdateActions`
+- added type `CartInvalidStateError`
 - added type `ConnectorError`
 - added type `ErrorLoadingAllPaymentIntegrations`
 - added type `ExpressContainerNotFound`
