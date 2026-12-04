@@ -11,6 +11,7 @@ namespace Commercetools\Api\Test\Client\Resource;
 use Commercetools\Api\Client\ApiRequestBuilder;
 use Commercetools\Api\Client\Resource\ResourceByProjectKeyExtensionsByID;
 use Commercetools\Api\Client\Resource\ResourceByProjectKeyExtensionsKeyByKey;
+use Commercetools\Api\Client\Resource\ResourceByProjectKeyExtensionsValidate;
 use Commercetools\Base\JsonObject;
 use Commercetools\Client\ApiRequest;
 use Commercetools\Exception\ApiClientException;
@@ -216,6 +217,17 @@ class ResourceByProjectKeyExtensionsTest extends TestCase
     public function getResources()
     {
         return [
+            'ResourceByProjectKeyExtensionsValidate' => [
+                function (ApiRequestBuilder $builder): ResourceByProjectKeyExtensionsValidate {
+                    return $builder
+                        ->withProjectKey("test_projectKey")
+                        ->extensions()
+                        ->validate();
+                },
+                ResourceByProjectKeyExtensionsValidate::class,
+                ['projectKey' => 'test_projectKey'],
+                '/{projectKey}/extensions/validate'
+            ],
             'ResourceByProjectKeyExtensionsKeyByKey' => [
                 function (ApiRequestBuilder $builder): ResourceByProjectKeyExtensionsKeyByKey {
                     return $builder
