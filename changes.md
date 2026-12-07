@@ -929,8 +929,14 @@
 - added enum `variant` to type `CustomFieldReferenceValue`
 - added enum `payment-method` to type `ResourceTypeId`
 - added enum `payment-method-info` to type `ResourceTypeId`
-- added enum `reservation` to type `ResourceTypeId`
 - added enum `recurring-order` to type `ResourceTypeId`
+</details>
+
+
+<details>
+<summary>Removed Enum(s)</summary>
+
+- :warning: removed enum `product-tailoring` from type `ResourceTypeId`
 </details>
 
 
