@@ -1248,6 +1248,7 @@
 - added property `expiresAt` to type `ImportContainer`
 - added property `retentionPolicy` to type `ImportContainerDraft`
 - added property `partiallyImported` to type `OperationStates`
+- added property `stores` to type `CategoryImport`
 - added property `reservationExpirationInMinutes` to type `InventoryImport`
 - added property `attributes` to type `ProductDraftImport`
 - added property `/^[a-zA-Z]{2,3}(?:-[a-zA-Z]{4})?(?:-(?:[a-zA-Z]{2}|\d{3}))?$/` to type `SearchKeywords`
