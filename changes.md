@@ -808,6 +808,8 @@
 - added property `recurrenceInfo` to type `StagedOrderAddLineItemAction`
 - added property `taxedPrice` to type `CustomLineItemImportDraft`
 - added property `taxedPrice` to type `LineItemImportDraft`
+- added property `priceMode` to type `LineItemImportDraft`
+- added property `totalPrice` to type `LineItemImportDraft`
 - added property `priceRoundingMode` to type `Order`
 - added property `directDiscountsIgnoreCartDiscounts` to type `Order`
 - added property `recurringOrder` to type `Order`

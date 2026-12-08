@@ -16,6 +16,8 @@ use Commercetools\Api\Models\Channel\ChannelResourceIdentifier;
 use Commercetools\Api\Models\Channel\ChannelResourceIdentifierModel;
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\LocalizedStringModel;
+use Commercetools\Api\Models\Common\Money;
+use Commercetools\Api\Models\Common\MoneyModel;
 use Commercetools\Api\Models\Common\PriceDraft;
 use Commercetools\Api\Models\Common\PriceDraftModel;
 use Commercetools\Api\Models\TaxCategory\TaxRate;
@@ -83,6 +85,18 @@ final class LineItemImportDraftModel extends JsonObjectModel implements LineItem
 
     /**
      *
+     * @var ?string
+     */
+    protected $priceMode;
+
+    /**
+     *
+     * @var ?Money
+     */
+    protected $totalPrice;
+
+    /**
+     *
      * @var ?ChannelResourceIdentifier
      */
     protected $distributionChannel;
@@ -130,6 +144,8 @@ final class LineItemImportDraftModel extends JsonObjectModel implements LineItem
         ?PriceDraft $price = null,
         ?TaxRate $taxRate = null,
         ?TaxedPriceDraft $taxedPrice = null,
+        ?string $priceMode = null,
+        ?Money $totalPrice = null,
         ?ChannelResourceIdentifier $distributionChannel = null,
         ?ChannelResourceIdentifier $supplyChannel = null,
         ?string $inventoryMode = null,
@@ -145,6 +161,8 @@ final class LineItemImportDraftModel extends JsonObjectModel implements LineItem
         $this->price = $price;
         $this->taxRate = $taxRate;
         $this->taxedPrice = $taxedPrice;
+        $this->priceMode = $priceMode;
+        $this->totalPrice = $totalPrice;
         $this->distributionChannel = $distributionChannel;
         $this->supplyChannel = $supplyChannel;
         $this->inventoryMode = $inventoryMode;
@@ -318,6 +336,50 @@ final class LineItemImportDraftModel extends JsonObjectModel implements LineItem
         }
 
         return $this->taxedPrice;
+    }
+
+    /**
+     * <p>Indicates how the price of the resulting <a href="ctp:api:type:LineItem">LineItem</a> is set.</p>
+     * <p>If <code>priceMode</code> is <code>ExternalTotal</code> and <code>totalPrice</code> is not set, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     * <p>If <code>priceMode</code> is <code>ExternalTotal</code> and the <code>taxCalculationMode</code> of the <a href="ctp:api:type:OrderImportDraft">OrderImportDraft</a> is <code>UnitPriceLevel</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getPriceMode()
+    {
+        if (is_null($this->priceMode)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_PRICE_MODE);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->priceMode = (string) $data;
+        }
+
+        return $this->priceMode;
+    }
+
+    /**
+     * <p>Total price of the Line Item. Required if <code>priceMode</code> is <code>ExternalTotal</code>. Must have the same currency as the other prices in the Order.</p>
+     * <p>If set and <code>priceMode</code> is not <code>ExternalTotal</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+     *
+     * @return null|Money
+     */
+    public function getTotalPrice()
+    {
+        if (is_null($this->totalPrice)) {
+            /** @psalm-var stdClass|array<string, mixed>|null $data */
+            $data = $this->raw(self::FIELD_TOTAL_PRICE);
+            if (is_null($data)) {
+                return null;
+            }
+
+            $this->totalPrice = MoneyModel::of($data);
+        }
+
+        return $this->totalPrice;
     }
 
     /**
@@ -511,6 +573,22 @@ final class LineItemImportDraftModel extends JsonObjectModel implements LineItem
     public function setTaxedPrice(?TaxedPriceDraft $taxedPrice): void
     {
         $this->taxedPrice = $taxedPrice;
+    }
+
+    /**
+     * @param ?string $priceMode
+     */
+    public function setPriceMode(?string $priceMode): void
+    {
+        $this->priceMode = $priceMode;
+    }
+
+    /**
+     * @param ?Money $totalPrice
+     */
+    public function setTotalPrice(?Money $totalPrice): void
+    {
+        $this->totalPrice = $totalPrice;
     }
 
     /**
