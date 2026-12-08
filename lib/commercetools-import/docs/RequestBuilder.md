@@ -66,6 +66,9 @@ $request = $builder
 
 Creates an Import Request for Discount Codes.
 
+Import with the `manage_discount_codes:{projectKey}:{storeKey}` scope to [store-scope the Discount Code](/import-export/hosts-and-authorization#store-scoped-discount-code-imports).
+
+
 ### Example
 ```php
 use Commercetools\Import\Client\ImportRequestBuilder;

@@ -152,6 +152,7 @@ final class DiscountCodeImportBuilder implements Builder
 
     /**
      * <p>Maps to <code>DiscountCode.cartDiscounts</code>. If the referenced <a href="ctp:api:type:CartDiscount">CartDiscounts</a> do not exist, the <code>state</code> of the <a href="ctp:import:type:ImportOperation">ImportOperation</a> will be set to <code>unresolved</code> until the referenced CartDiscounts are created.</p>
+     * <p>With a Store-scoped API Client, a DiscountCode is only imported if the referenced CartDiscounts belong to the API Client's Stores. For more information, see <a href="/import-export/hosts-and-authorization#store-scoped-discount-code-imports">Store-scoped Discount Code imports</a>.</p>
      *
 
      * @return null|CartDiscountKeyReferenceCollection
