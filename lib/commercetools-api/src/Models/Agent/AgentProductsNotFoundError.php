@@ -14,6 +14,8 @@ use Commercetools\Base\JsonObject;
 
 interface AgentProductsNotFoundError extends ErrorObject
 {
+    public const FIELD_UNRESOLVED_PRODUCTS = 'unresolvedProducts';
+
     /**
 
      * @return null|string
@@ -29,7 +31,20 @@ interface AgentProductsNotFoundError extends ErrorObject
     public function getMessage();
 
     /**
+     * <p>Products that Intake could not match or skipped, with their identifiers. Empty if the source list had no lines.</p>
+     *
+
+     * @return null|AgentUnresolvedProductCollection
+     */
+    public function getUnresolvedProducts();
+
+    /**
      * @param ?string $message
      */
     public function setMessage(?string $message): void;
+
+    /**
+     * @param ?AgentUnresolvedProductCollection $unresolvedProducts
+     */
+    public function setUnresolvedProducts(?AgentUnresolvedProductCollection $unresolvedProducts): void;
 }

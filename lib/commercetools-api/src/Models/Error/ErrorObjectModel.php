@@ -34,6 +34,8 @@ use Commercetools\Api\Models\Agent\AgentOutOfScopeError;
 use Commercetools\Api\Models\Agent\AgentOutOfScopeErrorModel;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledError;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledErrorModel;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableError;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableErrorModel;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundError;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundErrorModel;
 use Commercetools\Api\Models\Agent\AgentQuoteRequestCreationFailedError;
@@ -160,6 +162,7 @@ final class ErrorObjectModel extends JsonObjectModel implements ErrorObject
        'ProductAssignmentMissing' => ProductAssignmentMissingErrorModel::class,
        'ProductPresentWithDifferentVariantSelection' => ProductPresentWithDifferentVariantSelectionErrorModel::class,
        'ProductSearchNotEnabled' => AgentProductSearchNotEnabledErrorModel::class,
+       'ProductsNotAvailable' => AgentProductsNotAvailableErrorModel::class,
        'ProductsNotFound' => AgentProductsNotFoundErrorModel::class,
        'ProjectNotConfiguredForLanguages' => ProjectNotConfiguredForLanguagesErrorModel::class,
        'QueryComplexityLimitExceeded' => QueryComplexityLimitExceededErrorModel::class,

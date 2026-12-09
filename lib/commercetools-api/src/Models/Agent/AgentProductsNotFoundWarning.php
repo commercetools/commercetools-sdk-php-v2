@@ -14,7 +14,7 @@ use Commercetools\Base\JsonObject;
 
 interface AgentProductsNotFoundWarning extends WarningObject
 {
-    public const FIELD_PRODUCTS = 'products';
+    public const FIELD_UNRESOLVED_PRODUCTS = 'unresolvedProducts';
 
     /**
 
@@ -31,12 +31,12 @@ interface AgentProductsNotFoundWarning extends WarningObject
     public function getMessage();
 
     /**
-     * <p>Identifiers of the Products that could not be matched to the catalog or are unavailable in the bound Store, as they appeared in the input.</p>
+     * <p>Products that Intake could not match or skipped, with their identifiers. Doesn't include Products that are not available in the bound Store. Empty if the warning is returned only for unavailable Products.</p>
      *
 
-     * @return null|array
+     * @return null|AgentUnresolvedProductCollection
      */
-    public function getProducts();
+    public function getUnresolvedProducts();
 
     /**
      * @param ?string $message
@@ -44,7 +44,7 @@ interface AgentProductsNotFoundWarning extends WarningObject
     public function setMessage(?string $message): void;
 
     /**
-     * @param ?array $products
+     * @param ?AgentUnresolvedProductCollection $unresolvedProducts
      */
-    public function setProducts(?array $products): void;
+    public function setUnresolvedProducts(?AgentUnresolvedProductCollection $unresolvedProducts): void;
 }
