@@ -55,6 +55,9 @@ final class DiscountedPriceModel extends JsonObjectModel implements DiscountedPr
      * <li>
      * <p>When an <a href="ctp:api:type:ProductDiscountValueAbsolute">absolute Product Discount</a> exceeds the price of the Product Variant, the resulting discounted price is set to <code>0</code>.</p>
      * </li>
+     * <li>
+     * <p>When a <a href="ctp:api:type:ProductDiscountValueFixed">fixed Product Discount</a> applies, the discounted price is set to the fixed value of the matching currency.</p>
+     * </li>
      * </ul>
      *
      *
