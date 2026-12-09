@@ -36,6 +36,8 @@ final class ProductDiscountUpdateActionModel extends JsonObjectModel implements 
        'changePredicate' => ProductDiscountChangePredicateActionModel::class,
        'changeSortOrder' => ProductDiscountChangeSortOrderActionModel::class,
        'changeValue' => ProductDiscountChangeValueActionModel::class,
+       'setCustomField' => ProductDiscountSetCustomFieldActionModel::class,
+       'setCustomType' => ProductDiscountSetCustomTypeActionModel::class,
        'setDescription' => ProductDiscountSetDescriptionActionModel::class,
        'setKey' => ProductDiscountSetKeyActionModel::class,
        'setValidFrom' => ProductDiscountSetValidFromActionModel::class,

@@ -10,6 +10,8 @@ namespace Commercetools\Api\Models\ProductDiscount;
 
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\LocalizedStringModel;
+use Commercetools\Api\Models\Type\CustomFieldsDraft;
+use Commercetools\Api\Models\Type\CustomFieldsDraftModel;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
 use Commercetools\Base\JsonObjectModel;
@@ -76,6 +78,12 @@ final class ProductDiscountDraftModel extends JsonObjectModel implements Product
      */
     protected $validUntil;
 
+    /**
+     *
+     * @var ?CustomFieldsDraft
+     */
+    protected $custom;
+
 
     /**
      * @psalm-suppress MissingParamType
@@ -89,7 +97,8 @@ final class ProductDiscountDraftModel extends JsonObjectModel implements Product
         ?string $sortOrder = null,
         ?bool $isActive = null,
         ?DateTimeImmutable $validFrom = null,
-        ?DateTimeImmutable $validUntil = null
+        ?DateTimeImmutable $validUntil = null,
+        ?CustomFieldsDraft $custom = null
     ) {
         $this->name = $name;
         $this->key = $key;
@@ -100,6 +109,7 @@ final class ProductDiscountDraftModel extends JsonObjectModel implements Product
         $this->isActive = $isActive;
         $this->validFrom = $validFrom;
         $this->validUntil = $validUntil;
+        $this->custom = $custom;
     }
 
     /**
@@ -297,6 +307,27 @@ final class ProductDiscountDraftModel extends JsonObjectModel implements Product
         return $this->validUntil;
     }
 
+    /**
+     * <p>Custom Fields for the ProductDiscount.</p>
+     *
+     *
+     * @return null|CustomFieldsDraft
+     */
+    public function getCustom()
+    {
+        if (is_null($this->custom)) {
+            /** @psalm-var stdClass|array<string, mixed>|null $data */
+            $data = $this->raw(self::FIELD_CUSTOM);
+            if (is_null($data)) {
+                return null;
+            }
+
+            $this->custom = CustomFieldsDraftModel::of($data);
+        }
+
+        return $this->custom;
+    }
+
 
     /**
      * @param ?LocalizedString $name
@@ -368,6 +399,14 @@ final class ProductDiscountDraftModel extends JsonObjectModel implements Product
     public function setValidUntil(?DateTimeImmutable $validUntil): void
     {
         $this->validUntil = $validUntil;
+    }
+
+    /**
+     * @param ?CustomFieldsDraft $custom
+     */
+    public function setCustom(?CustomFieldsDraft $custom): void
+    {
+        $this->custom = $custom;
     }
 
 

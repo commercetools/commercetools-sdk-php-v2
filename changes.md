@@ -485,6 +485,8 @@
 - added type `PaymentSetMethodInfoInterfaceAccountAction`
 - added type `PaymentSetMethodInfoTokenAction`
 - added type `PaymentSetTransactionInterfaceIdAction`
+- added type `ProductDiscountSetCustomFieldAction`
+- added type `ProductDiscountSetCustomTypeAction`
 - added type `ProductSearchFacetResultStats`
 - added type `ProductSearchFacetStatsExpression`
 - added type `ProductSearchFacetStatsValue`
@@ -821,6 +823,8 @@
 - added property `custom` to type `PaymentMethodInfo`
 - added property `interfaceId` to type `Transaction`
 - added property `interfaceId` to type `TransactionDraft`
+- added property `custom` to type `ProductDiscount`
+- added property `custom` to type `ProductDiscountDraft`
 - added property `priceCustomerGroupAssignments` to type `ProductSearchProjectionParams`
 - added property `attributes` to type `ProductTailoringData`
 - added property `attributes` to type `ProductTailoringDraft`
@@ -931,6 +935,7 @@
 - added enum `variant` to type `CustomFieldReferenceValue`
 - added enum `payment-method` to type `ResourceTypeId`
 - added enum `payment-method-info` to type `ResourceTypeId`
+- added enum `product-discount` to type `ResourceTypeId`
 - added enum `recurring-order` to type `ResourceTypeId`
 </details>
 
