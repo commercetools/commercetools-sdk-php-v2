@@ -10,6 +10,8 @@ namespace Commercetools\Api\Models\ProductDiscount;
 
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\LocalizedStringBuilder;
+use Commercetools\Api\Models\Type\CustomFieldsDraft;
+use Commercetools\Api\Models\Type\CustomFieldsDraftBuilder;
 use Commercetools\Base\Builder;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
@@ -76,6 +78,12 @@ final class ProductDiscountDraftBuilder implements Builder
      * @var ?DateTimeImmutable
      */
     private $validUntil;
+
+    /**
+
+     * @var null|CustomFieldsDraft|CustomFieldsDraftBuilder
+     */
+    private $custom;
 
     /**
      * <p>Name of the ProductDiscount.</p>
@@ -181,6 +189,17 @@ final class ProductDiscountDraftBuilder implements Builder
     }
 
     /**
+     * <p>Custom Fields for the ProductDiscount.</p>
+     *
+
+     * @return null|CustomFieldsDraft
+     */
+    public function getCustom()
+    {
+        return $this->custom instanceof CustomFieldsDraftBuilder ? $this->custom->build() : $this->custom;
+    }
+
+    /**
      * @param ?LocalizedString $name
      * @return $this
      */
@@ -280,6 +299,17 @@ final class ProductDiscountDraftBuilder implements Builder
     }
 
     /**
+     * @param ?CustomFieldsDraft $custom
+     * @return $this
+     */
+    public function withCustom(?CustomFieldsDraft $custom)
+    {
+        $this->custom = $custom;
+
+        return $this;
+    }
+
+    /**
      * @deprecated use withName() instead
      * @return $this
      */
@@ -312,6 +342,17 @@ final class ProductDiscountDraftBuilder implements Builder
         return $this;
     }
 
+    /**
+     * @deprecated use withCustom() instead
+     * @return $this
+     */
+    public function withCustomBuilder(?CustomFieldsDraftBuilder $custom)
+    {
+        $this->custom = $custom;
+
+        return $this;
+    }
+
     public function build(): ProductDiscountDraft
     {
         return new ProductDiscountDraftModel(
@@ -323,7 +364,8 @@ final class ProductDiscountDraftBuilder implements Builder
             $this->sortOrder,
             $this->isActive,
             $this->validFrom,
-            $this->validUntil
+            $this->validUntil,
+            $this->custom instanceof CustomFieldsDraftBuilder ? $this->custom->build() : $this->custom
         );
     }
 

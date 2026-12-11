@@ -49,13 +49,13 @@ $request = $builder
 ```
 ## `withProjectKey("projectKey")->agents()->intake()->v1()->responses()->post(null)`
 
-Turns a natural-language prompt, optionally with supporting files, into a created [Cart](ctp:api:type:Cart), [QuoteRequest](ctp:api:type:QuoteRequest), or [ShoppingList](ctp:api:type:ShoppingList), returned in commercetools REST representation. A Cart or QuoteRequest can also be created from an existing Shopping List referenced in `shoppingList`. The entity to create is set by `outputType` and is never inferred from the input.
+Turns a natural-language prompt, optionally with a supporting file, into a created [Cart](ctp:api:type:Cart), [QuoteRequest](ctp:api:type:QuoteRequest), or [ShoppingList](ctp:api:type:ShoppingList), returned in commercetools REST representation. A Cart or QuoteRequest can also be created from an existing Shopping List referenced in `shoppingList`. The entity to create is set by `outputType` and is never inferred from the input.
 
 A [ShoppingList](ctp:api:type:ShoppingList) additionally requires a name for the list in the input. Intake never invents one. Unlike a Cart or Quote Request, a Shopping List does not require a country.
 
 Non-fatal issues, such as requested Products that could not be matched to the catalog or a file that failed to parse, are reported as `warnings` alongside a successful `201` response rather than failing the request.
 
-Accepts either an `application/json` body or a `multipart/form-data` request. An `application/json` body requires `prompt` unless it sets `shoppingList`. A `multipart/form-data` request requires `prompt`, an uploaded file, or `shoppingList`. A request that sets `shoppingList` doesn't need `prompt` and can't include files. See [Multipart form data](/api/projects/intake#multipart-form-data) for the file upload format.
+Accepts either an `application/json` body or a `multipart/form-data` request. An `application/json` body requires `prompt` unless it sets `shoppingList`. A `multipart/form-data` request requires `prompt`, an uploaded file, or `shoppingList`. A request that sets `shoppingList` doesn't need `prompt` and can't include a file. See [Multipart form data](/api/projects/intake#multipart-form-data) for the file upload format.
 
 If Intake is not enabled for the Project, a [FeatureDisabled](ctp:api:type:AgentFeatureDisabledError) error is returned.
 
@@ -2835,6 +2835,7 @@ $request = $builder
 
 If an object with the given container/key exists, the object will be replaced with the new value and the version is incremented.
 If the request contains a version and an object with the given container/key, then the version must match the version of the existing object. Concurrent updates to the same Custom Object returns a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error even if the version is not provided.
+If the new value equals the stored value, the object and its version stay unchanged, and no change notification is sent.
 
 Fields within `value` that have `null` values **are not saved**.
 
@@ -3916,6 +3917,28 @@ $request = $builder
                 ->extensions()
                 ->withKey("key")
                 ->delete();
+```
+## `withProjectKey("projectKey")->extensions()->validate()->post(null)`
+
+Checks an [ExtensionDraft](ctp:api:type:ExtensionDraft) without creating an [Extension](ctp:api:type:Extension). Returns a `200` status if the draft is valid, or the same `400` errors as [Create Extension](ctp:api:endpoint:/{projectKey}/extensions:POST) otherwise.
+
+Checks that depend on the Extensions already in the Project are skipped, so a draft that passes can still be rejected by Create Extension:
+
+- the maximum number of Extensions in a Project
+- uniqueness of the `key`
+- that the Extensions in `dependencies` exist and are triggered by the same resource types and actions, and the depth and cycles of the resulting chain
+
+
+### Example
+```php
+use Commercetools\Api\Client\ApiRequestBuilder;
+
+$builder =  new ApiRequestBuilder();
+$request = $builder
+                ->withProjectKey("projectKey")
+                ->extensions()
+                ->validate()
+                ->post(null);
 ```
 ## `withProjectKey("projectKey")->graphql()->post(null)`
 
@@ -11265,6 +11288,7 @@ $request = $builder
 
 If indexing is in progress or if Product Search is inactive, an [ObjectNotFound](ctp:api:type:ObjectNotFoundError) error is returned.
 If inactive, you can [reactivate](/api/storefront-search-apis-overview#activate-the-product-search-api) it.
+If the request uses a Search feature that is not enabled for the Project, a [SearchFeatureNotEnabled](ctp:api:type:SearchFeatureNotEnabledError) error is returned.
 
 
 ### Example

@@ -33,6 +33,7 @@ final class ProductDiscountValueModel extends JsonObjectModel implements Product
     private static $discriminatorClasses = [
        'absolute' => ProductDiscountValueAbsoluteModel::class,
        'external' => ProductDiscountValueExternalModel::class,
+       'fixed' => ProductDiscountValueFixedModel::class,
        'relative' => ProductDiscountValueRelativeModel::class,
     ];
 

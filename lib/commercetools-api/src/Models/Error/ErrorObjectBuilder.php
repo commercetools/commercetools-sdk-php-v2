@@ -34,6 +34,8 @@ use Commercetools\Api\Models\Agent\AgentOutOfScopeError;
 use Commercetools\Api\Models\Agent\AgentOutOfScopeErrorBuilder;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledError;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledErrorBuilder;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableError;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableErrorBuilder;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundError;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundErrorBuilder;
 use Commercetools\Api\Models\Agent\AgentQuoteRequestCreationFailedError;

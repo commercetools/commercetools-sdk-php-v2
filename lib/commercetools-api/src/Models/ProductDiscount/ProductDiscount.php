@@ -13,6 +13,7 @@ use Commercetools\Api\Models\Common\CreatedBy;
 use Commercetools\Api\Models\Common\LastModifiedBy;
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\ReferenceCollection;
+use Commercetools\Api\Models\Type\CustomFields;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
 use DateTimeImmutable;
@@ -31,6 +32,7 @@ interface ProductDiscount extends BaseResource
     public const FIELD_REFERENCES = 'references';
     public const FIELD_VALID_FROM = 'validFrom';
     public const FIELD_VALID_UNTIL = 'validUntil';
+    public const FIELD_CUSTOM = 'custom';
 
     /**
      * <p>Unique identifier of the ProductDiscount.</p>
@@ -165,6 +167,14 @@ interface ProductDiscount extends BaseResource
     public function getValidUntil();
 
     /**
+     * <p>Custom Fields of the ProductDiscount.</p>
+     *
+
+     * @return null|CustomFields
+     */
+    public function getCustom();
+
+    /**
      * @param ?string $id
      */
     public function setId(?string $id): void;
@@ -243,4 +253,9 @@ interface ProductDiscount extends BaseResource
      * @param ?DateTimeImmutable $validUntil
      */
     public function setValidUntil(?DateTimeImmutable $validUntil): void;
+
+    /**
+     * @param ?CustomFields $custom
+     */
+    public function setCustom(?CustomFields $custom): void;
 }

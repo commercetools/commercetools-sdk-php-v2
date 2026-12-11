@@ -17,6 +17,8 @@ use Commercetools\Api\Models\Common\LastModifiedByModel;
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\LocalizedStringModel;
 use Commercetools\Api\Models\Common\ReferenceCollection;
+use Commercetools\Api\Models\Type\CustomFields;
+use Commercetools\Api\Models\Type\CustomFieldsModel;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
 use Commercetools\Base\JsonObjectModel;
@@ -125,6 +127,12 @@ final class ProductDiscountModel extends JsonObjectModel implements ProductDisco
      */
     protected $validUntil;
 
+    /**
+     *
+     * @var ?CustomFields
+     */
+    protected $custom;
+
 
     /**
      * @psalm-suppress MissingParamType
@@ -145,7 +153,8 @@ final class ProductDiscountModel extends JsonObjectModel implements ProductDisco
         ?bool $isActive = null,
         ?ReferenceCollection $references = null,
         ?DateTimeImmutable $validFrom = null,
-        ?DateTimeImmutable $validUntil = null
+        ?DateTimeImmutable $validUntil = null,
+        ?CustomFields $custom = null
     ) {
         $this->id = $id;
         $this->version = $version;
@@ -163,6 +172,7 @@ final class ProductDiscountModel extends JsonObjectModel implements ProductDisco
         $this->references = $references;
         $this->validFrom = $validFrom;
         $this->validUntil = $validUntil;
+        $this->custom = $custom;
     }
 
     /**
@@ -510,6 +520,27 @@ final class ProductDiscountModel extends JsonObjectModel implements ProductDisco
         return $this->validUntil;
     }
 
+    /**
+     * <p>Custom Fields of the ProductDiscount.</p>
+     *
+     *
+     * @return null|CustomFields
+     */
+    public function getCustom()
+    {
+        if (is_null($this->custom)) {
+            /** @psalm-var stdClass|array<string, mixed>|null $data */
+            $data = $this->raw(self::FIELD_CUSTOM);
+            if (is_null($data)) {
+                return null;
+            }
+
+            $this->custom = CustomFieldsModel::of($data);
+        }
+
+        return $this->custom;
+    }
+
 
     /**
      * @param ?string $id
@@ -637,6 +668,14 @@ final class ProductDiscountModel extends JsonObjectModel implements ProductDisco
     public function setValidUntil(?DateTimeImmutable $validUntil): void
     {
         $this->validUntil = $validUntil;
+    }
+
+    /**
+     * @param ?CustomFields $custom
+     */
+    public function setCustom(?CustomFields $custom): void
+    {
+        $this->custom = $custom;
     }
 
 
