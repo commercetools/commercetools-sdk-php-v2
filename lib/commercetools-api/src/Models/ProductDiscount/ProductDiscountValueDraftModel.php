@@ -33,6 +33,7 @@ final class ProductDiscountValueDraftModel extends JsonObjectModel implements Pr
     private static $discriminatorClasses = [
        'absolute' => ProductDiscountValueAbsoluteDraftModel::class,
        'external' => ProductDiscountValueExternalDraftModel::class,
+       'fixed' => ProductDiscountValueFixedDraftModel::class,
        'relative' => ProductDiscountValueRelativeDraftModel::class,
     ];
 

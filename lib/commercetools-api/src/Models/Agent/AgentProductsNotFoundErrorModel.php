@@ -34,15 +34,23 @@ final class AgentProductsNotFoundErrorModel extends JsonObjectModel implements A
      */
     protected $message;
 
+    /**
+     *
+     * @var ?AgentUnresolvedProductCollection
+     */
+    protected $unresolvedProducts;
+
 
     /**
      * @psalm-suppress MissingParamType
      */
     public function __construct(
         ?string $message = null,
+        ?AgentUnresolvedProductCollection $unresolvedProducts = null,
         ?string $code = null
     ) {
         $this->message = $message;
+        $this->unresolvedProducts = $unresolvedProducts;
         $this->code = $code ?? self::DISCRIMINATOR_VALUE;
     }
 
@@ -84,6 +92,26 @@ final class AgentProductsNotFoundErrorModel extends JsonObjectModel implements A
         return $this->message;
     }
 
+    /**
+     * <p>Products that Intake could not match or skipped, with their identifiers. Empty if the source list had no lines.</p>
+     *
+     *
+     * @return null|AgentUnresolvedProductCollection
+     */
+    public function getUnresolvedProducts()
+    {
+        if (is_null($this->unresolvedProducts)) {
+            /** @psalm-var ?list<stdClass> $data */
+            $data = $this->raw(self::FIELD_UNRESOLVED_PRODUCTS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->unresolvedProducts = AgentUnresolvedProductCollection::fromArray($data);
+        }
+
+        return $this->unresolvedProducts;
+    }
+
 
     /**
      * @param ?string $message
@@ -91,6 +119,14 @@ final class AgentProductsNotFoundErrorModel extends JsonObjectModel implements A
     public function setMessage(?string $message): void
     {
         $this->message = $message;
+    }
+
+    /**
+     * @param ?AgentUnresolvedProductCollection $unresolvedProducts
+     */
+    public function setUnresolvedProducts(?AgentUnresolvedProductCollection $unresolvedProducts): void
+    {
+        $this->unresolvedProducts = $unresolvedProducts;
     }
 
     /**

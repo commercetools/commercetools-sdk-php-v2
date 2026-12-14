@@ -10,6 +10,8 @@ namespace Commercetools\Api\Models\Warning;
 
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarning;
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarningBuilder;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarning;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarningBuilder;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarning;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarningBuilder;
 use Commercetools\Base\Builder;

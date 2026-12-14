@@ -14,6 +14,7 @@ use Commercetools\Import\Models\Common\AssetCollection;
 use Commercetools\Import\Models\Common\CategoryKeyReference;
 use Commercetools\Import\Models\Common\ImportResource;
 use Commercetools\Import\Models\Common\LocalizedString;
+use Commercetools\Import\Models\Common\StoreKeyReferenceCollection;
 use Commercetools\Import\Models\Customfields\Custom;
 
 interface CategoryImport extends ImportResource
@@ -28,6 +29,7 @@ interface CategoryImport extends ImportResource
     public const FIELD_META_DESCRIPTION = 'metaDescription';
     public const FIELD_META_KEYWORDS = 'metaKeywords';
     public const FIELD_ASSETS = 'assets';
+    public const FIELD_STORES = 'stores';
     public const FIELD_CUSTOM = 'custom';
 
     /**
@@ -120,6 +122,17 @@ interface CategoryImport extends ImportResource
     public function getAssets();
 
     /**
+     * <p>Maps to <code>Category.stores</code>.</p>
+     * <p>References to the <a href="ctp:api:type:Store">Stores</a> to which the Category is assigned.
+     * If referenced <a href="ctp:api:type:Store">Stores</a> do not exist, the <code>state</code> of the <a href="ctp:import:type:ImportOperation">ImportOperation</a> will be set to <code>unresolved</code> until the referenced Stores are created.
+     * If omitted, the Stores of an existing Category are left unchanged. An empty array removes all Store assignments.</p>
+     *
+
+     * @return null|StoreKeyReferenceCollection
+     */
+    public function getStores();
+
+    /**
      * <p>Maps to <code>Category.custom</code>.</p>
      * <p>When updating an existing Category, omitting this field removes the Custom Fields.</p>
      *
@@ -182,6 +195,11 @@ interface CategoryImport extends ImportResource
      * @param ?AssetCollection $assets
      */
     public function setAssets(?AssetCollection $assets): void;
+
+    /**
+     * @param ?StoreKeyReferenceCollection $stores
+     */
+    public function setStores(?StoreKeyReferenceCollection $stores): void;
 
     /**
      * @param ?Custom $custom

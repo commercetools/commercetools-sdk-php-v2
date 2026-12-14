@@ -19,6 +19,7 @@ use Commercetools\Import\Models\Common\ImportResource;
 use Commercetools\Import\Models\Common\ImportResourceModel;
 use Commercetools\Import\Models\Common\LocalizedString;
 use Commercetools\Import\Models\Common\LocalizedStringModel;
+use Commercetools\Import\Models\Common\StoreKeyReferenceCollection;
 use Commercetools\Import\Models\Customfields\Custom;
 use Commercetools\Import\Models\Customfields\CustomModel;
 use stdClass;
@@ -96,6 +97,12 @@ final class CategoryImportModel extends JsonObjectModel implements CategoryImpor
 
     /**
      *
+     * @var ?StoreKeyReferenceCollection
+     */
+    protected $stores;
+
+    /**
+     *
      * @var ?Custom
      */
     protected $custom;
@@ -116,6 +123,7 @@ final class CategoryImportModel extends JsonObjectModel implements CategoryImpor
         ?LocalizedString $metaDescription = null,
         ?LocalizedString $metaKeywords = null,
         ?AssetCollection $assets = null,
+        ?StoreKeyReferenceCollection $stores = null,
         ?Custom $custom = null
     ) {
         $this->key = $key;
@@ -129,6 +137,7 @@ final class CategoryImportModel extends JsonObjectModel implements CategoryImpor
         $this->metaDescription = $metaDescription;
         $this->metaKeywords = $metaKeywords;
         $this->assets = $assets;
+        $this->stores = $stores;
         $this->custom = $custom;
     }
 
@@ -361,6 +370,29 @@ final class CategoryImportModel extends JsonObjectModel implements CategoryImpor
     }
 
     /**
+     * <p>Maps to <code>Category.stores</code>.</p>
+     * <p>References to the <a href="ctp:api:type:Store">Stores</a> to which the Category is assigned.
+     * If referenced <a href="ctp:api:type:Store">Stores</a> do not exist, the <code>state</code> of the <a href="ctp:import:type:ImportOperation">ImportOperation</a> will be set to <code>unresolved</code> until the referenced Stores are created.
+     * If omitted, the Stores of an existing Category are left unchanged. An empty array removes all Store assignments.</p>
+     *
+     *
+     * @return null|StoreKeyReferenceCollection
+     */
+    public function getStores()
+    {
+        if (is_null($this->stores)) {
+            /** @psalm-var ?list<stdClass> $data */
+            $data = $this->raw(self::FIELD_STORES);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->stores = StoreKeyReferenceCollection::fromArray($data);
+        }
+
+        return $this->stores;
+    }
+
+    /**
      * <p>Maps to <code>Category.custom</code>.</p>
      * <p>When updating an existing Category, omitting this field removes the Custom Fields.</p>
      *
@@ -469,6 +501,14 @@ final class CategoryImportModel extends JsonObjectModel implements CategoryImpor
     public function setAssets(?AssetCollection $assets): void
     {
         $this->assets = $assets;
+    }
+
+    /**
+     * @param ?StoreKeyReferenceCollection $stores
+     */
+    public function setStores(?StoreKeyReferenceCollection $stores): void
+    {
+        $this->stores = $stores;
     }
 
     /**

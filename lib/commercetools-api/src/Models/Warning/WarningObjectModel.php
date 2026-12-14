@@ -10,6 +10,8 @@ namespace Commercetools\Api\Models\Warning;
 
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarning;
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarningModel;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarning;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarningModel;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarning;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarningModel;
 use Commercetools\Base\DateTimeImmutableCollection;
@@ -46,6 +48,7 @@ final class WarningObjectModel extends JsonObjectModel implements WarningObject
        'CannotUpdateReservation' => CannotUpdateReservationWarningModel::class,
        'FileNotProcessed' => AgentFileNotProcessedWarningModel::class,
        'ImageProcessingOngoing' => ImageProcessingOngoingWarningModel::class,
+       'ProductsNotAvailable' => AgentProductsNotAvailableWarningModel::class,
        'ProductsNotFound' => AgentProductsNotFoundWarningModel::class,
        'StoreSettingOngoing' => StoreSettingOngoingWarningModel::class,
     ];

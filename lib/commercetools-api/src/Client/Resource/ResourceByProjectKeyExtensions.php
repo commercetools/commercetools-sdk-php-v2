@@ -28,6 +28,14 @@ class ResourceByProjectKeyExtensions extends ApiResource
 
     /**
      */
+    public function validate(): ResourceByProjectKeyExtensionsValidate
+    {
+        $args = $this->getArgs();
+
+        return new ResourceByProjectKeyExtensionsValidate($args, $this->getClient());
+    }
+    /**
+     */
     public function withKey(?string $key = null): ResourceByProjectKeyExtensionsKeyByKey
     {
         $args = $this->getArgs();

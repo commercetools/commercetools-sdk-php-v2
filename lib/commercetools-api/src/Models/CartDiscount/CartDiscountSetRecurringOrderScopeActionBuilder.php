@@ -30,6 +30,7 @@ final class CartDiscountSetRecurringOrderScopeActionBuilder implements Builder
 
     /**
      * <p>Scope of the Cart Discount for Recurring Orders.</p>
+     * <p><a href="ctp:api:type:DiscountCode">DiscountCodes</a> are not supported for Recurring Orders.</p>
      *
 
      * @return null|RecurringOrderScopeDraft

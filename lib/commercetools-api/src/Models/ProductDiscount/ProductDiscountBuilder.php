@@ -17,6 +17,8 @@ use Commercetools\Api\Models\Common\LastModifiedByBuilder;
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\LocalizedStringBuilder;
 use Commercetools\Api\Models\Common\ReferenceCollection;
+use Commercetools\Api\Models\Type\CustomFields;
+use Commercetools\Api\Models\Type\CustomFieldsBuilder;
 use Commercetools\Base\Builder;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
@@ -125,6 +127,12 @@ final class ProductDiscountBuilder implements Builder
      * @var ?DateTimeImmutable
      */
     private $validUntil;
+
+    /**
+
+     * @var null|CustomFields|CustomFieldsBuilder
+     */
+    private $custom;
 
     /**
      * <p>Unique identifier of the ProductDiscount.</p>
@@ -307,6 +315,17 @@ final class ProductDiscountBuilder implements Builder
     }
 
     /**
+     * <p>Custom Fields of the ProductDiscount.</p>
+     *
+
+     * @return null|CustomFields
+     */
+    public function getCustom()
+    {
+        return $this->custom instanceof CustomFieldsBuilder ? $this->custom->build() : $this->custom;
+    }
+
+    /**
      * @param ?string $id
      * @return $this
      */
@@ -483,6 +502,17 @@ final class ProductDiscountBuilder implements Builder
     }
 
     /**
+     * @param ?CustomFields $custom
+     * @return $this
+     */
+    public function withCustom(?CustomFields $custom)
+    {
+        $this->custom = $custom;
+
+        return $this;
+    }
+
+    /**
      * @deprecated use withLastModifiedBy() instead
      * @return $this
      */
@@ -537,6 +567,17 @@ final class ProductDiscountBuilder implements Builder
         return $this;
     }
 
+    /**
+     * @deprecated use withCustom() instead
+     * @return $this
+     */
+    public function withCustomBuilder(?CustomFieldsBuilder $custom)
+    {
+        $this->custom = $custom;
+
+        return $this;
+    }
+
     public function build(): ProductDiscount
     {
         return new ProductDiscountModel(
@@ -555,7 +596,8 @@ final class ProductDiscountBuilder implements Builder
             $this->isActive,
             $this->references,
             $this->validFrom,
-            $this->validUntil
+            $this->validUntil,
+            $this->custom instanceof CustomFieldsBuilder ? $this->custom->build() : $this->custom
         );
     }
 

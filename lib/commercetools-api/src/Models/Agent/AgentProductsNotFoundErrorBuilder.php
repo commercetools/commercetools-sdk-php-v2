@@ -29,6 +29,12 @@ final class AgentProductsNotFoundErrorBuilder implements Builder
     private $message;
 
     /**
+
+     * @var ?AgentUnresolvedProductCollection
+     */
+    private $unresolvedProducts;
+
+    /**
      * <p>Plain text description of the error.</p>
      *
 
@@ -37,6 +43,17 @@ final class AgentProductsNotFoundErrorBuilder implements Builder
     public function getMessage()
     {
         return $this->message;
+    }
+
+    /**
+     * <p>Products that Intake could not match or skipped, with their identifiers. Empty if the source list had no lines.</p>
+     *
+
+     * @return null|AgentUnresolvedProductCollection
+     */
+    public function getUnresolvedProducts()
+    {
+        return $this->unresolvedProducts;
     }
 
     /**
@@ -50,11 +67,23 @@ final class AgentProductsNotFoundErrorBuilder implements Builder
         return $this;
     }
 
+    /**
+     * @param ?AgentUnresolvedProductCollection $unresolvedProducts
+     * @return $this
+     */
+    public function withUnresolvedProducts(?AgentUnresolvedProductCollection $unresolvedProducts)
+    {
+        $this->unresolvedProducts = $unresolvedProducts;
+
+        return $this;
+    }
+
 
     public function build(): AgentProductsNotFoundError
     {
         return new AgentProductsNotFoundErrorModel(
-            $this->message
+            $this->message,
+            $this->unresolvedProducts
         );
     }
 

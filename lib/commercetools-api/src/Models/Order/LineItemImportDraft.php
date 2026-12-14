@@ -12,6 +12,7 @@ use Commercetools\Api\Models\Cart\ItemShippingDetailsDraft;
 use Commercetools\Api\Models\Cart\TaxedPriceDraft;
 use Commercetools\Api\Models\Channel\ChannelResourceIdentifier;
 use Commercetools\Api\Models\Common\LocalizedString;
+use Commercetools\Api\Models\Common\Money;
 use Commercetools\Api\Models\Common\PriceDraft;
 use Commercetools\Api\Models\TaxCategory\TaxRate;
 use Commercetools\Api\Models\Type\CustomFieldsDraft;
@@ -28,6 +29,8 @@ interface LineItemImportDraft extends JsonObject
     public const FIELD_PRICE = 'price';
     public const FIELD_TAX_RATE = 'taxRate';
     public const FIELD_TAXED_PRICE = 'taxedPrice';
+    public const FIELD_PRICE_MODE = 'priceMode';
+    public const FIELD_TOTAL_PRICE = 'totalPrice';
     public const FIELD_DISTRIBUTION_CHANNEL = 'distributionChannel';
     public const FIELD_SUPPLY_CHANNEL = 'supplyChannel';
     public const FIELD_INVENTORY_MODE = 'inventoryMode';
@@ -100,6 +103,25 @@ interface LineItemImportDraft extends JsonObject
      * @return null|TaxedPriceDraft
      */
     public function getTaxedPrice();
+
+    /**
+     * <p>Indicates how the price of the resulting <a href="ctp:api:type:LineItem">LineItem</a> is set.</p>
+     * <p>If <code>priceMode</code> is <code>ExternalTotal</code> and <code>totalPrice</code> is not set, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     * <p>If <code>priceMode</code> is <code>ExternalTotal</code> and the <code>taxCalculationMode</code> of the <a href="ctp:api:type:OrderImportDraft">OrderImportDraft</a> is <code>UnitPriceLevel</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|string
+     */
+    public function getPriceMode();
+
+    /**
+     * <p>Total price of the Line Item. Required if <code>priceMode</code> is <code>ExternalTotal</code>. Must have the same currency as the other prices in the Order.</p>
+     * <p>If set and <code>priceMode</code> is not <code>ExternalTotal</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|Money
+     */
+    public function getTotalPrice();
 
     /**
      * <p>The Channel used to <a href="/api/pricing-and-discounts-apis-overview#line-item-price-selection">select a Price</a>.
@@ -192,6 +214,16 @@ interface LineItemImportDraft extends JsonObject
      * @param ?TaxedPriceDraft $taxedPrice
      */
     public function setTaxedPrice(?TaxedPriceDraft $taxedPrice): void;
+
+    /**
+     * @param ?string $priceMode
+     */
+    public function setPriceMode(?string $priceMode): void;
+
+    /**
+     * @param ?Money $totalPrice
+     */
+    public function setTotalPrice(?Money $totalPrice): void;
 
     /**
      * @param ?ChannelResourceIdentifier $distributionChannel

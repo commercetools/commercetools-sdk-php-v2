@@ -50,7 +50,7 @@ final class AWSLambdaDestinationBuilder implements Builder
     }
 
     /**
-     * <p>Partially hidden on retrieval for security reasons.</p>
+     * <p>AWS access key ID.</p>
      *
 
      * @return null|string

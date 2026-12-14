@@ -16,6 +16,8 @@ use Commercetools\Api\Models\Channel\ChannelResourceIdentifier;
 use Commercetools\Api\Models\Channel\ChannelResourceIdentifierBuilder;
 use Commercetools\Api\Models\Common\LocalizedString;
 use Commercetools\Api\Models\Common\LocalizedStringBuilder;
+use Commercetools\Api\Models\Common\Money;
+use Commercetools\Api\Models\Common\MoneyBuilder;
 use Commercetools\Api\Models\Common\PriceDraft;
 use Commercetools\Api\Models\Common\PriceDraftBuilder;
 use Commercetools\Api\Models\TaxCategory\TaxRate;
@@ -81,6 +83,18 @@ final class LineItemImportDraftBuilder implements Builder
      * @var null|TaxedPriceDraft|TaxedPriceDraftBuilder
      */
     private $taxedPrice;
+
+    /**
+
+     * @var ?string
+     */
+    private $priceMode;
+
+    /**
+
+     * @var null|Money|MoneyBuilder
+     */
+    private $totalPrice;
 
     /**
 
@@ -206,6 +220,31 @@ final class LineItemImportDraftBuilder implements Builder
     public function getTaxedPrice()
     {
         return $this->taxedPrice instanceof TaxedPriceDraftBuilder ? $this->taxedPrice->build() : $this->taxedPrice;
+    }
+
+    /**
+     * <p>Indicates how the price of the resulting <a href="ctp:api:type:LineItem">LineItem</a> is set.</p>
+     * <p>If <code>priceMode</code> is <code>ExternalTotal</code> and <code>totalPrice</code> is not set, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     * <p>If <code>priceMode</code> is <code>ExternalTotal</code> and the <code>taxCalculationMode</code> of the <a href="ctp:api:type:OrderImportDraft">OrderImportDraft</a> is <code>UnitPriceLevel</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|string
+     */
+    public function getPriceMode()
+    {
+        return $this->priceMode;
+    }
+
+    /**
+     * <p>Total price of the Line Item. Required if <code>priceMode</code> is <code>ExternalTotal</code>. Must have the same currency as the other prices in the Order.</p>
+     * <p>If set and <code>priceMode</code> is not <code>ExternalTotal</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|Money
+     */
+    public function getTotalPrice()
+    {
+        return $this->totalPrice instanceof MoneyBuilder ? $this->totalPrice->build() : $this->totalPrice;
     }
 
     /**
@@ -367,6 +406,28 @@ final class LineItemImportDraftBuilder implements Builder
     }
 
     /**
+     * @param ?string $priceMode
+     * @return $this
+     */
+    public function withPriceMode(?string $priceMode)
+    {
+        $this->priceMode = $priceMode;
+
+        return $this;
+    }
+
+    /**
+     * @param ?Money $totalPrice
+     * @return $this
+     */
+    public function withTotalPrice(?Money $totalPrice)
+    {
+        $this->totalPrice = $totalPrice;
+
+        return $this;
+    }
+
+    /**
      * @param ?ChannelResourceIdentifier $distributionChannel
      * @return $this
      */
@@ -488,6 +549,17 @@ final class LineItemImportDraftBuilder implements Builder
     }
 
     /**
+     * @deprecated use withTotalPrice() instead
+     * @return $this
+     */
+    public function withTotalPriceBuilder(?MoneyBuilder $totalPrice)
+    {
+        $this->totalPrice = $totalPrice;
+
+        return $this;
+    }
+
+    /**
      * @deprecated use withDistributionChannel() instead
      * @return $this
      */
@@ -542,6 +614,8 @@ final class LineItemImportDraftBuilder implements Builder
             $this->price instanceof PriceDraftBuilder ? $this->price->build() : $this->price,
             $this->taxRate instanceof TaxRateBuilder ? $this->taxRate->build() : $this->taxRate,
             $this->taxedPrice instanceof TaxedPriceDraftBuilder ? $this->taxedPrice->build() : $this->taxedPrice,
+            $this->priceMode,
+            $this->totalPrice instanceof MoneyBuilder ? $this->totalPrice->build() : $this->totalPrice,
             $this->distributionChannel instanceof ChannelResourceIdentifierBuilder ? $this->distributionChannel->build() : $this->distributionChannel,
             $this->supplyChannel instanceof ChannelResourceIdentifierBuilder ? $this->supplyChannel->build() : $this->supplyChannel,
             $this->inventoryMode,

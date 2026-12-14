@@ -55,6 +55,8 @@
 - added type `AgentNoLineItemsExtractedError`
 - added type `AgentOutOfScopeError`
 - added type `AgentProductSearchNotEnabledError`
+- added type `AgentProductsNotAvailableError`
+- added type `AgentProductsNotAvailableWarning`
 - added type `AgentProductsNotFoundError`
 - added type `AgentProductsNotFoundWarning`
 - added type `AgentQuoteRequestCreationFailedError`
@@ -73,6 +75,9 @@
 - added type `AgentStoreAmbiguousError`
 - added type `AgentStoreDistributionChannelsUnsupportedError`
 - added type `AgentStoreUnresolvedError`
+- added type `AgentUnavailableProduct`
+- added type `AgentUnresolvedProduct`
+- added type `AgentUnresolvedProductReason`
 - added type `GraphQLAgentBusinessUnitAmbiguousError`
 - added type `GraphQLAgentBusinessUnitLimitExceededError`
 - added type `GraphQLAgentBusinessUnitUnresolvedError`
@@ -166,11 +171,13 @@
 - added type `ExtensionChainTooWideError`
 - added type `ExtensionCircularDependencyError`
 - added type `ExtensionDependencyExistsError`
+- added type `LanguageNotConfiguredError`
 - added type `LineItemQuantityAboveLimitError`
 - added type `LineItemQuantityBelowLimitError`
 - added type `MaxDiscountGroupsReachedError`
 - added type `OverlappingPriceValidityError`
 - added type `RecurringOrderFailureError`
+- added type `SearchFeatureNotEnabledError`
 - added type `TooManyRequestsError`
 - added type `UnauthorizedError`
 - added type `ValidityLockConflictError`
@@ -182,11 +189,13 @@
 - added type `GraphQLExtensionChainTooWideError`
 - added type `GraphQLExtensionCircularDependencyError`
 - added type `GraphQLExtensionDependencyExistsError`
+- added type `GraphQLLanguageNotConfiguredError`
 - added type `GraphQLLineItemQuantityAboveLimitError`
 - added type `GraphQLLineItemQuantityBelowLimitError`
 - added type `GraphQLMaxDiscountGroupsReachedError`
 - added type `GraphQLOverlappingPriceValidityError`
 - added type `GraphQLRecurringOrderFailureError`
+- added type `GraphQLSearchFeatureNotEnabledError`
 - added type `GraphQLTooManyRequestsError`
 - added type `GraphQLUnauthorizedError`
 - added type `GraphQLValidityLockConflictError`
@@ -485,6 +494,10 @@
 - added type `PaymentSetMethodInfoInterfaceAccountAction`
 - added type `PaymentSetMethodInfoTokenAction`
 - added type `PaymentSetTransactionInterfaceIdAction`
+- added type `ProductDiscountValueFixed`
+- added type `ProductDiscountValueFixedDraft`
+- added type `ProductDiscountSetCustomFieldAction`
+- added type `ProductDiscountSetCustomTypeAction`
 - added type `ProductSearchFacetResultStats`
 - added type `ProductSearchFacetStatsExpression`
 - added type `ProductSearchFacetStatsValue`
@@ -808,6 +821,8 @@
 - added property `recurrenceInfo` to type `StagedOrderAddLineItemAction`
 - added property `taxedPrice` to type `CustomLineItemImportDraft`
 - added property `taxedPrice` to type `LineItemImportDraft`
+- added property `priceMode` to type `LineItemImportDraft`
+- added property `totalPrice` to type `LineItemImportDraft`
 - added property `priceRoundingMode` to type `Order`
 - added property `directDiscountsIgnoreCartDiscounts` to type `Order`
 - added property `recurringOrder` to type `Order`
@@ -819,6 +834,8 @@
 - added property `custom` to type `PaymentMethodInfo`
 - added property `interfaceId` to type `Transaction`
 - added property `interfaceId` to type `TransactionDraft`
+- added property `custom` to type `ProductDiscount`
+- added property `custom` to type `ProductDiscountDraft`
 - added property `priceCustomerGroupAssignments` to type `ProductSearchProjectionParams`
 - added property `attributes` to type `ProductTailoringData`
 - added property `attributes` to type `ProductTailoringDraft`
@@ -929,8 +946,15 @@
 - added enum `variant` to type `CustomFieldReferenceValue`
 - added enum `payment-method` to type `ResourceTypeId`
 - added enum `payment-method-info` to type `ResourceTypeId`
-- added enum `reservation` to type `ResourceTypeId`
+- added enum `product-discount` to type `ResourceTypeId`
 - added enum `recurring-order` to type `ResourceTypeId`
+</details>
+
+
+<details>
+<summary>Removed Enum(s)</summary>
+
+- :warning: removed enum `product-tailoring` from type `ResourceTypeId`
 </details>
 
 
@@ -970,6 +994,7 @@
 - added resource `/{projectKey}/variants/key={key}`
 - added resource `/{projectKey}/variants/{ID}`
 - added resource `/{projectKey}/variants/{ID}/images`
+- added resource `/{projectKey}/extensions/validate`
 - added resource `/{projectKey}/in-store/key={storeKey}/business-units`
 - added resource `/{projectKey}/in-store/key={storeKey}/categories`
 - added resource `/{projectKey}/in-store/key={storeKey}/discount-codes`
@@ -1127,6 +1152,7 @@
 - added method `$apiRoot->withProjectKey()->variants()->withId()->post()`
 - added method `$apiRoot->withProjectKey()->variants()->withId()->delete()`
 - added method `$apiRoot->withProjectKey()->variants()->withId()->images()->post()`
+- added method `$apiRoot->withProjectKey()->extensions()->validate()->post()`
 - added method `$apiRoot->withProjectKey()->inStoreKeyWithStoreKeyValue()->businessUnits()->get()`
 - added method `$apiRoot->withProjectKey()->inStoreKeyWithStoreKeyValue()->businessUnits()->head()`
 - added method `$apiRoot->withProjectKey()->inStoreKeyWithStoreKeyValue()->businessUnits()->post()`
@@ -1240,6 +1266,7 @@
 - added property `expiresAt` to type `ImportContainer`
 - added property `retentionPolicy` to type `ImportContainerDraft`
 - added property `partiallyImported` to type `OperationStates`
+- added property `stores` to type `CategoryImport`
 - added property `reservationExpirationInMinutes` to type `InventoryImport`
 - added property `attributes` to type `ProductDraftImport`
 - added property `/^[a-zA-Z]{2,3}(?:-[a-zA-Z]{4})?(?:-(?:[a-zA-Z]{2}|\d{3}))?$/` to type `SearchKeywords`

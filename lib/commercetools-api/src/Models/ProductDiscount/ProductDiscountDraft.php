@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Commercetools\Api\Models\ProductDiscount;
 
 use Commercetools\Api\Models\Common\LocalizedString;
+use Commercetools\Api\Models\Type\CustomFieldsDraft;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
 use DateTimeImmutable;
@@ -24,6 +25,7 @@ interface ProductDiscountDraft extends JsonObject
     public const FIELD_IS_ACTIVE = 'isActive';
     public const FIELD_VALID_FROM = 'validFrom';
     public const FIELD_VALID_UNTIL = 'validUntil';
+    public const FIELD_CUSTOM = 'custom';
 
     /**
      * <p>Name of the ProductDiscount.</p>
@@ -102,6 +104,14 @@ interface ProductDiscountDraft extends JsonObject
     public function getValidUntil();
 
     /**
+     * <p>Custom Fields for the ProductDiscount.</p>
+     *
+
+     * @return null|CustomFieldsDraft
+     */
+    public function getCustom();
+
+    /**
      * @param ?LocalizedString $name
      */
     public function setName(?LocalizedString $name): void;
@@ -145,4 +155,9 @@ interface ProductDiscountDraft extends JsonObject
      * @param ?DateTimeImmutable $validUntil
      */
     public function setValidUntil(?DateTimeImmutable $validUntil): void;
+
+    /**
+     * @param ?CustomFieldsDraft $custom
+     */
+    public function setCustom(?CustomFieldsDraft $custom): void;
 }

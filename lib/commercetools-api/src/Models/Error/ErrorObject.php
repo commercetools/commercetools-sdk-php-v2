@@ -21,6 +21,7 @@ use Commercetools\Api\Models\Agent\AgentMissingShoppingListNameError;
 use Commercetools\Api\Models\Agent\AgentNoLineItemsExtractedError;
 use Commercetools\Api\Models\Agent\AgentOutOfScopeError;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledError;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableError;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundError;
 use Commercetools\Api\Models\Agent\AgentQuoteRequestCreationFailedError;
 use Commercetools\Api\Models\Agent\AgentShoppingListCreationFailedError;

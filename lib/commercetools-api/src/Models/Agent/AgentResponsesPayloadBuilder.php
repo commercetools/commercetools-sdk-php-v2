@@ -120,7 +120,7 @@ final class AgentResponsesPayloadBuilder implements Builder
     /**
      * <p><a href="ctp:api:type:ShoppingList">ShoppingList</a> to create the Cart or Quote Request from. Intake reads the list once and uses its Line Items as the Products of the request. The ShoppingList must exist and be accessible to the caller.</p>
      * <p>If the Shopping List can't be read, a <a href="ctp:api:type:AgentShoppingListUnresolvedError">ShoppingListUnresolved</a> error is returned.</p>
-     * <p>If files are attached, an <a href="ctp:api:type:InvalidFieldError">InvalidField</a> error is returned.</p>
+     * <p>If a file is attached, an <a href="ctp:api:type:InvalidFieldError">InvalidField</a> error is returned.</p>
      * <p>If <code>outputType</code> is <code>ShoppingList</code>, an <a href="ctp:api:type:InvalidFieldError">InvalidField</a> error is returned.</p>
      *
 

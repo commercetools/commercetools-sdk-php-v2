@@ -34,6 +34,8 @@ use Commercetools\Api\Models\Agent\AgentOutOfScopeError;
 use Commercetools\Api\Models\Agent\AgentOutOfScopeErrorModel;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledError;
 use Commercetools\Api\Models\Agent\AgentProductSearchNotEnabledErrorModel;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableError;
+use Commercetools\Api\Models\Agent\AgentProductsNotAvailableErrorModel;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundError;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundErrorModel;
 use Commercetools\Api\Models\Agent\AgentQuoteRequestCreationFailedError;
@@ -130,6 +132,7 @@ final class ErrorObjectModel extends JsonObjectModel implements ErrorObject
        'InvalidJsonInput' => InvalidJsonInputErrorModel::class,
        'InvalidOperation' => InvalidOperationErrorModel::class,
        'InvalidSubject' => InvalidSubjectErrorModel::class,
+       'LanguageNotConfigured' => LanguageNotConfiguredErrorModel::class,
        'LanguageUsedInStores' => LanguageUsedInStoresErrorModel::class,
        'LineItemQuantityAboveLimit' => LineItemQuantityAboveLimitErrorModel::class,
        'LineItemQuantityBelowLimit' => LineItemQuantityBelowLimitErrorModel::class,
@@ -160,6 +163,7 @@ final class ErrorObjectModel extends JsonObjectModel implements ErrorObject
        'ProductAssignmentMissing' => ProductAssignmentMissingErrorModel::class,
        'ProductPresentWithDifferentVariantSelection' => ProductPresentWithDifferentVariantSelectionErrorModel::class,
        'ProductSearchNotEnabled' => AgentProductSearchNotEnabledErrorModel::class,
+       'ProductsNotAvailable' => AgentProductsNotAvailableErrorModel::class,
        'ProductsNotFound' => AgentProductsNotFoundErrorModel::class,
        'ProjectNotConfiguredForLanguages' => ProjectNotConfiguredForLanguagesErrorModel::class,
        'QueryComplexityLimitExceeded' => QueryComplexityLimitExceededErrorModel::class,
@@ -174,6 +178,7 @@ final class ErrorObjectModel extends JsonObjectModel implements ErrorObject
        'SearchDeactivated' => SearchDeactivatedErrorModel::class,
        'SearchExecutionFailure' => SearchExecutionFailureErrorModel::class,
        'SearchFacetPathNotFound' => SearchFacetPathNotFoundErrorModel::class,
+       'SearchFeatureNotEnabled' => SearchFeatureNotEnabledErrorModel::class,
        'SearchIndexingInProgress' => SearchIndexingInProgressErrorModel::class,
        'SearchNotReady' => SearchNotReadyErrorModel::class,
        'SemanticError' => SemanticErrorErrorModel::class,

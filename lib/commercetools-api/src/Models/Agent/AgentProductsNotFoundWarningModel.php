@@ -36,9 +36,9 @@ final class AgentProductsNotFoundWarningModel extends JsonObjectModel implements
 
     /**
      *
-     * @var ?array
+     * @var ?AgentUnresolvedProductCollection
      */
-    protected $products;
+    protected $unresolvedProducts;
 
 
     /**
@@ -46,11 +46,11 @@ final class AgentProductsNotFoundWarningModel extends JsonObjectModel implements
      */
     public function __construct(
         ?string $message = null,
-        ?array $products = null,
+        ?AgentUnresolvedProductCollection $unresolvedProducts = null,
         ?string $code = null
     ) {
         $this->message = $message;
-        $this->products = $products;
+        $this->unresolvedProducts = $unresolvedProducts;
         $this->code = $code ?? self::DISCRIMINATOR_VALUE;
     }
 
@@ -93,23 +93,23 @@ final class AgentProductsNotFoundWarningModel extends JsonObjectModel implements
     }
 
     /**
-     * <p>Identifiers of the Products that could not be matched to the catalog or are unavailable in the bound Store, as they appeared in the input.</p>
+     * <p>Products that Intake could not match or skipped, with their identifiers. Doesn't include Products that are not available in the bound Store. Empty if the warning is returned only for unavailable Products.</p>
      *
      *
-     * @return null|array
+     * @return null|AgentUnresolvedProductCollection
      */
-    public function getProducts()
+    public function getUnresolvedProducts()
     {
-        if (is_null($this->products)) {
-            /** @psalm-var ?list<mixed> $data */
-            $data = $this->raw(self::FIELD_PRODUCTS);
+        if (is_null($this->unresolvedProducts)) {
+            /** @psalm-var ?list<stdClass> $data */
+            $data = $this->raw(self::FIELD_UNRESOLVED_PRODUCTS);
             if (is_null($data)) {
                 return null;
             }
-            $this->products = $data;
+            $this->unresolvedProducts = AgentUnresolvedProductCollection::fromArray($data);
         }
 
-        return $this->products;
+        return $this->unresolvedProducts;
     }
 
 
@@ -122,10 +122,10 @@ final class AgentProductsNotFoundWarningModel extends JsonObjectModel implements
     }
 
     /**
-     * @param ?array $products
+     * @param ?AgentUnresolvedProductCollection $unresolvedProducts
      */
-    public function setProducts(?array $products): void
+    public function setUnresolvedProducts(?AgentUnresolvedProductCollection $unresolvedProducts): void
     {
-        $this->products = $products;
+        $this->unresolvedProducts = $unresolvedProducts;
     }
 }

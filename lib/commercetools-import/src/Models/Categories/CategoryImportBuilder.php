@@ -20,6 +20,7 @@ use Commercetools\Import\Models\Common\ImportResource;
 use Commercetools\Import\Models\Common\ImportResourceBuilder;
 use Commercetools\Import\Models\Common\LocalizedString;
 use Commercetools\Import\Models\Common\LocalizedStringBuilder;
+use Commercetools\Import\Models\Common\StoreKeyReferenceCollection;
 use Commercetools\Import\Models\Customfields\Custom;
 use Commercetools\Import\Models\Customfields\CustomBuilder;
 use stdClass;
@@ -94,6 +95,12 @@ final class CategoryImportBuilder implements Builder
      * @var ?AssetCollection
      */
     private $assets;
+
+    /**
+
+     * @var ?StoreKeyReferenceCollection
+     */
+    private $stores;
 
     /**
 
@@ -221,6 +228,20 @@ final class CategoryImportBuilder implements Builder
     public function getAssets()
     {
         return $this->assets;
+    }
+
+    /**
+     * <p>Maps to <code>Category.stores</code>.</p>
+     * <p>References to the <a href="ctp:api:type:Store">Stores</a> to which the Category is assigned.
+     * If referenced <a href="ctp:api:type:Store">Stores</a> do not exist, the <code>state</code> of the <a href="ctp:import:type:ImportOperation">ImportOperation</a> will be set to <code>unresolved</code> until the referenced Stores are created.
+     * If omitted, the Stores of an existing Category are left unchanged. An empty array removes all Store assignments.</p>
+     *
+
+     * @return null|StoreKeyReferenceCollection
+     */
+    public function getStores()
+    {
+        return $this->stores;
     }
 
     /**
@@ -357,6 +378,17 @@ final class CategoryImportBuilder implements Builder
     }
 
     /**
+     * @param ?StoreKeyReferenceCollection $stores
+     * @return $this
+     */
+    public function withStores(?StoreKeyReferenceCollection $stores)
+    {
+        $this->stores = $stores;
+
+        return $this;
+    }
+
+    /**
      * @param ?Custom $custom
      * @return $this
      */
@@ -469,6 +501,7 @@ final class CategoryImportBuilder implements Builder
             $this->metaDescription instanceof LocalizedStringBuilder ? $this->metaDescription->build() : $this->metaDescription,
             $this->metaKeywords instanceof LocalizedStringBuilder ? $this->metaKeywords->build() : $this->metaKeywords,
             $this->assets,
+            $this->stores,
             $this->custom instanceof CustomBuilder ? $this->custom->build() : $this->custom
         );
     }

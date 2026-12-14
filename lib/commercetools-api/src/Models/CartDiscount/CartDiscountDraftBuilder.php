@@ -305,6 +305,7 @@ final class CartDiscountDraftBuilder implements Builder
     /**
      * <p>Scope of the Cart Discount for Recurring Orders.</p>
      * <p>If not set, the default is <a href="ctp:api:type:NonRecurringOrdersOnlyDraft">NonRecurringOrdersOnlyDraft</a>.</p>
+     * <p><a href="ctp:api:type:DiscountCode">DiscountCodes</a> are not supported for Recurring Orders.</p>
      *
 
      * @return null|RecurringOrderScopeDraft
