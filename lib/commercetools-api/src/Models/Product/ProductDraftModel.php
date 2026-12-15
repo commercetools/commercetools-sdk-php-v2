@@ -108,6 +108,12 @@ final class ProductDraftModel extends JsonObjectModel implements ProductDraft
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?SearchKeywords
      */
     protected $searchKeywords;
@@ -154,6 +160,7 @@ final class ProductDraftModel extends JsonObjectModel implements ProductDraft
         ?ProductVariantDraft $masterVariant = null,
         ?ProductVariantDraftCollection $variants = null,
         ?TaxCategoryResourceIdentifier $taxCategory = null,
+        ?string $taxClass = null,
         ?SearchKeywords $searchKeywords = null,
         ?StateResourceIdentifier $state = null,
         ?bool $publish = null,
@@ -173,6 +180,7 @@ final class ProductDraftModel extends JsonObjectModel implements ProductDraft
         $this->masterVariant = $masterVariant;
         $this->variants = $variants;
         $this->taxCategory = $taxCategory;
+        $this->taxClass = $taxClass;
         $this->searchKeywords = $searchKeywords;
         $this->state = $state;
         $this->publish = $publish;
@@ -456,6 +464,27 @@ final class ProductDraftModel extends JsonObjectModel implements ProductDraft
     }
 
     /**
+     * <p>Key of the tax class to be assigned to the Product. Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     * <p>The Product must have a <code>taxCategory</code> that defines the tax class in its <code>classRates</code>; otherwise, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
+    }
+
+    /**
      * <p>Used by <a href="/projects/search-term-suggestions">Search Term Suggestions</a>, but is also considered for a <a href="/projects/product-projection-search#full-text-search">full text search</a> in the Product Projection Search API.</p>
      *
      *
@@ -663,6 +692,14 @@ final class ProductDraftModel extends JsonObjectModel implements ProductDraft
     public function setTaxCategory(?TaxCategoryResourceIdentifier $taxCategory): void
     {
         $this->taxCategory = $taxCategory;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

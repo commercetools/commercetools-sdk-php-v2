@@ -511,6 +511,8 @@
 - added type `ProductTypeSetSavedToLineItemAction`
 - added type `ProductSetDefaultVariantAction`
 - added type `ProductSetProductAttributeAction`
+- added type `ProductSetProductVariantTaxClassAction`
+- added type `ProductSetTaxClassAction`
 - added type `DiscountCombinationMode`
 - added type `DiscountsConfiguration`
 - added type `InventoryConfiguration`
@@ -608,7 +610,20 @@
 - added type `EventType`
 - added type `SubscriptionNotification`
 - added type `SubscriptionSetEventsAction`
+- added type `ManagedTaxRateDraft`
+- added type `ManagedTaxRates`
+- added type `ManagedTaxRatesDraft`
+- added type `TaxClassRate`
+- added type `TaxClassRates`
+- added type `TaxClassRatesDraft`
 - added type `TaxRoundingTarget`
+- added type `TaxCategoryAddManagedTaxRateAction`
+- added type `TaxCategoryAddTaxClassAction`
+- added type `TaxCategoryChangeManagedTaxRateAction`
+- added type `TaxCategoryRemoveManagedTaxRateAction`
+- added type `TaxCategoryRemoveTaxClassAction`
+- added type `TaxCategoryRemoveTaxClassRateAction`
+- added type `TaxCategorySetTaxClassRateAction`
 - added type `TypeRemoveEnumValuesAction`
 - added type `TypeRemoveLocalizedEnumValuesAction`
 - added type `VariantAttributes`
@@ -656,6 +671,7 @@
 - added type `VariantSetImagesAction`
 - added type `VariantSetKeyAction`
 - added type `VariantSetSkuAction`
+- added type `VariantSetTaxClassAction`
 - added type `VariantUnpublishAction`
 - added type `CannotChangeReservationExpiryWarning`
 - added type `CannotCreateReservationWarning`
@@ -849,12 +865,18 @@
 - added property `level` to type `AttributeDefinitionDraft`
 - added property `savedToLineItem` to type `AttributeDefinitionDraft`
 - added property `/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/` to type `CategoryOrderHints`
+- added property `taxClass` to type `Product`
 - added property `attributes` to type `ProductData`
 - added property `defaultVariant` to type `ProductData`
+- added property `taxClass` to type `ProductDraft`
 - added property `attributes` to type `ProductDraft`
+- added property `taxClass` to type `ProductProjection`
 - added property `attributes` to type `ProductProjection`
+- added property `taxClass` to type `ProductVariant`
 - added property `recurrencePrices` to type `ProductVariant`
 - added property `/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/` to type `ProductVariantChannelAvailabilityMap`
+- added property `taxClass` to type `ProductVariantDraft`
+- added property `taxClass` to type `ProductAddVariantAction`
 - added property `priceRoundingMode` to type `CartsConfiguration`
 - added property `taxRoundingMode` to type `CartsConfiguration`
 - added property `inventory` to type `Project`
@@ -878,6 +900,10 @@
 - added property `storefront` to type `StoreDraft`
 - added property `events` to type `Subscription`
 - added property `events` to type `SubscriptionDraft`
+- added property `classRates` to type `TaxCategory`
+- added property `managedRates` to type `TaxCategory`
+- added property `managedRates` to type `TaxCategoryDraft`
+- added property `classRates` to type `TaxCategoryDraft`
 - added property `taxRoundingTarget` to type `TaxRate`
 - added property `taxRoundingTarget` to type `TaxRateDraft`
 </details>

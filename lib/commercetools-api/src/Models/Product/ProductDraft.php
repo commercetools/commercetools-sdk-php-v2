@@ -31,6 +31,7 @@ interface ProductDraft extends JsonObject
     public const FIELD_MASTER_VARIANT = 'masterVariant';
     public const FIELD_VARIANTS = 'variants';
     public const FIELD_TAX_CATEGORY = 'taxCategory';
+    public const FIELD_TAX_CLASS = 'taxClass';
     public const FIELD_SEARCH_KEYWORDS = 'searchKeywords';
     public const FIELD_STATE = 'state';
     public const FIELD_PUBLISH = 'publish';
@@ -147,6 +148,15 @@ interface ProductDraft extends JsonObject
     public function getTaxCategory();
 
     /**
+     * <p>Key of the tax class to be assigned to the Product. Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     * <p>The Product must have a <code>taxCategory</code> that defines the tax class in its <code>classRates</code>; otherwise, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass();
+
+    /**
      * <p>Used by <a href="/projects/search-term-suggestions">Search Term Suggestions</a>, but is also considered for a <a href="/projects/product-projection-search#full-text-search">full text search</a> in the Product Projection Search API.</p>
      *
 
@@ -253,6 +263,11 @@ interface ProductDraft extends JsonObject
      * @param ?TaxCategoryResourceIdentifier $taxCategory
      */
     public function setTaxCategory(?TaxCategoryResourceIdentifier $taxCategory): void;
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void;
 
     /**
      * @param ?SearchKeywords $searchKeywords

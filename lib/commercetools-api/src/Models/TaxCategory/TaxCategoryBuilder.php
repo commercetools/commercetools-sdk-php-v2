@@ -83,6 +83,18 @@ final class TaxCategoryBuilder implements Builder
 
     /**
 
+     * @var ?TaxClassRatesCollection
+     */
+    private $classRates;
+
+    /**
+
+     * @var ?ManagedTaxRatesCollection
+     */
+    private $managedRates;
+
+    /**
+
      * @var ?string
      */
     private $key;
@@ -184,6 +196,29 @@ final class TaxCategoryBuilder implements Builder
     public function getRates()
     {
         return $this->rates;
+    }
+
+    /**
+     * <p>Tax classes of the TaxCategory and the countries and states where each deviates from the base <code>rates</code>.
+     * A tax class is applied to a <a href="ctp:api:type:Product">Product</a> or a Product Variant by setting its <code>taxClass</code>.</p>
+     *
+
+     * @return null|TaxClassRatesCollection
+     */
+    public function getClassRates()
+    {
+        return $this->classRates;
+    }
+
+    /**
+     * <p>Named TaxRates that the <code>classRates</code> can reference instead of the base <code>rates</code>.</p>
+     *
+
+     * @return null|ManagedTaxRatesCollection
+     */
+    public function getManagedRates()
+    {
+        return $this->managedRates;
     }
 
     /**
@@ -297,6 +332,28 @@ final class TaxCategoryBuilder implements Builder
     }
 
     /**
+     * @param ?TaxClassRatesCollection $classRates
+     * @return $this
+     */
+    public function withClassRates(?TaxClassRatesCollection $classRates)
+    {
+        $this->classRates = $classRates;
+
+        return $this;
+    }
+
+    /**
+     * @param ?ManagedTaxRatesCollection $managedRates
+     * @return $this
+     */
+    public function withManagedRates(?ManagedTaxRatesCollection $managedRates)
+    {
+        $this->managedRates = $managedRates;
+
+        return $this;
+    }
+
+    /**
      * @param ?string $key
      * @return $this
      */
@@ -341,6 +398,8 @@ final class TaxCategoryBuilder implements Builder
             $this->name,
             $this->description,
             $this->rates,
+            $this->classRates,
+            $this->managedRates,
             $this->key
         );
     }

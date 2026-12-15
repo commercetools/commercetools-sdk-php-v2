@@ -28,7 +28,7 @@ final class ProductUpdateActionModel extends JsonObjectModel implements ProductU
 
     /**
      * @psalm-var array<string, class-string<ProductUpdateAction> >
-     *
+     * @psalm-suppress InvalidPropertyAssignmentValue
      */
     private static $discriminatorClasses = [
        'addAsset' => ProductAddAssetActionModel::class,
@@ -75,9 +75,11 @@ final class ProductUpdateActionModel extends JsonObjectModel implements ProductU
        'setProductPriceCustomField' => ProductSetProductPriceCustomFieldActionModel::class,
        'setProductPriceCustomType' => ProductSetProductPriceCustomTypeActionModel::class,
        'setProductVariantKey' => ProductSetProductVariantKeyActionModel::class,
+       'setProductVariantTaxClass' => ProductSetProductVariantTaxClassActionModel::class,
        'setSearchKeywords' => ProductSetSearchKeywordsActionModel::class,
        'setSku' => ProductSetSkuActionModel::class,
        'setTaxCategory' => ProductSetTaxCategoryActionModel::class,
+       'setTaxClass' => ProductSetTaxClassActionModel::class,
        'transitionState' => ProductTransitionStateActionModel::class,
        'unpublish' => ProductUnpublishActionModel::class,
     ];
