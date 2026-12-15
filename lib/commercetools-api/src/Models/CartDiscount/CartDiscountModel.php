@@ -174,6 +174,12 @@ final class CartDiscountModel extends JsonObjectModel implements CartDiscount
      */
     protected $recurringOrderScope;
 
+    /**
+     *
+     * @var ?bool
+     */
+    protected $participateInBestDealSelection;
+
 
     /**
      * @psalm-suppress MissingParamType
@@ -201,7 +207,8 @@ final class CartDiscountModel extends JsonObjectModel implements CartDiscount
         ?string $stackingMode = null,
         ?CustomFields $custom = null,
         ?DiscountGroupReference $discountGroup = null,
-        ?RecurringOrderScope $recurringOrderScope = null
+        ?RecurringOrderScope $recurringOrderScope = null,
+        ?bool $participateInBestDealSelection = null
     ) {
         $this->id = $id;
         $this->version = $version;
@@ -226,6 +233,7 @@ final class CartDiscountModel extends JsonObjectModel implements CartDiscount
         $this->custom = $custom;
         $this->discountGroup = $discountGroup;
         $this->recurringOrderScope = $recurringOrderScope;
+        $this->participateInBestDealSelection = $participateInBestDealSelection;
     }
 
     /**
@@ -722,6 +730,28 @@ final class CartDiscountModel extends JsonObjectModel implements CartDiscount
         return $this->recurringOrderScope;
     }
 
+    /**
+     * <p>Whether the Cart Discount competes against Product Discounts when selecting the <a href="/api/pricing-and-discounts-overview#best-deal">best deal</a>.</p>
+     * <p>If <code>false</code>, the Cart Discount is excluded from competing, and is applied on top of the discount type that offers the best deal.</p>
+     * <p>This is effective only if the <a href="ctp:api:type:DiscountCombinationMode">DiscountCombinationMode</a> of the <a href="ctp:api:type:Project">Project</a> is <code>BestDeal</code> and the Cart Discount targets (Custom) Line Items.</p>
+     *
+     *
+     * @return null|bool
+     */
+    public function getParticipateInBestDealSelection()
+    {
+        if (is_null($this->participateInBestDealSelection)) {
+            /** @psalm-var ?bool $data */
+            $data = $this->raw(self::FIELD_PARTICIPATE_IN_BEST_DEAL_SELECTION);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->participateInBestDealSelection = (bool) $data;
+        }
+
+        return $this->participateInBestDealSelection;
+    }
+
 
     /**
      * @param ?string $id
@@ -905,6 +935,14 @@ final class CartDiscountModel extends JsonObjectModel implements CartDiscount
     public function setRecurringOrderScope(?RecurringOrderScope $recurringOrderScope): void
     {
         $this->recurringOrderScope = $recurringOrderScope;
+    }
+
+    /**
+     * @param ?bool $participateInBestDealSelection
+     */
+    public function setParticipateInBestDealSelection(?bool $participateInBestDealSelection): void
+    {
+        $this->participateInBestDealSelection = $participateInBestDealSelection;
     }
 
 
