@@ -239,6 +239,7 @@
 - added property `custom` to type `ProductDiscount`
 - added property `custom` to type `ProductDiscountDraft`
 - added property `priceCustomerGroupAssignments` to type `ProductSearchProjectionParams`
+- added property `userQuery` to type `ProductSearchRequest`
 - added property `attributes` to type `ProductTailoringData`
 - added property `attributes` to type `ProductTailoringDraft`
 - added property `attributes` to type `ProductTailoringInStoreDraft`
@@ -792,6 +793,8 @@
 - added type `ProductDiscountValueFixedDraft`
 - added type `ProductDiscountSetCustomFieldAction`
 - added type `ProductDiscountSetCustomTypeAction`
+- added type `ProductSearchUserQuery`
+- added type `ProductSearchUserQueryMode`
 - added type `ProductSearchFacetResultStats`
 - added type `ProductSearchFacetStatsExpression`
 - added type `ProductSearchFacetStatsValue`
