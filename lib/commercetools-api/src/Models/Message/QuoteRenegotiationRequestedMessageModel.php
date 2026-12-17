@@ -365,7 +365,7 @@ final class QuoteRenegotiationRequestedMessageModel extends JsonObjectModel impl
     }
 
     /**
-     * <p>Message from the <a href="/api/quotes-overview#buyer">Buyer</a> regarding the Quote renegotiation request.</p>
+     * <p>Message from the <a href="/commerce/quotes-overview#buyer">Buyer</a> regarding the Quote renegotiation request.</p>
      *
      *
      * @return null|string

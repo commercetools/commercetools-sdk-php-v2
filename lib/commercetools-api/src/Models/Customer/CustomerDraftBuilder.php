@@ -200,7 +200,7 @@ final class CustomerDraftBuilder implements Builder
     /**
      * <p>User-defined unique identifier for the Customer.
      * The <code>key</code> field is preferred over <code>customerNumber</code> as it is mutable and provides more flexibility.</p>
-     * <p>This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Customers with the <a href="/api/import-export/overview">Import API</a>.</p>
+     * <p>This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Customers with the <a href="/import-api/overview">Import API</a>.</p>
      *
 
      * @return null|string
@@ -235,7 +235,7 @@ final class CustomerDraftBuilder implements Builder
     }
 
     /**
-     * <p>Email address of the Customer that must be <a href="/api/customers-overview#customer-uniqueness">unique</a> for an entire Project or to a Store the Customer is assigned to.
+     * <p>Email address of the Customer that must be <a href="/commerce/customers-overview#customer-uniqueness">unique</a> for an entire Project or to a Store the Customer is assigned to.
      * It is the mandatory unique identifier of a Customer.</p>
      *
 

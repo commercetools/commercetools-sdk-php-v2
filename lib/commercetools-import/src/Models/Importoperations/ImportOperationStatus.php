@@ -35,7 +35,7 @@ interface ImportOperationStatus extends JsonObject
     public function getState();
 
     /**
-     * <p><a href="/import-export/error">Errors</a> for the <a href="#importoperation">ImportOperation</a>.</p>
+     * <p><a href="/api/errors#import-api-specific-errors">Errors</a> for the <a href="#importoperation">ImportOperation</a>.</p>
      *
 
      * @return null|ErrorObjectCollection

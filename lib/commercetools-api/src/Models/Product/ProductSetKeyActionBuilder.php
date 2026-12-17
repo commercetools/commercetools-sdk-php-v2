@@ -28,7 +28,7 @@ final class ProductSetKeyActionBuilder implements Builder
 
     /**
      * <p>Value to set. If omitted, any existing value is removed.</p>
-     * <p>To update a Product using the <a href="/api/import-export/overview">Import API</a> and the <a href="/merchant-center/import-data">Merchant Center</a>, the Product <code>key</code> must match the pattern <code>^[A-Za-z0-9_-]{2,256}$</code>.</p>
+     * <p>To update a Product using the <a href="/import-api/overview">Import API</a> and the <a href="/merchant-center/import-data">Merchant Center</a>, the Product <code>key</code> must match the pattern <code>^[A-Za-z0-9_-]{2,256}$</code>.</p>
      *
 
      * @return null|string

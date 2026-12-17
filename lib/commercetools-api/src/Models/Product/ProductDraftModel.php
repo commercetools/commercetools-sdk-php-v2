@@ -255,7 +255,7 @@ final class ProductDraftModel extends JsonObjectModel implements ProductDraft
 
     /**
      * <p>User-defined unique identifier for the Product.</p>
-     * <p>This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Products with the <a href="/api/import-export/overview">Import API</a> and the <a href="/merchant-center/import-data">Merchant Center</a>.</p>
+     * <p>This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Products with the <a href="/import-api/overview">Import API</a> and the <a href="/merchant-center/import-data">Merchant Center</a>.</p>
      *
      *
      * @return null|string
