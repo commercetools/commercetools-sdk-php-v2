@@ -155,6 +155,12 @@ final class ProductProjectionModel extends JsonObjectModel implements ProductPro
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?StateReference
      */
     protected $state;
@@ -202,6 +208,7 @@ final class ProductProjectionModel extends JsonObjectModel implements ProductPro
         ?ProductVariant $masterVariant = null,
         ?ProductVariantCollection $variants = null,
         ?TaxCategoryReference $taxCategory = null,
+        ?string $taxClass = null,
         ?StateReference $state = null,
         ?ReviewRatingStatistics $reviewRatingStatistics = null,
         ?string $priceMode = null,
@@ -227,6 +234,7 @@ final class ProductProjectionModel extends JsonObjectModel implements ProductPro
         $this->masterVariant = $masterVariant;
         $this->variants = $variants;
         $this->taxCategory = $taxCategory;
+        $this->taxClass = $taxClass;
         $this->state = $state;
         $this->reviewRatingStatistics = $reviewRatingStatistics;
         $this->priceMode = $priceMode;
@@ -658,6 +666,27 @@ final class ProductProjectionModel extends JsonObjectModel implements ProductPro
     }
 
     /**
+     * <p>Key of the tax class of the <a href="ctp:api:type:Product">Product</a>, as defined in the <code>classRates</code> of its <code>taxCategory</code>.
+     * Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
+    }
+
+    /**
      * <p><a href="ctp:api:type:State">State</a> of the <a href="ctp:api:type:Product">Product</a>.</p>
      *
      *
@@ -899,6 +928,14 @@ final class ProductProjectionModel extends JsonObjectModel implements ProductPro
     public function setTaxCategory(?TaxCategoryReference $taxCategory): void
     {
         $this->taxCategory = $taxCategory;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

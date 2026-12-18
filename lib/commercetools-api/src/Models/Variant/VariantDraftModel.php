@@ -50,6 +50,12 @@ final class VariantDraftModel extends JsonObjectModel implements VariantDraft
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?ImageCollection
      */
     protected $images;
@@ -75,6 +81,7 @@ final class VariantDraftModel extends JsonObjectModel implements VariantDraft
         ?string $sku = null,
         ?ProductResourceIdentifier $product = null,
         ?bool $publish = null,
+        ?string $taxClass = null,
         ?ImageCollection $images = null,
         ?AttributeCollection $attributes = null,
         ?AssetDraftCollection $assets = null
@@ -83,6 +90,7 @@ final class VariantDraftModel extends JsonObjectModel implements VariantDraft
         $this->sku = $sku;
         $this->product = $product;
         $this->publish = $publish;
+        $this->taxClass = $taxClass;
         $this->images = $images;
         $this->attributes = $attributes;
         $this->assets = $assets;
@@ -169,6 +177,27 @@ final class VariantDraftModel extends JsonObjectModel implements VariantDraft
         }
 
         return $this->publish;
+    }
+
+    /**
+     * <p>Key of the tax class of the Variant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     * <p>The Product must have a <code>taxCategory</code> that defines the tax class in its <code>classRates</code>; otherwise, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
     }
 
     /**
@@ -262,6 +291,14 @@ final class VariantDraftModel extends JsonObjectModel implements VariantDraft
     public function setPublish(?bool $publish): void
     {
         $this->publish = $publish;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

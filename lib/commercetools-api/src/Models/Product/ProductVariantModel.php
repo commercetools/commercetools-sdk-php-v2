@@ -64,6 +64,12 @@ final class ProductVariantModel extends JsonObjectModel implements ProductVarian
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?ImageCollection
      */
     protected $images;
@@ -115,6 +121,7 @@ final class ProductVariantModel extends JsonObjectModel implements ProductVarian
         ?PriceCollection $prices = null,
         ?AttributeCollection $attributes = null,
         ?Price $price = null,
+        ?string $taxClass = null,
         ?ImageCollection $images = null,
         ?AssetCollection $assets = null,
         ?ProductVariantAvailability $availability = null,
@@ -129,6 +136,7 @@ final class ProductVariantModel extends JsonObjectModel implements ProductVarian
         $this->prices = $prices;
         $this->attributes = $attributes;
         $this->price = $price;
+        $this->taxClass = $taxClass;
         $this->images = $images;
         $this->assets = $assets;
         $this->availability = $availability;
@@ -260,6 +268,26 @@ final class ProductVariantModel extends JsonObjectModel implements ProductVarian
         }
 
         return $this->price;
+    }
+
+    /**
+     * <p>Key of the tax class of the ProductVariant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
     }
 
     /**
@@ -458,6 +486,14 @@ final class ProductVariantModel extends JsonObjectModel implements ProductVarian
     public function setPrice(?Price $price): void
     {
         $this->price = $price;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

@@ -51,6 +51,12 @@ final class VariantDraftBuilder implements Builder
 
     /**
 
+     * @var ?string
+     */
+    private $taxClass;
+
+    /**
+
      * @var ?ImageCollection
      */
     private $images;
@@ -111,6 +117,18 @@ final class VariantDraftBuilder implements Builder
     public function getPublish()
     {
         return $this->publish;
+    }
+
+    /**
+     * <p>Key of the tax class of the Variant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     * <p>The Product must have a <code>taxCategory</code> that defines the tax class in its <code>classRates</code>; otherwise, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        return $this->taxClass;
     }
 
     /**
@@ -191,6 +209,17 @@ final class VariantDraftBuilder implements Builder
     }
 
     /**
+     * @param ?string $taxClass
+     * @return $this
+     */
+    public function withTaxClass(?string $taxClass)
+    {
+        $this->taxClass = $taxClass;
+
+        return $this;
+    }
+
+    /**
      * @param ?ImageCollection $images
      * @return $this
      */
@@ -241,6 +270,7 @@ final class VariantDraftBuilder implements Builder
             $this->sku,
             $this->product instanceof ProductResourceIdentifierBuilder ? $this->product->build() : $this->product,
             $this->publish,
+            $this->taxClass,
             $this->images,
             $this->attributes,
             $this->assets

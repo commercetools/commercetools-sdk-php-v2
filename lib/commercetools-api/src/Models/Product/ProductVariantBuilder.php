@@ -65,6 +65,12 @@ final class ProductVariantBuilder implements Builder
 
     /**
 
+     * @var ?string
+     */
+    private $taxClass;
+
+    /**
+
      * @var ?ImageCollection
      */
     private $images;
@@ -172,6 +178,17 @@ final class ProductVariantBuilder implements Builder
     public function getPrice()
     {
         return $this->price instanceof PriceBuilder ? $this->price->build() : $this->price;
+    }
+
+    /**
+     * <p>Key of the tax class of the ProductVariant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        return $this->taxClass;
     }
 
     /**
@@ -325,6 +342,17 @@ final class ProductVariantBuilder implements Builder
     }
 
     /**
+     * @param ?string $taxClass
+     * @return $this
+     */
+    public function withTaxClass(?string $taxClass)
+    {
+        $this->taxClass = $taxClass;
+
+        return $this;
+    }
+
+    /**
      * @param ?ImageCollection $images
      * @return $this
      */
@@ -443,6 +471,7 @@ final class ProductVariantBuilder implements Builder
             $this->prices,
             $this->attributes,
             $this->price instanceof PriceBuilder ? $this->price->build() : $this->price,
+            $this->taxClass,
             $this->images,
             $this->assets,
             $this->availability instanceof ProductVariantAvailabilityBuilder ? $this->availability->build() : $this->availability,

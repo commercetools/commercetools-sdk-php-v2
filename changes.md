@@ -1,21 +1,319 @@
 **Api changes**
 
 <details>
-<summary>MarkDeprecated Type(s)</summary>
+<summary>Added Resource(s)</summary>
 
-- marked type `ProductSearchProjectionParams` as deprecated
-- marked type `FacetRange` as deprecated
-- marked type `FacetResult` as deprecated
-- marked type `FacetResults` as deprecated
-- marked type `FacetTerm` as deprecated
-- marked type `FacetTypes` as deprecated
-- marked type `FilteredFacetResult` as deprecated
-- marked type `ProductProjectionPagedSearchResponse` as deprecated
-- marked type `RangeFacetResult` as deprecated
-- marked type `Suggestion` as deprecated
-- marked type `SuggestionResult` as deprecated
-- marked type `TermFacetResult` as deprecated
-- marked type `TermFacetResultType` as deprecated
+- added resource `/{projectKey}/agents`
+- added resource `/{projectKey}/discount-groups`
+- added resource `/{projectKey}/payment-methods`
+- added resource `/{projectKey}/recurring-orders`
+- added resource `/{projectKey}/recurrence-policies`
+- added resource `/{projectKey}/variant-projections`
+- added resource `/{projectKey}/variants`
+- added resource `/{projectKey}/mcp-servers`
+- added resource `/{projectKey}/agents/intake`
+- added resource `/{projectKey}/agents/intake/v1`
+- added resource `/{projectKey}/agents/intake/v1/responses`
+- added resource `/{projectKey}/as-associate/{associateId}/in-business-unit/key={businessUnitKey}/shopping-lists`
+- added resource `/{projectKey}/as-associate/{associateId}/in-business-unit/key={businessUnitKey}/shopping-lists/key={key}`
+- added resource `/{projectKey}/as-associate/{associateId}/in-business-unit/key={businessUnitKey}/shopping-lists/{ID}`
+- added resource `/{projectKey}/business-units/key={key}/associates/{associateId}`
+- added resource `/{projectKey}/business-units/{businessUnitId}/associates/{associateId}`
+- added resource `/{projectKey}/carts/customer-id={customerId}/merge`
+- added resource `/{projectKey}/discount-groups/key={key}`
+- added resource `/{projectKey}/discount-groups/{ID}`
+- added resource `/{projectKey}/payment-methods/key={key}`
+- added resource `/{projectKey}/payment-methods/{ID}`
+- added resource `/{projectKey}/product-projections/key={key}/variant-attributes`
+- added resource `/{projectKey}/product-projections/{ID}/variant-attributes`
+- added resource `/{projectKey}/recurring-orders/{ID}`
+- added resource `/{projectKey}/recurring-orders/key={key}`
+- added resource `/{projectKey}/recurrence-policies/key={key}`
+- added resource `/{projectKey}/recurrence-policies/{ID}`
+- added resource `/{projectKey}/variant-projections/key={key}`
+- added resource `/{projectKey}/variant-projections/{ID}`
+- added resource `/{projectKey}/variants/bulk`
+- added resource `/{projectKey}/variants/key={key}`
+- added resource `/{projectKey}/variants/{ID}`
+- added resource `/{projectKey}/variants/{ID}/images`
+- added resource `/{projectKey}/extensions/validate`
+- added resource `/{projectKey}/in-store/key={storeKey}/business-units`
+- added resource `/{projectKey}/in-store/key={storeKey}/categories`
+- added resource `/{projectKey}/in-store/key={storeKey}/discount-codes`
+- added resource `/{projectKey}/in-store/key={storeKey}/variant-projections`
+- added resource `/{projectKey}/in-store/key={storeKey}/business-units/key={key}`
+- added resource `/{projectKey}/in-store/key={storeKey}/business-units/{ID}`
+- added resource `/{projectKey}/in-store/key={storeKey}/business-units/key={key}/associates/{associateId}`
+- added resource `/{projectKey}/in-store/key={storeKey}/business-units/{businessUnitId}/associates/{associateId}`
+- added resource `/{projectKey}/in-store/key={storeKey}/carts/customer-id={customerId}/merge`
+- added resource `/{projectKey}/in-store/key={storeKey}/categories/key={key}`
+- added resource `/{projectKey}/in-store/key={storeKey}/categories/{ID}`
+- added resource `/{projectKey}/in-store/key={storeKey}/discount-codes/key={key}`
+- added resource `/{projectKey}/in-store/key={storeKey}/discount-codes/{ID}`
+- added resource `/{projectKey}/in-store/key={storeKey}/product-projections/key={key}/variant-attributes`
+- added resource `/{projectKey}/in-store/key={storeKey}/product-projections/{ID}/variant-attributes`
+- added resource `/{projectKey}/in-store/key={storeKey}/variant-projections/key={key}`
+- added resource `/{projectKey}/in-store/key={storeKey}/variant-projections/{ID}`
+- added resource `/{projectKey}/mcp-servers/types`
+- added resource `/{projectKey}/mcp-servers/key={key}`
+- added resource `/{projectKey}/mcp-servers/{ID}`
+- added resource `/{projectKey}/mcp-servers/types/{mcpServerType}`
+</details>
+
+
+<details>
+<summary>Required Property(s)</summary>
+
+- :warning: changed property `shippingAddressIds` of type `BusinessUnit` to be required
+- :warning: changed property `billingAddressIds` of type `BusinessUnit` to be required
+- :warning: changed property `shippingAddressIds` of type `Company` to be required
+- :warning: changed property `billingAddressIds` of type `Company` to be required
+- :warning: changed property `shippingAddressIds` of type `Division` to be required
+- :warning: changed property `billingAddressIds` of type `Division` to be required
+- :warning: changed property `triggerPattern` of type `CartDiscountPatternTarget` to be required
+- :warning: changed property `shippingAddressIds` of type `Customer` to be required
+- :warning: changed property `billingAddressIds` of type `Customer` to be required
+- :warning: changed property `deleteDaysAfterLastModification` of type `CartsConfiguration` to be required
+- :warning: changed property `deleteDaysAfterLastModification` of type `ShoppingListsConfiguration` to be required
+- changed property `sortOrder` of type `CartDiscountDraft` to be optional
+- changed property `variantSelection` of type `ProductSelectionProductAddedMessage` to be optional
+- changed property `variantExclusion` of type `ProductSelectionProductExcludedMessage` to be optional
+- changed property `oldVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessage` to be optional
+- changed property `newVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessage` to be optional
+- changed property `oldVariantSelection` of type `ProductSelectionVariantSelectionChangedMessage` to be optional
+- changed property `newVariantSelection` of type `ProductSelectionVariantSelectionChangedMessage` to be optional
+- changed property `variantSelection` of type `ProductSelectionProductAddedMessagePayload` to be optional
+- changed property `variantExclusion` of type `ProductSelectionProductExcludedMessagePayload` to be optional
+- changed property `oldVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessagePayload` to be optional
+- changed property `newVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessagePayload` to be optional
+- changed property `oldVariantSelection` of type `ProductSelectionVariantSelectionChangedMessagePayload` to be optional
+- changed property `newVariantSelection` of type `ProductSelectionVariantSelectionChangedMessagePayload` to be optional
+- changed property `images` of type `ProductTailoringSetExternalImagesAction` to be optional
+- changed property `facets` of type `ProductProjectionPagedSearchResponse` to be optional
+</details>
+
+
+<details>
+<summary>MarkDeprecated Property(s)</summary>
+
+- marked property `CountOnCustomLineItemUnits::excludeCount` as deprecated
+- marked property `CountOnLineItemUnits::excludeCount` as deprecated
+- marked property `ProductSearchRequest::productProjectionParameters` as deprecated
+- marked property `ProductSearchResult::productProjection` as deprecated
+- marked property `FacetResult::type` as deprecated
+- marked property `FacetResults::/^[a-z].*$/` as deprecated
+- marked property `FilteredFacetResult::type` as deprecated
+- marked property `ProductProjectionPagedSearchResponse::facets` as deprecated
+- marked property `RangeFacetResult::type` as deprecated
+- marked property `TermFacetResult::type` as deprecated
+- marked property `TermFacetResult::dataType` as deprecated
+</details>
+
+
+<details>
+<summary>Added Property(s)</summary>
+
+- added property `inheritedStores` to type `BusinessUnit`
+- added property `customerGroupAssignments` to type `BusinessUnit`
+- added property `customerGroupAssignments` to type `BusinessUnitDraft`
+- added property `inheritedStores` to type `Company`
+- added property `customerGroupAssignments` to type `Company`
+- added property `customerGroupAssignments` to type `CompanyDraft`
+- added property `inheritedStores` to type `Division`
+- added property `customerGroupAssignments` to type `Division`
+- added property `customerGroupAssignments` to type `DivisionDraft`
+- added property `makeInheritedAssociatesExplicit` to type `BusinessUnitChangeAssociateModeAction`
+- added property `discountGroup` to type `CartDiscount`
+- added property `recurringOrderScope` to type `CartDiscount`
+- added property `participateInBestDealSelection` to type `CartDiscount`
+- added property `discountGroup` to type `CartDiscountDraft`
+- added property `recurringOrderScope` to type `CartDiscountDraft`
+- added property `participateInBestDealSelection` to type `CartDiscountDraft`
+- added property `applicationMode` to type `CartDiscountValueRelative`
+- added property `applicationMode` to type `CartDiscountValueRelativeDraft`
+- added property `priceRoundingMode` to type `Cart`
+- added property `freezeStrategy` to type `Cart`
+- added property `directDiscountsIgnoreCartDiscounts` to type `Cart`
+- added property `recurringPaymentConfiguration` to type `Cart`
+- added property `discountTypeCombination` to type `Cart`
+- added property `lock` to type `Cart`
+- added property `purchaseOrderNumber` to type `Cart`
+- added property `warnings` to type `Cart`
+- added property `priceRoundingMode` to type `CartDraft`
+- added property `directDiscountsIgnoreCartDiscounts` to type `CartDraft`
+- added property `purchaseOrderNumber` to type `CartDraft`
+- added property `recurrenceInfo` to type `CustomLineItem`
+- added property `recurrenceInfo` to type `CustomLineItemDraft`
+- added property `participateInBestDealSelection` to type `DirectDiscount`
+- added property `participateInBestDealSelection` to type `DirectDiscountDraft`
+- added property `taxRoundingTarget` to type `ExternalTaxRateDraft`
+- added property `reservation` to type `LineItem`
+- added property `recurrenceInfo` to type `LineItem`
+- added property `recurrenceInfo` to type `LineItemDraft`
+- added property `estimatedDelivery` to type `ShippingInfo`
+- added property `recurrenceInfo` to type `CartAddCustomLineItemAction`
+- added property `recurrenceInfo` to type `CartAddLineItemAction`
+- added property `estimatedDelivery` to type `CartAddShippingMethodAction`
+- added property `strategy` to type `CartFreezeCartAction`
+- added property `estimatedDelivery` to type `CartSetCustomShippingMethodAction`
+- added property `estimatedDelivery` to type `CartSetShippingMethodAction`
+- added property `stores` to type `Category`
+- added property `warnings` to type `Category`
+- added property `stores` to type `CategoryDraft`
+- added property `isPlatformClient` to type `ClientLogging`
+- added property `isPlatformClient` to type `CreatedBy`
+- added property `isPlatformClient` to type `LastModifiedBy`
+- added property `recurrencePolicy` to type `Price`
+- added property `recurrencePolicy` to type `PriceDraft`
+- added property `customerGroupAssignments` to type `Customer`
+- added property `invalidateOlderTokens` to type `CustomerCreateEmailToken`
+- added property `invalidateOlderTokens` to type `CustomerCreatePasswordResetToken`
+- added property `customerGroupAssignments` to type `CustomerDraft`
+- added property `invalidateOlderTokens` to type `CustomerToken`
+- added property `stores` to type `DiscountCode`
+- added property `dependencies` to type `Extension`
+- added property `expansionPaths` to type `Extension`
+- added property `additionalContext` to type `Extension`
+- added property `dependencies` to type `ExtensionDraft`
+- added property `expansionPaths` to type `ExtensionDraft`
+- added property `additionalContext` to type `ExtensionDraft`
+- added property `oldResource` to type `ExtensionInput`
+- added property `minCartQuantity` to type `InventoryEntry`
+- added property `maxCartQuantity` to type `InventoryEntry`
+- added property `reservationExpirationInMinutes` to type `InventoryEntry`
+- added property `stockLevels` to type `InventoryEntry`
+- added property `minCartQuantity` to type `InventoryEntryDraft`
+- added property `maxCartQuantity` to type `InventoryEntryDraft`
+- added property `reservationExpirationInMinutes` to type `InventoryEntryDraft`
+- added property `stockLevels` to type `InventoryEntryDraft`
+- added property `recurrenceInfo` to type `MyLineItemDraft`
+- added property `interfaceId` to type `MyTransactionDraft`
+- added property `recurrenceInfo` to type `MyCartAddLineItemAction`
+- added property `addressRoles` to type `BusinessUnitAddressChangedMessage`
+- added property `addressRoles` to type `BusinessUnitAddressRemovedMessage`
+- added property `addressRoles` to type `CustomerAddressChangedMessage`
+- added property `addressRoles` to type `CustomerAddressRemovedMessage`
+- added property `email` to type `CustomerDeletedMessage`
+- added property `oldEmail` to type `CustomerEmailChangedMessage`
+- added property `value` to type `CustomerEmailTokenCreatedMessage`
+- added property `invalidateOlderTokens` to type `CustomerEmailTokenCreatedMessage`
+- added property `value` to type `CustomerPasswordTokenCreatedMessage`
+- added property `invalidateOlderTokens` to type `CustomerPasswordTokenCreatedMessage`
+- added property `sku` to type `InventoryEntryQuantitySetMessage`
+- added property `paymentRef` to type `OrderPaymentAddedMessage`
+- added property `attributes` to type `ProductTailoringCreatedMessage`
+- added property `addressRoles` to type `BusinessUnitAddressChangedMessagePayload`
+- added property `addressRoles` to type `BusinessUnitAddressRemovedMessagePayload`
+- added property `addressRoles` to type `CustomerAddressChangedMessagePayload`
+- added property `addressRoles` to type `CustomerAddressRemovedMessagePayload`
+- added property `email` to type `CustomerDeletedMessagePayload`
+- added property `oldEmail` to type `CustomerEmailChangedMessagePayload`
+- added property `value` to type `CustomerEmailTokenCreatedMessagePayload`
+- added property `invalidateOlderTokens` to type `CustomerEmailTokenCreatedMessagePayload`
+- added property `value` to type `CustomerPasswordTokenCreatedMessagePayload`
+- added property `invalidateOlderTokens` to type `CustomerPasswordTokenCreatedMessagePayload`
+- added property `sku` to type `InventoryEntryQuantitySetMessagePayload`
+- added property `paymentRef` to type `OrderPaymentAddedMessagePayload`
+- added property `attributes` to type `ProductTailoringCreatedMessagePayload`
+- added property `priceRoundingMode` to type `StagedOrder`
+- added property `directDiscountsIgnoreCartDiscounts` to type `StagedOrder`
+- added property `recurringOrder` to type `StagedOrder`
+- added property `discountTypeCombination` to type `StagedOrder`
+- added property `recurrenceInfo` to type `StagedOrderAddCustomLineItemAction`
+- added property `recurrenceInfo` to type `StagedOrderAddLineItemAction`
+- added property `taxedPrice` to type `CustomLineItemImportDraft`
+- added property `taxedPrice` to type `LineItemImportDraft`
+- added property `priceMode` to type `LineItemImportDraft`
+- added property `totalPrice` to type `LineItemImportDraft`
+- added property `priceRoundingMode` to type `Order`
+- added property `directDiscountsIgnoreCartDiscounts` to type `Order`
+- added property `recurringOrder` to type `Order`
+- added property `discountTypeCombination` to type `Order`
+- added property `priceRoundingMode` to type `OrderImportDraft`
+- added property `taxedPrice` to type `ShippingInfoImportDraft`
+- added property `token` to type `PaymentMethodInfo`
+- added property `interfaceAccount` to type `PaymentMethodInfo`
+- added property `custom` to type `PaymentMethodInfo`
+- added property `interfaceId` to type `Transaction`
+- added property `interfaceId` to type `TransactionDraft`
+- added property `custom` to type `ProductDiscount`
+- added property `custom` to type `ProductDiscountDraft`
+- added property `priceCustomerGroupAssignments` to type `ProductSearchProjectionParams`
+- added property `userQuery` to type `ProductSearchRequest`
+- added property `attributes` to type `ProductTailoringData`
+- added property `attributes` to type `ProductTailoringDraft`
+- added property `attributes` to type `ProductTailoringInStoreDraft`
+- added property `level` to type `AttributeDefinition`
+- added property `savedToLineItem` to type `AttributeDefinition`
+- added property `level` to type `AttributeDefinitionDraft`
+- added property `savedToLineItem` to type `AttributeDefinitionDraft`
+- added property `/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/` to type `CategoryOrderHints`
+- added property `taxClass` to type `Product`
+- added property `attributes` to type `ProductData`
+- added property `defaultVariant` to type `ProductData`
+- added property `taxClass` to type `ProductDraft`
+- added property `attributes` to type `ProductDraft`
+- added property `taxClass` to type `ProductProjection`
+- added property `attributes` to type `ProductProjection`
+- added property `taxClass` to type `ProductVariant`
+- added property `recurrencePrices` to type `ProductVariant`
+- added property `/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/` to type `ProductVariantChannelAvailabilityMap`
+- added property `taxClass` to type `ProductVariantDraft`
+- added property `taxClass` to type `ProductAddVariantAction`
+- added property `priceRoundingMode` to type `CartsConfiguration`
+- added property `taxRoundingMode` to type `CartsConfiguration`
+- added property `externalIdpSettings` to type `Project`
+- added property `inventory` to type `Project`
+- added property `discounts` to type `Project`
+- added property `productCatalogModel` to type `Project`
+- added property `priceRoundingMode` to type `QuoteRequest`
+- added property `directDiscountsIgnoreCartDiscounts` to type `QuoteRequest`
+- added property `priceRoundingMode` to type `Quote`
+- added property `directDiscountsIgnoreCartDiscounts` to type `Quote`
+- added property `stores` to type `ShippingMethod`
+- added property `carrier` to type `ShippingMethod`
+- added property `stores` to type `ShippingMethodDraft`
+- added property `carrier` to type `ShippingMethodDraft`
+- added property `businessUnit` to type `ShoppingList`
+- added property `businessUnit` to type `ShoppingListDraft`
+- added property `published` to type `ShoppingListLineItem`
+- added property `recurrencePolicy` to type `StandalonePrice`
+- added property `recurrencePolicy` to type `StandalonePriceDraft`
+- added property `minimumQuantity` to type `StandalonePriceRemovePriceTierAction`
+- added property `storefront` to type `Store`
+- added property `storefront` to type `StoreDraft`
+- added property `events` to type `Subscription`
+- added property `events` to type `SubscriptionDraft`
+- added property `classRates` to type `TaxCategory`
+- added property `managedRates` to type `TaxCategory`
+- added property `managedRates` to type `TaxCategoryDraft`
+- added property `classRates` to type `TaxCategoryDraft`
+- added property `taxRoundingTarget` to type `TaxRate`
+- added property `taxRoundingTarget` to type `TaxRateDraft`
+</details>
+
+
+<details>
+<summary>Changed Property(s)</summary>
+
+- :warning: changed property `discount` of type `DiscountedTotalPricePortion` from type `CartDiscountReference` to `Reference`
+- :warning: changed property `actions` of type `MyBusinessUnitUpdate` from type `BusinessUnitUpdateAction[]` to `MyBusinessUnitUpdateAction[]`
+- :warning: changed property `paymentMethodInfo` of type `MyPaymentDraft` from type `PaymentMethodInfo` to `PaymentMethodInfoDraft`
+- :warning: changed property `paymentMethodInfo` of type `PaymentDraft` from type `PaymentMethodInfo` to `PaymentMethodInfoDraft`
+- :warning: changed property `expand` of type `ProductSearchProjectionParams` from type `Expansion[]` to `string[]`
+- :warning: changed property `count` of type `ReviewRatingStatistics` from type `integer` to `number`
+- :warning: changed property `filter` of type `SearchSorting` from type `SearchQueryExpression` to `SearchQuery`
+</details>
+
+
+<details>
+<summary>Removed Property(s)</summary>
+
+- :warning: removed property `payment` from type `OrderPaymentAddedMessage`
+- :warning: removed property `payment` from type `OrderPaymentAddedMessagePayload`
+- :warning: removed property `/[0-9].[0-9]*[1-9]/` from type `CategoryOrderHints`
+- :warning: removed property `//` from type `ProductVariantChannelAvailabilityMap`
+- :warning: removed property `tierMinimumQuantity` from type `StandalonePriceRemovePriceTierAction`
 </details>
 
 
@@ -32,18 +330,14 @@
 
 
 <details>
-<summary>Deprecated Type(s)</summary>
-
-- type `ProductLegacySetSkuAction` is removed
-</details>
-
-
-<details>
 <summary>Added Type(s)</summary>
 
 - added type `AgentBusinessUnitAmbiguousError`
 - added type `AgentBusinessUnitLimitExceededError`
 - added type `AgentBusinessUnitUnresolvedError`
+- added type `AgentCustomFieldLabels`
+- added type `AgentCustomFieldsMisconfiguredWarning`
+- added type `AgentCustomFieldsNotExtractedWarning`
 - added type `AgentExtractionFailedError`
 - added type `AgentFeatureDisabledError`
 - added type `AgentFileNotProcessedWarning`
@@ -60,6 +354,7 @@
 - added type `AgentProductsNotFoundError`
 - added type `AgentProductsNotFoundWarning`
 - added type `AgentQuoteRequestCreationFailedError`
+- added type `AgentRequiredCustomFieldsMissingWarning`
 - added type `AgentResponsesAuthError`
 - added type `AgentResponsesCartSuccess`
 - added type `AgentResponsesErrorResponse`
@@ -104,6 +399,7 @@
 - added type `BusinessUnitSetCustomerGroupAssignmentsAction`
 - added type `BusinessUnitSetUnitTypeAction`
 - added type `CartDiscountSetDiscountGroupAction`
+- added type `CartDiscountSetParticipateInBestDealSelectionAction`
 - added type `CartDiscountSetRecurringOrderScopeAction`
 - added type `AbsoluteAllocation`
 - added type `AbsoluteAllocationDraft`
@@ -256,15 +552,25 @@
 - added type `ParameterOverride`
 - added type `RemoveToolCustomizationTarget`
 - added type `ToolCustomization`
+- added type `UCPShopperMcpServerConfig`
+- added type `UCPShopperMcpServerConfigDraft`
 - added type `McpServerAddToolAction`
 - added type `McpServerAddToolCustomizationAction`
 - added type `McpServerRemoveToolAction`
 - added type `McpServerRemoveToolCustomizationAction`
 - added type `McpServerSetAuthenticationModeAction`
+- added type `McpServerSetCountryAction`
+- added type `McpServerSetCurrencyCodeAction`
 - added type `McpServerSetDescriptionAction`
+- added type `McpServerSetDistributionChannelAction`
+- added type `McpServerSetInventoryModeAction`
 - added type `McpServerSetJsonOutputFilteringAction`
+- added type `McpServerSetLocaleAction`
 - added type `McpServerSetNameAction`
+- added type `McpServerSetRequireStockForChannelAction`
 - added type `McpServerSetStateAction`
+- added type `McpServerSetStoreAction`
+- added type `McpServerSetSupplyChannelAction`
 - added type `McpServerSetToolCustomizationsAction`
 - added type `McpServerSetToolOutputFormattingAction`
 - added type `McpServerSetToolsAction`
@@ -498,6 +804,8 @@
 - added type `ProductDiscountValueFixedDraft`
 - added type `ProductDiscountSetCustomFieldAction`
 - added type `ProductDiscountSetCustomTypeAction`
+- added type `ProductSearchUserQuery`
+- added type `ProductSearchUserQueryMode`
 - added type `ProductSearchFacetResultStats`
 - added type `ProductSearchFacetStatsExpression`
 - added type `ProductSearchFacetStatsValue`
@@ -507,13 +815,20 @@
 - added type `ProductTypeSetSavedToLineItemAction`
 - added type `ProductSetDefaultVariantAction`
 - added type `ProductSetProductAttributeAction`
+- added type `ProductSetProductVariantTaxClassAction`
+- added type `ProductSetTaxClassAction`
 - added type `DiscountCombinationMode`
 - added type `DiscountsConfiguration`
+- added type `ExternalIdpSettings`
+- added type `IdpClientCredentials`
+- added type `IdpClientSecretBasic`
+- added type `IdpClientSecretPost`
 - added type `InventoryConfiguration`
 - added type `ProductCatalogModel`
 - added type `ProjectChangePriceRoundingModeAction`
 - added type `ProjectChangeTaxRoundingModeAction`
 - added type `ProjectSetDiscountsConfigurationAction`
+- added type `ProjectSetExternalIdpSettingsAction`
 - added type `ProjectSetProductCatalogModelAction`
 - added type `ProjectSetReleaseExpiredReservationsAction`
 - added type `ProjectSetReservationExpirationInMinutesAction`
@@ -604,7 +919,20 @@
 - added type `EventType`
 - added type `SubscriptionNotification`
 - added type `SubscriptionSetEventsAction`
+- added type `ManagedTaxRateDraft`
+- added type `ManagedTaxRates`
+- added type `ManagedTaxRatesDraft`
+- added type `TaxClassRate`
+- added type `TaxClassRates`
+- added type `TaxClassRatesDraft`
 - added type `TaxRoundingTarget`
+- added type `TaxCategoryAddManagedTaxRateAction`
+- added type `TaxCategoryAddTaxClassAction`
+- added type `TaxCategoryChangeManagedTaxRateAction`
+- added type `TaxCategoryRemoveManagedTaxRateAction`
+- added type `TaxCategoryRemoveTaxClassAction`
+- added type `TaxCategoryRemoveTaxClassRateAction`
+- added type `TaxCategorySetTaxClassRateAction`
 - added type `TypeRemoveEnumValuesAction`
 - added type `TypeRemoveLocalizedEnumValuesAction`
 - added type `VariantAttributes`
@@ -652,11 +980,38 @@
 - added type `VariantSetImagesAction`
 - added type `VariantSetKeyAction`
 - added type `VariantSetSkuAction`
+- added type `VariantSetTaxClassAction`
 - added type `VariantUnpublishAction`
 - added type `CannotChangeReservationExpiryWarning`
 - added type `CannotCreateReservationWarning`
 - added type `CannotUpdateReservationWarning`
 - added type `StoreSettingOngoingWarning`
+</details>
+
+
+<details>
+<summary>Deprecated Type(s)</summary>
+
+- type `ProductLegacySetSkuAction` is removed
+</details>
+
+
+<details>
+<summary>MarkDeprecated Type(s)</summary>
+
+- marked type `ProductSearchProjectionParams` as deprecated
+- marked type `FacetRange` as deprecated
+- marked type `FacetResult` as deprecated
+- marked type `FacetResults` as deprecated
+- marked type `FacetTerm` as deprecated
+- marked type `FacetTypes` as deprecated
+- marked type `FilteredFacetResult` as deprecated
+- marked type `ProductProjectionPagedSearchResponse` as deprecated
+- marked type `RangeFacetResult` as deprecated
+- marked type `Suggestion` as deprecated
+- marked type `SuggestionResult` as deprecated
+- marked type `TermFacetResult` as deprecated
+- marked type `TermFacetResultType` as deprecated
 </details>
 
 
@@ -668,244 +1023,57 @@
 
 
 <details>
-<summary>Required Property(s)</summary>
+<summary>Added QueryParameter(s)</summary>
 
-- changed property `sortOrder` of type `CartDiscountDraft` to be optional
-- changed property `variantSelection` of type `ProductSelectionProductAddedMessage` to be optional
-- changed property `variantExclusion` of type `ProductSelectionProductExcludedMessage` to be optional
-- changed property `oldVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessage` to be optional
-- changed property `newVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessage` to be optional
-- changed property `oldVariantSelection` of type `ProductSelectionVariantSelectionChangedMessage` to be optional
-- changed property `newVariantSelection` of type `ProductSelectionVariantSelectionChangedMessage` to be optional
-- changed property `variantSelection` of type `ProductSelectionProductAddedMessagePayload` to be optional
-- changed property `variantExclusion` of type `ProductSelectionProductExcludedMessagePayload` to be optional
-- changed property `oldVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessagePayload` to be optional
-- changed property `newVariantExclusion` of type `ProductSelectionVariantExclusionChangedMessagePayload` to be optional
-- changed property `oldVariantSelection` of type `ProductSelectionVariantSelectionChangedMessagePayload` to be optional
-- changed property `newVariantSelection` of type `ProductSelectionVariantSelectionChangedMessagePayload` to be optional
-- changed property `images` of type `ProductTailoringSetExternalImagesAction` to be optional
-- changed property `facets` of type `ProductProjectionPagedSearchResponse` to be optional
-- :warning: changed property `shippingAddressIds` of type `BusinessUnit` to be required
-- :warning: changed property `billingAddressIds` of type `BusinessUnit` to be required
-- :warning: changed property `shippingAddressIds` of type `Company` to be required
-- :warning: changed property `billingAddressIds` of type `Company` to be required
-- :warning: changed property `shippingAddressIds` of type `Division` to be required
-- :warning: changed property `billingAddressIds` of type `Division` to be required
-- :warning: changed property `triggerPattern` of type `CartDiscountPatternTarget` to be required
-- :warning: changed property `shippingAddressIds` of type `Customer` to be required
-- :warning: changed property `billingAddressIds` of type `Customer` to be required
-- :warning: changed property `deleteDaysAfterLastModification` of type `CartsConfiguration` to be required
-- :warning: changed property `deleteDaysAfterLastModification` of type `ShoppingListsConfiguration` to be required
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/products`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/products`
+- added query parameter `priceCustomerGroupAssignments` to method `post /{projectKey}/products`
+- added query parameter `priceRecurrencePolicy` to method `post /{projectKey}/products`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections`
+- added query parameter `filter[attributes]` to method `get /{projectKey}/product-projections`
+- added query parameter `dataErasure` to method `delete /{projectKey}/business-units/key={key}`
+- added query parameter `dataErasure` to method `delete /{projectKey}/business-units/{ID}`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/products/key={key}`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/products/key={key}`
+- added query parameter `priceCustomerGroupAssignments` to method `post /{projectKey}/products/key={key}`
+- added query parameter `priceRecurrencePolicy` to method `post /{projectKey}/products/key={key}`
+- added query parameter `priceCustomerGroupAssignments` to method `delete /{projectKey}/products/key={key}`
+- added query parameter `priceRecurrencePolicy` to method `delete /{projectKey}/products/key={key}`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/products/{ID}`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/products/{ID}`
+- added query parameter `priceCustomerGroupAssignments` to method `post /{projectKey}/products/{ID}`
+- added query parameter `priceRecurrencePolicy` to method `post /{projectKey}/products/{ID}`
+- added query parameter `priceCustomerGroupAssignments` to method `delete /{projectKey}/products/{ID}`
+- added query parameter `priceRecurrencePolicy` to method `delete /{projectKey}/products/{ID}`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections/search`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections/search`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections/key={key}`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections/key={key}`
+- added query parameter `filter[attributes]` to method `get /{projectKey}/product-projections/key={key}`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections/{ID}`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections/{ID}`
+- added query parameter `filter[attributes]` to method `get /{projectKey}/product-projections/{ID}`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/key={key}`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/key={key}`
+- added query parameter `filter[attributes]` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/key={key}`
+- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/{ID}`
+- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/{ID}`
+- added query parameter `filter[attributes]` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/{ID}`
 </details>
 
 
 <details>
-<summary>Removed Property(s)</summary>
+<summary>Removed QueryParameter(s)</summary>
 
-- :warning: removed property `payment` from type `OrderPaymentAddedMessage`
-- :warning: removed property `payment` from type `OrderPaymentAddedMessagePayload`
-- :warning: removed property `/[0-9].[0-9]*[1-9]/` from type `CategoryOrderHints`
-- :warning: removed property `//` from type `ProductVariantChannelAvailabilityMap`
-- :warning: removed property `tierMinimumQuantity` from type `StandalonePriceRemovePriceTierAction`
+- :warning: removed query parameter `withTotal` from method `get /{projectKey}/product-projections/search`
 </details>
 
 
 <details>
-<summary>Added Property(s)</summary>
+<summary>Removed Enum(s)</summary>
 
-- added property `inheritedStores` to type `BusinessUnit`
-- added property `customerGroupAssignments` to type `BusinessUnit`
-- added property `customerGroupAssignments` to type `BusinessUnitDraft`
-- added property `inheritedStores` to type `Company`
-- added property `customerGroupAssignments` to type `Company`
-- added property `customerGroupAssignments` to type `CompanyDraft`
-- added property `inheritedStores` to type `Division`
-- added property `customerGroupAssignments` to type `Division`
-- added property `customerGroupAssignments` to type `DivisionDraft`
-- added property `makeInheritedAssociatesExplicit` to type `BusinessUnitChangeAssociateModeAction`
-- added property `discountGroup` to type `CartDiscount`
-- added property `recurringOrderScope` to type `CartDiscount`
-- added property `discountGroup` to type `CartDiscountDraft`
-- added property `recurringOrderScope` to type `CartDiscountDraft`
-- added property `applicationMode` to type `CartDiscountValueRelative`
-- added property `applicationMode` to type `CartDiscountValueRelativeDraft`
-- added property `priceRoundingMode` to type `Cart`
-- added property `freezeStrategy` to type `Cart`
-- added property `directDiscountsIgnoreCartDiscounts` to type `Cart`
-- added property `recurringPaymentConfiguration` to type `Cart`
-- added property `discountTypeCombination` to type `Cart`
-- added property `lock` to type `Cart`
-- added property `purchaseOrderNumber` to type `Cart`
-- added property `warnings` to type `Cart`
-- added property `priceRoundingMode` to type `CartDraft`
-- added property `directDiscountsIgnoreCartDiscounts` to type `CartDraft`
-- added property `purchaseOrderNumber` to type `CartDraft`
-- added property `recurrenceInfo` to type `CustomLineItem`
-- added property `recurrenceInfo` to type `CustomLineItemDraft`
-- added property `participateInBestDealSelection` to type `DirectDiscount`
-- added property `participateInBestDealSelection` to type `DirectDiscountDraft`
-- added property `taxRoundingTarget` to type `ExternalTaxRateDraft`
-- added property `reservation` to type `LineItem`
-- added property `recurrenceInfo` to type `LineItem`
-- added property `recurrenceInfo` to type `LineItemDraft`
-- added property `estimatedDelivery` to type `ShippingInfo`
-- added property `recurrenceInfo` to type `CartAddCustomLineItemAction`
-- added property `recurrenceInfo` to type `CartAddLineItemAction`
-- added property `estimatedDelivery` to type `CartAddShippingMethodAction`
-- added property `strategy` to type `CartFreezeCartAction`
-- added property `estimatedDelivery` to type `CartSetCustomShippingMethodAction`
-- added property `estimatedDelivery` to type `CartSetShippingMethodAction`
-- added property `stores` to type `Category`
-- added property `warnings` to type `Category`
-- added property `stores` to type `CategoryDraft`
-- added property `isPlatformClient` to type `ClientLogging`
-- added property `isPlatformClient` to type `CreatedBy`
-- added property `isPlatformClient` to type `LastModifiedBy`
-- added property `recurrencePolicy` to type `Price`
-- added property `recurrencePolicy` to type `PriceDraft`
-- added property `customerGroupAssignments` to type `Customer`
-- added property `invalidateOlderTokens` to type `CustomerCreateEmailToken`
-- added property `invalidateOlderTokens` to type `CustomerCreatePasswordResetToken`
-- added property `customerGroupAssignments` to type `CustomerDraft`
-- added property `invalidateOlderTokens` to type `CustomerToken`
-- added property `stores` to type `DiscountCode`
-- added property `dependencies` to type `Extension`
-- added property `expansionPaths` to type `Extension`
-- added property `additionalContext` to type `Extension`
-- added property `dependencies` to type `ExtensionDraft`
-- added property `expansionPaths` to type `ExtensionDraft`
-- added property `additionalContext` to type `ExtensionDraft`
-- added property `oldResource` to type `ExtensionInput`
-- added property `minCartQuantity` to type `InventoryEntry`
-- added property `maxCartQuantity` to type `InventoryEntry`
-- added property `reservationExpirationInMinutes` to type `InventoryEntry`
-- added property `stockLevels` to type `InventoryEntry`
-- added property `minCartQuantity` to type `InventoryEntryDraft`
-- added property `maxCartQuantity` to type `InventoryEntryDraft`
-- added property `reservationExpirationInMinutes` to type `InventoryEntryDraft`
-- added property `stockLevels` to type `InventoryEntryDraft`
-- added property `recurrenceInfo` to type `MyLineItemDraft`
-- added property `interfaceId` to type `MyTransactionDraft`
-- added property `recurrenceInfo` to type `MyCartAddLineItemAction`
-- added property `addressRoles` to type `BusinessUnitAddressChangedMessage`
-- added property `addressRoles` to type `BusinessUnitAddressRemovedMessage`
-- added property `addressRoles` to type `CustomerAddressChangedMessage`
-- added property `addressRoles` to type `CustomerAddressRemovedMessage`
-- added property `email` to type `CustomerDeletedMessage`
-- added property `oldEmail` to type `CustomerEmailChangedMessage`
-- added property `value` to type `CustomerEmailTokenCreatedMessage`
-- added property `invalidateOlderTokens` to type `CustomerEmailTokenCreatedMessage`
-- added property `value` to type `CustomerPasswordTokenCreatedMessage`
-- added property `invalidateOlderTokens` to type `CustomerPasswordTokenCreatedMessage`
-- added property `sku` to type `InventoryEntryQuantitySetMessage`
-- added property `paymentRef` to type `OrderPaymentAddedMessage`
-- added property `attributes` to type `ProductTailoringCreatedMessage`
-- added property `addressRoles` to type `BusinessUnitAddressChangedMessagePayload`
-- added property `addressRoles` to type `BusinessUnitAddressRemovedMessagePayload`
-- added property `addressRoles` to type `CustomerAddressChangedMessagePayload`
-- added property `addressRoles` to type `CustomerAddressRemovedMessagePayload`
-- added property `email` to type `CustomerDeletedMessagePayload`
-- added property `oldEmail` to type `CustomerEmailChangedMessagePayload`
-- added property `value` to type `CustomerEmailTokenCreatedMessagePayload`
-- added property `invalidateOlderTokens` to type `CustomerEmailTokenCreatedMessagePayload`
-- added property `value` to type `CustomerPasswordTokenCreatedMessagePayload`
-- added property `invalidateOlderTokens` to type `CustomerPasswordTokenCreatedMessagePayload`
-- added property `sku` to type `InventoryEntryQuantitySetMessagePayload`
-- added property `paymentRef` to type `OrderPaymentAddedMessagePayload`
-- added property `attributes` to type `ProductTailoringCreatedMessagePayload`
-- added property `priceRoundingMode` to type `StagedOrder`
-- added property `directDiscountsIgnoreCartDiscounts` to type `StagedOrder`
-- added property `recurringOrder` to type `StagedOrder`
-- added property `discountTypeCombination` to type `StagedOrder`
-- added property `recurrenceInfo` to type `StagedOrderAddCustomLineItemAction`
-- added property `recurrenceInfo` to type `StagedOrderAddLineItemAction`
-- added property `taxedPrice` to type `CustomLineItemImportDraft`
-- added property `taxedPrice` to type `LineItemImportDraft`
-- added property `priceMode` to type `LineItemImportDraft`
-- added property `totalPrice` to type `LineItemImportDraft`
-- added property `priceRoundingMode` to type `Order`
-- added property `directDiscountsIgnoreCartDiscounts` to type `Order`
-- added property `recurringOrder` to type `Order`
-- added property `discountTypeCombination` to type `Order`
-- added property `priceRoundingMode` to type `OrderImportDraft`
-- added property `taxedPrice` to type `ShippingInfoImportDraft`
-- added property `token` to type `PaymentMethodInfo`
-- added property `interfaceAccount` to type `PaymentMethodInfo`
-- added property `custom` to type `PaymentMethodInfo`
-- added property `interfaceId` to type `Transaction`
-- added property `interfaceId` to type `TransactionDraft`
-- added property `custom` to type `ProductDiscount`
-- added property `custom` to type `ProductDiscountDraft`
-- added property `priceCustomerGroupAssignments` to type `ProductSearchProjectionParams`
-- added property `attributes` to type `ProductTailoringData`
-- added property `attributes` to type `ProductTailoringDraft`
-- added property `attributes` to type `ProductTailoringInStoreDraft`
-- added property `level` to type `AttributeDefinition`
-- added property `savedToLineItem` to type `AttributeDefinition`
-- added property `level` to type `AttributeDefinitionDraft`
-- added property `savedToLineItem` to type `AttributeDefinitionDraft`
-- added property `/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/` to type `CategoryOrderHints`
-- added property `attributes` to type `ProductData`
-- added property `defaultVariant` to type `ProductData`
-- added property `attributes` to type `ProductDraft`
-- added property `attributes` to type `ProductProjection`
-- added property `recurrencePrices` to type `ProductVariant`
-- added property `/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/` to type `ProductVariantChannelAvailabilityMap`
-- added property `priceRoundingMode` to type `CartsConfiguration`
-- added property `taxRoundingMode` to type `CartsConfiguration`
-- added property `inventory` to type `Project`
-- added property `discounts` to type `Project`
-- added property `productCatalogModel` to type `Project`
-- added property `priceRoundingMode` to type `QuoteRequest`
-- added property `directDiscountsIgnoreCartDiscounts` to type `QuoteRequest`
-- added property `priceRoundingMode` to type `Quote`
-- added property `directDiscountsIgnoreCartDiscounts` to type `Quote`
-- added property `stores` to type `ShippingMethod`
-- added property `carrier` to type `ShippingMethod`
-- added property `stores` to type `ShippingMethodDraft`
-- added property `carrier` to type `ShippingMethodDraft`
-- added property `businessUnit` to type `ShoppingList`
-- added property `businessUnit` to type `ShoppingListDraft`
-- added property `published` to type `ShoppingListLineItem`
-- added property `recurrencePolicy` to type `StandalonePrice`
-- added property `recurrencePolicy` to type `StandalonePriceDraft`
-- added property `minimumQuantity` to type `StandalonePriceRemovePriceTierAction`
-- added property `storefront` to type `Store`
-- added property `storefront` to type `StoreDraft`
-- added property `events` to type `Subscription`
-- added property `events` to type `SubscriptionDraft`
-- added property `taxRoundingTarget` to type `TaxRate`
-- added property `taxRoundingTarget` to type `TaxRateDraft`
-</details>
-
-
-<details>
-<summary>Changed Property(s)</summary>
-
-- :warning: changed property `discount` of type `DiscountedTotalPricePortion` from type `CartDiscountReference` to `Reference`
-- :warning: changed property `actions` of type `MyBusinessUnitUpdate` from type `BusinessUnitUpdateAction[]` to `MyBusinessUnitUpdateAction[]`
-- :warning: changed property `paymentMethodInfo` of type `MyPaymentDraft` from type `PaymentMethodInfo` to `PaymentMethodInfoDraft`
-- :warning: changed property `paymentMethodInfo` of type `PaymentDraft` from type `PaymentMethodInfo` to `PaymentMethodInfoDraft`
-- :warning: changed property `expand` of type `ProductSearchProjectionParams` from type `Expansion[]` to `string[]`
-- :warning: changed property `count` of type `ReviewRatingStatistics` from type `integer` to `number`
-- :warning: changed property `filter` of type `SearchSorting` from type `SearchQueryExpression` to `SearchQuery`
-</details>
-
-
-<details>
-<summary>MarkDeprecated Property(s)</summary>
-
-- marked property `CountOnCustomLineItemUnits::excludeCount` as deprecated
-- marked property `CountOnLineItemUnits::excludeCount` as deprecated
-- marked property `ProductSearchRequest::productProjectionParameters` as deprecated
-- marked property `ProductSearchResult::productProjection` as deprecated
-- marked property `FacetResult::type` as deprecated
-- marked property `FacetResults::/^[a-z].*$/` as deprecated
-- marked property `FilteredFacetResult::type` as deprecated
-- marked property `ProductProjectionPagedSearchResponse::facets` as deprecated
-- marked property `RangeFacetResult::type` as deprecated
-- marked property `TermFacetResult::type` as deprecated
-- marked property `TermFacetResult::dataType` as deprecated
+- :warning: removed enum `product-tailoring` from type `ResourceTypeId`
 </details>
 
 
@@ -952,118 +1120,11 @@
 
 
 <details>
-<summary>Removed Enum(s)</summary>
+<summary>MarkDeprecated Method(s)</summary>
 
-- :warning: removed enum `product-tailoring` from type `ResourceTypeId`
-</details>
-
-
-<details>
-<summary>Added Resource(s)</summary>
-
-- added resource `/{projectKey}/agents`
-- added resource `/{projectKey}/discount-groups`
-- added resource `/{projectKey}/payment-methods`
-- added resource `/{projectKey}/recurring-orders`
-- added resource `/{projectKey}/recurrence-policies`
-- added resource `/{projectKey}/variant-projections`
-- added resource `/{projectKey}/variants`
-- added resource `/{projectKey}/mcp-servers`
-- added resource `/{projectKey}/agents/intake`
-- added resource `/{projectKey}/agents/intake/v1`
-- added resource `/{projectKey}/agents/intake/v1/responses`
-- added resource `/{projectKey}/as-associate/{associateId}/in-business-unit/key={businessUnitKey}/shopping-lists`
-- added resource `/{projectKey}/as-associate/{associateId}/in-business-unit/key={businessUnitKey}/shopping-lists/key={key}`
-- added resource `/{projectKey}/as-associate/{associateId}/in-business-unit/key={businessUnitKey}/shopping-lists/{ID}`
-- added resource `/{projectKey}/business-units/key={key}/associates/{associateId}`
-- added resource `/{projectKey}/business-units/{businessUnitId}/associates/{associateId}`
-- added resource `/{projectKey}/carts/customer-id={customerId}/merge`
-- added resource `/{projectKey}/discount-groups/key={key}`
-- added resource `/{projectKey}/discount-groups/{ID}`
-- added resource `/{projectKey}/payment-methods/key={key}`
-- added resource `/{projectKey}/payment-methods/{ID}`
-- added resource `/{projectKey}/product-projections/key={key}/variant-attributes`
-- added resource `/{projectKey}/product-projections/{ID}/variant-attributes`
-- added resource `/{projectKey}/recurring-orders/{ID}`
-- added resource `/{projectKey}/recurring-orders/key={key}`
-- added resource `/{projectKey}/recurrence-policies/key={key}`
-- added resource `/{projectKey}/recurrence-policies/{ID}`
-- added resource `/{projectKey}/variant-projections/key={key}`
-- added resource `/{projectKey}/variant-projections/{ID}`
-- added resource `/{projectKey}/variants/bulk`
-- added resource `/{projectKey}/variants/key={key}`
-- added resource `/{projectKey}/variants/{ID}`
-- added resource `/{projectKey}/variants/{ID}/images`
-- added resource `/{projectKey}/extensions/validate`
-- added resource `/{projectKey}/in-store/key={storeKey}/business-units`
-- added resource `/{projectKey}/in-store/key={storeKey}/categories`
-- added resource `/{projectKey}/in-store/key={storeKey}/discount-codes`
-- added resource `/{projectKey}/in-store/key={storeKey}/variant-projections`
-- added resource `/{projectKey}/in-store/key={storeKey}/business-units/key={key}`
-- added resource `/{projectKey}/in-store/key={storeKey}/business-units/{ID}`
-- added resource `/{projectKey}/in-store/key={storeKey}/business-units/key={key}/associates/{associateId}`
-- added resource `/{projectKey}/in-store/key={storeKey}/business-units/{businessUnitId}/associates/{associateId}`
-- added resource `/{projectKey}/in-store/key={storeKey}/carts/customer-id={customerId}/merge`
-- added resource `/{projectKey}/in-store/key={storeKey}/categories/key={key}`
-- added resource `/{projectKey}/in-store/key={storeKey}/categories/{ID}`
-- added resource `/{projectKey}/in-store/key={storeKey}/discount-codes/key={key}`
-- added resource `/{projectKey}/in-store/key={storeKey}/discount-codes/{ID}`
-- added resource `/{projectKey}/in-store/key={storeKey}/product-projections/key={key}/variant-attributes`
-- added resource `/{projectKey}/in-store/key={storeKey}/product-projections/{ID}/variant-attributes`
-- added resource `/{projectKey}/in-store/key={storeKey}/variant-projections/key={key}`
-- added resource `/{projectKey}/in-store/key={storeKey}/variant-projections/{ID}`
-- added resource `/{projectKey}/mcp-servers/types`
-- added resource `/{projectKey}/mcp-servers/key={key}`
-- added resource `/{projectKey}/mcp-servers/{ID}`
-- added resource `/{projectKey}/mcp-servers/types/{mcpServerType}`
-</details>
-
-
-<details>
-<summary>Removed QueryParameter(s)</summary>
-
-- :warning: removed query parameter `withTotal` from method `get /{projectKey}/product-projections/search`
-</details>
-
-
-<details>
-<summary>Added QueryParameter(s)</summary>
-
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/products`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/products`
-- added query parameter `priceCustomerGroupAssignments` to method `post /{projectKey}/products`
-- added query parameter `priceRecurrencePolicy` to method `post /{projectKey}/products`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections`
-- added query parameter `filter[attributes]` to method `get /{projectKey}/product-projections`
-- added query parameter `dataErasure` to method `delete /{projectKey}/business-units/key={key}`
-- added query parameter `dataErasure` to method `delete /{projectKey}/business-units/{ID}`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/products/key={key}`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/products/key={key}`
-- added query parameter `priceCustomerGroupAssignments` to method `post /{projectKey}/products/key={key}`
-- added query parameter `priceRecurrencePolicy` to method `post /{projectKey}/products/key={key}`
-- added query parameter `priceCustomerGroupAssignments` to method `delete /{projectKey}/products/key={key}`
-- added query parameter `priceRecurrencePolicy` to method `delete /{projectKey}/products/key={key}`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/products/{ID}`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/products/{ID}`
-- added query parameter `priceCustomerGroupAssignments` to method `post /{projectKey}/products/{ID}`
-- added query parameter `priceRecurrencePolicy` to method `post /{projectKey}/products/{ID}`
-- added query parameter `priceCustomerGroupAssignments` to method `delete /{projectKey}/products/{ID}`
-- added query parameter `priceRecurrencePolicy` to method `delete /{projectKey}/products/{ID}`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections/search`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections/search`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections/key={key}`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections/key={key}`
-- added query parameter `filter[attributes]` to method `get /{projectKey}/product-projections/key={key}`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/product-projections/{ID}`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/product-projections/{ID}`
-- added query parameter `filter[attributes]` to method `get /{projectKey}/product-projections/{ID}`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/key={key}`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/key={key}`
-- added query parameter `filter[attributes]` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/key={key}`
-- added query parameter `priceCustomerGroupAssignments` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/{ID}`
-- added query parameter `priceRecurrencePolicy` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/{ID}`
-- added query parameter `filter[attributes]` to method `get /{projectKey}/in-store/key={storeKey}/product-projections/{ID}`
+- marked method `post /{projectKey}/product-projections/search` as deprecated
+- marked method `get /{projectKey}/product-projections/search` as deprecated
+- marked method `get /{projectKey}/product-projections/suggest` as deprecated
 </details>
 
 
@@ -1202,16 +1263,25 @@
 - added method `$apiRoot->withProjectKey()->mcpServers()->types()->withMcpServerType()->get()`
 </details>
 
+**Import changes**
 
 <details>
-<summary>MarkDeprecated Method(s)</summary>
+<summary>Added Resource(s)</summary>
 
-- marked method `post /{projectKey}/product-projections/search` as deprecated
-- marked method `get /{projectKey}/product-projections/search` as deprecated
-- marked method `get /{projectKey}/product-projections/suggest` as deprecated
+- added resource `/{projectKey}/business-units`
+- added resource `/{projectKey}/product-selections`
+- added resource `/{projectKey}/product-tailorings`
+- added resource `/{projectKey}/variants`
+- added resource `/{projectKey}/business-units/import-containers`
+- added resource `/{projectKey}/business-units/import-containers/{importContainerKey}`
+- added resource `/{projectKey}/product-selections/import-containers`
+- added resource `/{projectKey}/product-selections/import-containers/{importContainerKey}`
+- added resource `/{projectKey}/product-tailorings/import-containers`
+- added resource `/{projectKey}/product-tailorings/import-containers/{importContainerKey}`
+- added resource `/{projectKey}/variants/import-containers`
+- added resource `/{projectKey}/variants/import-containers/{importContainerKey}`
 </details>
 
-**Import changes**
 
 <details>
 <summary>Added Type(s)</summary>
@@ -1251,14 +1321,6 @@
 
 
 <details>
-<summary>Removed Property(s)</summary>
-
-- :warning: removed property `/^[a-z]{2}(-[A-Z]{2})?$/` from type `SearchKeywords`
-- :warning: removed property `/^[a-z]{2}(-[A-Z]{2})?$/` from type `LocalizedString`
-</details>
-
-
-<details>
 <summary>Added Property(s)</summary>
 
 - added property `/^[a-zA-Z]{2,3}(?:-[a-zA-Z]{4})?(?:-(?:[a-zA-Z]{2}|\d{3}))?$/` to type `LocalizedString`
@@ -1285,34 +1347,10 @@
 
 
 <details>
-<summary>Added Enum(s)</summary>
+<summary>Removed Property(s)</summary>
 
-- added enum `business-unit` to type `ImportResourceType`
-- added enum `product-selection` to type `ImportResourceType`
-- added enum `product-tailoring` to type `ImportResourceType`
-- added enum `variant` to type `ImportResourceType`
-- added enum `associate-role` to type `ReferenceType`
-- added enum `business-unit` to type `ReferenceType`
-- added enum `variant` to type `ReferenceType`
-- added enum `partiallyImported` to type `ProcessingState`
-</details>
-
-
-<details>
-<summary>Added Resource(s)</summary>
-
-- added resource `/{projectKey}/business-units`
-- added resource `/{projectKey}/product-selections`
-- added resource `/{projectKey}/product-tailorings`
-- added resource `/{projectKey}/variants`
-- added resource `/{projectKey}/business-units/import-containers`
-- added resource `/{projectKey}/business-units/import-containers/{importContainerKey}`
-- added resource `/{projectKey}/product-selections/import-containers`
-- added resource `/{projectKey}/product-selections/import-containers/{importContainerKey}`
-- added resource `/{projectKey}/product-tailorings/import-containers`
-- added resource `/{projectKey}/product-tailorings/import-containers/{importContainerKey}`
-- added resource `/{projectKey}/variants/import-containers`
-- added resource `/{projectKey}/variants/import-containers/{importContainerKey}`
+- :warning: removed property `/^[a-z]{2}(-[A-Z]{2})?$/` from type `SearchKeywords`
+- :warning: removed property `/^[a-z]{2}(-[A-Z]{2})?$/` from type `LocalizedString`
 </details>
 
 
@@ -1325,205 +1363,26 @@
 - added method `$apiRoot->withProjectKeyValue()->variants()->importContainers()->withImportContainerKeyValue()->post()`
 </details>
 
+
+<details>
+<summary>Added Enum(s)</summary>
+
+- added enum `business-unit` to type `ImportResourceType`
+- added enum `product-selection` to type `ImportResourceType`
+- added enum `product-tailoring` to type `ImportResourceType`
+- added enum `variant` to type `ImportResourceType`
+- added enum `associate-role` to type `ReferenceType`
+- added enum `business-unit` to type `ReferenceType`
+- added enum `variant` to type `ReferenceType`
+- added enum `partiallyImported` to type `ProcessingState`
+</details>
+
 **History changes**
-
-<details>
-<summary>MarkDeprecated Type(s)</summary>
-
-- marked type `AddAssociateChange` as deprecated
-- marked type `AddPriceChange` as deprecated
-- marked type `AddProductSelectionChange` as deprecated
-- marked type `AddStateRolesChange` as deprecated
-- marked type `ChangeAmountAuthorizedChange` as deprecated
-- marked type `RemoveAssociateChange` as deprecated
-- marked type `RemovePriceChange` as deprecated
-- marked type `RemoveProductSelectionChange` as deprecated
-- marked type `RemoveStateRolesChange` as deprecated
-</details>
-
-
-<details>
-<summary>Added Type(s)</summary>
-
-- added type `TooManyRequestsError`
-- added type `Attribution`
-- added type `AttributionSource`
-- added type `GraphQLTooManyRequestsError`
-- added type `ChangeSavedToLineItemChange`
-- added type `DirectDiscount`
-- added type `DiscountTypeCombination`
-- added type `BestDeal`
-- added type `Stacking`
-- added type `SetMethodInfoCustomFieldChange`
-- added type `SetMethodInfoCustomTypeChange`
-- added type `SetMethodInfoInterfaceAccountChange`
-- added type `SetMethodInfoTokenChange`
-- added type `ShippingMethodLabel`
-- added type `AddShippingChange`
-- added type `ChangeApprovalRuleModeChange`
-- added type `ChangeCustomerChange`
-- added type `ChangeIncludedInStatisticsChange`
-- added type `ChangeLastVariantIdChange`
-- added type `ChangeLineItemNameChange`
-- added type `ChangeLineItemPublishedChange`
-- added type `ExcludeProductChange`
-- added type `RemoveShippingChange`
-- added type `ReplaceTaxRateChange`
-- added type `RevertStagedChangesChange`
-- added type `RevertStagedVariantChangesChange`
-- added type `SetAncestorsChange`
-- added type `SetBillingAddressCustomFieldChange`
-- added type `SetBillingAddressCustomTypeChange`
-- added type `SetBusinessUnitChange`
-- added type `SetCustomLineItemDiscountedPriceChange`
-- added type `SetCustomLineItemDiscountedPricePerQuantityChange`
-- added type `SetCustomerGroupAssignmentsChange`
-- added type `SetDeliveryAddressCustomFieldChange`
-- added type `SetDeliveryAddressCustomTypeChange`
-- added type `SetDeliveryCustomFieldChange`
-- added type `SetDeliveryCustomTypeChange`
-- added type `SetDiscountOnTotalPriceChange`
-- added type `SetInheritedStoresChange`
-- added type `SetItemShippingAddressCustomFieldChange`
-- added type `SetItemShippingAddressCustomTypeChange`
-- added type `SetMaxCartQuantityChange`
-- added type `SetMinCartQuantityChange`
-- added type `SetParcelCustomFieldChange`
-- added type `SetParcelCustomTypeChange`
-- added type `SetPasswordChange`
-- added type `SetPriceKeyChange`
-- added type `SetPriceModeChange`
-- added type `SetProductAttributeChange`
-- added type `SetReturnInfoChange`
-- added type `SetReturnItemCustomLineItemCustomFieldChange`
-- added type `SetReturnItemCustomLineItemCustomTypeChange`
-- added type `SetReturnItemLineItemCustomFieldChange`
-- added type `SetReturnItemLineItemCustomTypeChange`
-- added type `SetShippingAddressCustomFieldChange`
-- added type `SetShippingAddressCustomTypeChange`
-- added type `SetShippingCustomFieldChange`
-- added type `SetShippingCustomTypeChange`
-- added type `SetTransactionCustomFieldChange`
-- added type `SetTransactionCustomTypeChange`
-- added type `SetUnitTypeChange`
-- added type `SetVariantExclusionChange`
-- added type `UpdateItemShippingAddressChange`
-- added type `SetAssociatesChange`
-- added type `SetInheritedAssociatesChange`
-- added type `ChangeTopLevelUnitChange`
-- added type `Attribute`
-- added type `BusinessUnitApprovalRuleMode`
-- added type `BusinessUnitResourceIdentifier`
-- added type `BusinessUnitType`
-- added type `CustomFieldEnumValue`
-- added type `CustomFieldLocalizedEnumValue`
-- added type `CustomerGroupAssignment`
-- added type `DiscountOnTotalPrice`
-- added type `DiscountedTotalPricePortion`
-- added type `ProductPriceModeEnum`
-- added type `ProductVariantExclusion`
-- added type `Shipping`
-- added type `ShippingInfo`
-- added type `ShippingRateInput`
-- added type `ShoppingListLineItem`
-- added type `TypeTextInputHint`
-- added type `TypedMoney`
-- added type `CentPrecisionMoney`
-- added type `DiscountedPrice`
-- added type `ShippingMethodState`
-- added type `AssociateRoleDeprecated`
-- added type `AssociateRoleKeyReference`
-- added type `AttributeLevelEnum`
-- added type `BaseAddress`
-- added type `BusinessUnitKeyReference`
-- added type `CartDiscountReference`
-- added type `CartDiscountTarget`
-- added type `CartDiscountValue`
-- added type `CategoryReference`
-- added type `ChannelReference`
-- added type `CustomFieldValue`
-- added type `CustomLineItemPriceMode`
-- added type `CustomLineItemRecurrenceInfo`
-- added type `CustomerGroupReference`
-- added type `CustomerReference`
-- added type `DiscountCodeReference`
-- added type `FieldContainer`
-- added type `GeoJson`
-- added type `InventoryMode`
-- added type `LineItemMode`
-- added type `LineItemPriceMode`
-- added type `LineItemRecurrenceInfo`
-- added type `MethodTaxRate`
-- added type `MethodTaxedPrice`
-- added type `PaymentReference`
-- added type `PriceSelectionMode`
-- added type `PriceTier`
-- added type `ProductDiscountReference`
-- added type `ProductDiscountValue`
-- added type `ProductReference`
-- added type `ProductSelectionReference`
-- added type `ProductTypeReference`
-- added type `ProductVariant`
-- added type `RecurrencePolicyReference`
-- added type `ResourceTypeId`
-- added type `ScopedPrice`
-- added type `ShippingMethodReference`
-- added type `StateReference`
-- added type `StoreKeyReference`
-- added type `TaxCategoryReference`
-- added type `TaxPortion`
-- added type `TypeReference`
-- added type `ClientLogging`
-- added type `ChangePriceRoundingModeChange`
-- added type `ChangeCustomLineItemPriceRoundingModeChange`
-- added type `ChangeLineItemPriceRoundingModeChange`
-- added type `SetDirectDiscountsChange`
-- added type `SetReferencesChange`
-- added type `SetShippingInfoDiscountedPriceChange`
-- added type `SetShippingMethodTaxCategoryChange`
-- added type `SetTaxedShippingPriceChange`
-- added type `SetTransactionInterfaceIdChange`
-- added type `ShippingMethodAddShippingRateChange`
-- added type `ShippingMethodAddZoneChange`
-- added type `ShippingMethodChangeActiveChange`
-- added type `ShippingMethodChangeIsDefaultChange`
-- added type `ShippingMethodChangeNameChange`
-- added type `ShippingMethodChangeTaxCategoryChange`
-- added type `ShippingMethodRemoveShippingRateChange`
-- added type `ShippingMethodRemoveZoneChange`
-- added type `ShippingMethodSetCustomFieldChange`
-- added type `ShippingMethodSetCustomTypeChange`
-- added type `ShippingMethodSetKeyChange`
-- added type `ShippingMethodSetLocalizedDescriptionChange`
-- added type `ShippingMethodSetLocalizedNameChange`
-- added type `ShippingMethodSetPredicateChange`
-- added type `ZoneResourceIdentifier`
-- added type `ChangeDiscountTypeCombinationChange`
-- added type `StandalonePriceChangeActiveChange`
-- added type `StandalonePriceChangeValueChange`
-- added type `StandalonePriceSetCustomFieldChange`
-- added type `StandalonePriceSetCustomTypeChange`
-- added type `StandalonePriceSetDiscountedPriceChange`
-- added type `StandalonePriceSetKeyChange`
-- added type `StandalonePriceSetPriceTiersChange`
-- added type `StandalonePriceSetValidFromAndUntilChange`
-- added type `StandalonePriceSetValidFromChange`
-- added type `StandalonePriceSetValidUntilChange`
-- added type `StandalonePriceLabel`
-</details>
-
-
-<details>
-<summary>Changed Type(s)</summary>
-
-- :warning: changed type `Address` from type `object` to `BaseAddress`
-- :warning: changed type `GeoLocation` from type `object` to `GeoJson`
-</details>
-
 
 <details>
 <summary>Required Property(s)</summary>
 
+- :warning: changed property `triggerPattern` of type `ChangeTargetPatternChangeValue` to be required
 - changed property `total` of type `RecordPagedQueryResponse` to be optional
 - changed property `id` of type `Address` to be optional
 - changed property `key` of type `Address` to be optional
@@ -1598,19 +1457,6 @@
 - changed property `isReturn` of type `TrackingData` to be optional
 - changed property `timestamp` of type `Transaction` to be optional
 - changed property `interactionId` of type `Transaction` to be optional
-- :warning: changed property `triggerPattern` of type `ChangeTargetPatternChangeValue` to be required
-</details>
-
-
-<details>
-<summary>Removed Property(s)</summary>
-
-- :warning: removed property `/^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$/` from type `CategoryOrderHints`
-- :warning: removed property `variantId` from type `LineItem`
-- :warning: removed property `fractionDigits` from type `Money`
-- :warning: removed property `type` from type `Money`
-- :warning: removed property `//` from type `ProductVariantChannelAvailabilityMap`
-- :warning: removed property `skus` from type `ProductVariantSelection`
 </details>
 
 
@@ -1888,6 +1734,235 @@
 
 
 <details>
+<summary>Removed Property(s)</summary>
+
+- :warning: removed property `/^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$/` from type `CategoryOrderHints`
+- :warning: removed property `variantId` from type `LineItem`
+- :warning: removed property `fractionDigits` from type `Money`
+- :warning: removed property `type` from type `Money`
+- :warning: removed property `//` from type `ProductVariantChannelAvailabilityMap`
+- :warning: removed property `skus` from type `ProductVariantSelection`
+</details>
+
+
+<details>
+<summary>Added Type(s)</summary>
+
+- added type `TooManyRequestsError`
+- added type `Attribution`
+- added type `AttributionSource`
+- added type `GraphQLTooManyRequestsError`
+- added type `ChangeSavedToLineItemChange`
+- added type `DirectDiscount`
+- added type `DiscountTypeCombination`
+- added type `BestDeal`
+- added type `Stacking`
+- added type `SetMethodInfoCustomFieldChange`
+- added type `SetMethodInfoCustomTypeChange`
+- added type `SetMethodInfoInterfaceAccountChange`
+- added type `SetMethodInfoTokenChange`
+- added type `ShippingMethodLabel`
+- added type `AddShippingChange`
+- added type `ChangeApprovalRuleModeChange`
+- added type `ChangeCustomerChange`
+- added type `ChangeIncludedInStatisticsChange`
+- added type `ChangeLastVariantIdChange`
+- added type `ChangeLineItemNameChange`
+- added type `ChangeLineItemPublishedChange`
+- added type `ExcludeProductChange`
+- added type `RemoveShippingChange`
+- added type `ReplaceTaxRateChange`
+- added type `RevertStagedChangesChange`
+- added type `RevertStagedVariantChangesChange`
+- added type `SetAncestorsChange`
+- added type `SetBillingAddressCustomFieldChange`
+- added type `SetBillingAddressCustomTypeChange`
+- added type `SetBusinessUnitChange`
+- added type `SetCustomLineItemDiscountedPriceChange`
+- added type `SetCustomLineItemDiscountedPricePerQuantityChange`
+- added type `SetCustomerGroupAssignmentsChange`
+- added type `SetDeliveryAddressCustomFieldChange`
+- added type `SetDeliveryAddressCustomTypeChange`
+- added type `SetDeliveryCustomFieldChange`
+- added type `SetDeliveryCustomTypeChange`
+- added type `SetDiscountOnTotalPriceChange`
+- added type `SetInheritedStoresChange`
+- added type `SetItemShippingAddressCustomFieldChange`
+- added type `SetItemShippingAddressCustomTypeChange`
+- added type `SetMaxCartQuantityChange`
+- added type `SetMinCartQuantityChange`
+- added type `SetParcelCustomFieldChange`
+- added type `SetParcelCustomTypeChange`
+- added type `SetPasswordChange`
+- added type `SetPriceKeyChange`
+- added type `SetPriceModeChange`
+- added type `SetProductAttributeChange`
+- added type `SetReturnInfoChange`
+- added type `SetReturnItemCustomLineItemCustomFieldChange`
+- added type `SetReturnItemCustomLineItemCustomTypeChange`
+- added type `SetReturnItemLineItemCustomFieldChange`
+- added type `SetReturnItemLineItemCustomTypeChange`
+- added type `SetShippingAddressCustomFieldChange`
+- added type `SetShippingAddressCustomTypeChange`
+- added type `SetShippingCustomFieldChange`
+- added type `SetShippingCustomTypeChange`
+- added type `SetTransactionCustomFieldChange`
+- added type `SetTransactionCustomTypeChange`
+- added type `SetUnitTypeChange`
+- added type `SetVariantExclusionChange`
+- added type `UpdateItemShippingAddressChange`
+- added type `SetAssociatesChange`
+- added type `SetInheritedAssociatesChange`
+- added type `ChangeTopLevelUnitChange`
+- added type `Attribute`
+- added type `BusinessUnitApprovalRuleMode`
+- added type `BusinessUnitResourceIdentifier`
+- added type `BusinessUnitType`
+- added type `CustomFieldEnumValue`
+- added type `CustomFieldLocalizedEnumValue`
+- added type `CustomerGroupAssignment`
+- added type `DiscountOnTotalPrice`
+- added type `DiscountedTotalPricePortion`
+- added type `ProductPriceModeEnum`
+- added type `ProductVariantExclusion`
+- added type `Shipping`
+- added type `ShippingInfo`
+- added type `ShippingRateInput`
+- added type `ShoppingListLineItem`
+- added type `TypeTextInputHint`
+- added type `TypedMoney`
+- added type `CentPrecisionMoney`
+- added type `DiscountedPrice`
+- added type `ShippingMethodState`
+- added type `AssociateRoleDeprecated`
+- added type `AssociateRoleKeyReference`
+- added type `AttributeLevelEnum`
+- added type `BaseAddress`
+- added type `BusinessUnitKeyReference`
+- added type `CartDiscountReference`
+- added type `CartDiscountTarget`
+- added type `CartDiscountValue`
+- added type `CategoryReference`
+- added type `ChannelReference`
+- added type `CustomFieldValue`
+- added type `CustomLineItemPriceMode`
+- added type `CustomLineItemRecurrenceInfo`
+- added type `CustomerGroupReference`
+- added type `CustomerReference`
+- added type `DiscountCodeReference`
+- added type `FieldContainer`
+- added type `GeoJson`
+- added type `InventoryMode`
+- added type `LineItemMode`
+- added type `LineItemPriceMode`
+- added type `LineItemRecurrenceInfo`
+- added type `MethodTaxRate`
+- added type `MethodTaxedPrice`
+- added type `PaymentReference`
+- added type `PriceSelectionMode`
+- added type `PriceTier`
+- added type `ProductDiscountReference`
+- added type `ProductDiscountValue`
+- added type `ProductReference`
+- added type `ProductSelectionReference`
+- added type `ProductTypeReference`
+- added type `ProductVariant`
+- added type `RecurrencePolicyReference`
+- added type `ResourceTypeId`
+- added type `ScopedPrice`
+- added type `ShippingMethodReference`
+- added type `StateReference`
+- added type `StoreKeyReference`
+- added type `TaxCategoryReference`
+- added type `TaxPortion`
+- added type `TypeReference`
+- added type `ClientLogging`
+- added type `ChangePriceRoundingModeChange`
+- added type `ChangeCustomLineItemPriceRoundingModeChange`
+- added type `ChangeLineItemPriceRoundingModeChange`
+- added type `SetDirectDiscountsChange`
+- added type `SetReferencesChange`
+- added type `SetShippingInfoDiscountedPriceChange`
+- added type `SetShippingMethodTaxCategoryChange`
+- added type `SetTaxedShippingPriceChange`
+- added type `SetTransactionInterfaceIdChange`
+- added type `ShippingMethodAddShippingRateChange`
+- added type `ShippingMethodAddZoneChange`
+- added type `ShippingMethodChangeActiveChange`
+- added type `ShippingMethodChangeIsDefaultChange`
+- added type `ShippingMethodChangeNameChange`
+- added type `ShippingMethodChangeTaxCategoryChange`
+- added type `ShippingMethodRemoveShippingRateChange`
+- added type `ShippingMethodRemoveZoneChange`
+- added type `ShippingMethodSetCustomFieldChange`
+- added type `ShippingMethodSetCustomTypeChange`
+- added type `ShippingMethodSetKeyChange`
+- added type `ShippingMethodSetLocalizedDescriptionChange`
+- added type `ShippingMethodSetLocalizedNameChange`
+- added type `ShippingMethodSetPredicateChange`
+- added type `ZoneResourceIdentifier`
+- added type `ChangeDiscountTypeCombinationChange`
+- added type `StandalonePriceChangeActiveChange`
+- added type `StandalonePriceChangeValueChange`
+- added type `StandalonePriceSetCustomFieldChange`
+- added type `StandalonePriceSetCustomTypeChange`
+- added type `StandalonePriceSetDiscountedPriceChange`
+- added type `StandalonePriceSetKeyChange`
+- added type `StandalonePriceSetPriceTiersChange`
+- added type `StandalonePriceSetValidFromAndUntilChange`
+- added type `StandalonePriceSetValidFromChange`
+- added type `StandalonePriceSetValidUntilChange`
+- added type `StandalonePriceLabel`
+</details>
+
+
+<details>
+<summary>MarkDeprecated Type(s)</summary>
+
+- marked type `AddAssociateChange` as deprecated
+- marked type `AddPriceChange` as deprecated
+- marked type `AddProductSelectionChange` as deprecated
+- marked type `AddStateRolesChange` as deprecated
+- marked type `ChangeAmountAuthorizedChange` as deprecated
+- marked type `RemoveAssociateChange` as deprecated
+- marked type `RemovePriceChange` as deprecated
+- marked type `RemoveProductSelectionChange` as deprecated
+- marked type `RemoveStateRolesChange` as deprecated
+</details>
+
+
+<details>
+<summary>Changed Type(s)</summary>
+
+- :warning: changed type `Address` from type `object` to `BaseAddress`
+- :warning: changed type `GeoLocation` from type `object` to `GeoJson`
+</details>
+
+
+<details>
+<summary>Added QueryParameter(s)</summary>
+
+- added query parameter `userIds` to method `get /{projectKey}`
+- added query parameter `resourceIds` to method `get /{projectKey}`
+- added query parameter `withTotal` to method `get /{projectKey}`
+- added query parameter `userIds` to method `get /{projectKey}/{resourceType}`
+- added query parameter `resourceIds` to method `get /{projectKey}/{resourceType}`
+- added query parameter `withTotal` to method `get /{projectKey}/{resourceType}`
+- added query parameter `userIds` to method `get /{projectKey}/{resourceType}/{ID}`
+- added query parameter `withTotal` to method `get /{projectKey}/{resourceType}/{ID}`
+</details>
+
+
+<details>
+<summary>Removed Enum(s)</summary>
+
+- :warning: removed enum `changeAmountAuthorized` from type `UpdateType`
+- :warning: removed enum `setAsssetKey` from type `UpdateType`
+- :warning: removed enum `Failed` from type `QuoteState`
+</details>
+
+
+<details>
 <summary>Added Enum(s)</summary>
 
 - added enum `shipping-method` to type `ChangeHistoryResourceType`
@@ -2011,30 +2086,71 @@
 - added enum `RecurringOrderState` to type `StateTypeEnum`
 </details>
 
-
-<details>
-<summary>Removed Enum(s)</summary>
-
-- :warning: removed enum `changeAmountAuthorized` from type `UpdateType`
-- :warning: removed enum `setAsssetKey` from type `UpdateType`
-- :warning: removed enum `Failed` from type `QuoteState`
-</details>
-
-
-<details>
-<summary>Added QueryParameter(s)</summary>
-
-- added query parameter `userIds` to method `get /{projectKey}`
-- added query parameter `resourceIds` to method `get /{projectKey}`
-- added query parameter `withTotal` to method `get /{projectKey}`
-- added query parameter `userIds` to method `get /{projectKey}/{resourceType}`
-- added query parameter `resourceIds` to method `get /{projectKey}/{resourceType}`
-- added query parameter `withTotal` to method `get /{projectKey}/{resourceType}`
-- added query parameter `userIds` to method `get /{projectKey}/{resourceType}/{ID}`
-- added query parameter `withTotal` to method `get /{projectKey}/{resourceType}/{ID}`
-</details>
-
 **Checkout changes**
+
+<details>
+<summary>Added Resource(s)</summary>
+
+- added resource `/{projectKey}/recurring-payment-jobs`
+- added resource `/{projectKey}/recurring-payments`
+- added resource `/{projectKey}/payment-integrations`
+- added resource `/{projectKey}/applications`
+- added resource `/{projectKey}/recurring-payment-jobs/{id}`
+- added resource `/{projectKey}/recurring-payment-jobs/key={key}`
+- added resource `/{projectKey}/recurring-payments/{id}`
+- added resource `/{projectKey}/recurring-payments/key={key}`
+- added resource `/{projectKey}/payment-integrations/{id}`
+- added resource `/{projectKey}/payment-integrations/key={key}`
+- added resource `/{projectKey}/applications/{id}`
+- added resource `/{projectKey}/applications/key={key}`
+</details>
+
+
+<details>
+<summary>Required Property(s)</summary>
+
+- :warning: changed property `amount` of type `PaymentIntentRefundAction` to be required
+- :warning: changed property `cart` of type `Transaction` to be required
+- changed property `detailedErrorMessage` of type `InvalidJsonInputError` to be optional
+</details>
+
+
+<details>
+<summary>Added Property(s)</summary>
+
+- added property `resourceIdentifier` to type `ResourceNotFoundError`
+- added property `resourceId` to type `ResourceNotFoundError`
+- added property `merchantReference` to type `PaymentIntentCancelAction`
+- added property `merchantReference` to type `PaymentIntentCaptureAction`
+- added property `transactionId` to type `PaymentIntentRefundAction`
+- added property `merchantReference` to type `PaymentIntentRefundAction`
+- added property `payload` to type `PaymentCancelled`
+- added property `payload` to type `PaymentFailed`
+- added property `payload` to type `PaymentValidationFailed`
+- added property `type` to type `TransactionItem`
+- added property `type` to type `TransactionItemDraft`
+</details>
+
+
+<details>
+<summary>Changed Property(s)</summary>
+
+- :warning: changed property `action` of type `PaymentIntentCancelAction` from type `string` to `PaymentIntentOperation`
+- :warning: changed property `action` of type `PaymentIntentCaptureAction` from type `string` to `PaymentIntentOperation`
+- :warning: changed property `action` of type `PaymentIntentRefundAction` from type `string` to `PaymentIntentOperation`
+- :warning: changed property `application` of type `Transaction` from type `ApplicationResourceIdentifier` to `ApplicationReference`
+</details>
+
+
+<details>
+<summary>Removed Property(s)</summary>
+
+- :warning: removed property `payload` from type `ResponseMessage`
+- :warning: removed property `paymentIntegration` from type `TransactionItem`
+- :warning: removed property `paymentIntegration` from type `TransactionItemDraft`
+- :warning: removed property `amount` from type `PaymentIntentAction`
+</details>
+
 
 <details>
 <summary>Removed Type(s)</summary>
@@ -2218,94 +2334,6 @@
 
 
 <details>
-<summary>Required Property(s)</summary>
-
-- changed property `detailedErrorMessage` of type `InvalidJsonInputError` to be optional
-- :warning: changed property `amount` of type `PaymentIntentRefundAction` to be required
-- :warning: changed property `cart` of type `Transaction` to be required
-</details>
-
-
-<details>
-<summary>Removed Property(s)</summary>
-
-- :warning: removed property `payload` from type `ResponseMessage`
-- :warning: removed property `paymentIntegration` from type `TransactionItem`
-- :warning: removed property `paymentIntegration` from type `TransactionItemDraft`
-- :warning: removed property `amount` from type `PaymentIntentAction`
-</details>
-
-
-<details>
-<summary>Added Property(s)</summary>
-
-- added property `resourceIdentifier` to type `ResourceNotFoundError`
-- added property `resourceId` to type `ResourceNotFoundError`
-- added property `merchantReference` to type `PaymentIntentCancelAction`
-- added property `merchantReference` to type `PaymentIntentCaptureAction`
-- added property `transactionId` to type `PaymentIntentRefundAction`
-- added property `merchantReference` to type `PaymentIntentRefundAction`
-- added property `payload` to type `PaymentCancelled`
-- added property `payload` to type `PaymentFailed`
-- added property `payload` to type `PaymentValidationFailed`
-- added property `type` to type `TransactionItem`
-- added property `type` to type `TransactionItemDraft`
-</details>
-
-
-<details>
-<summary>Changed Property(s)</summary>
-
-- :warning: changed property `action` of type `PaymentIntentCancelAction` from type `string` to `PaymentIntentOperation`
-- :warning: changed property `action` of type `PaymentIntentCaptureAction` from type `string` to `PaymentIntentOperation`
-- :warning: changed property `action` of type `PaymentIntentRefundAction` from type `string` to `PaymentIntentOperation`
-- :warning: changed property `application` of type `Transaction` from type `ApplicationResourceIdentifier` to `ApplicationReference`
-</details>
-
-
-<details>
-<summary>Added Enum(s)</summary>
-
-- added enum `deployment` to type `ReferenceTypeId`
-- added enum `payment-method` to type `ReferenceTypeId`
-- added enum `recurring-payment` to type `ReferenceTypeId`
-- added enum `recurring-order` to type `ReferenceTypeId`
-- added enum `eu-central-1.aws` to type `Region`
-- added enum `us-east-2.aws` to type `Region`
-- added enum `reversePayment` to type `PaymentIntentOperation`
-</details>
-
-
-<details>
-<summary>Added Resource(s)</summary>
-
-- added resource `/{projectKey}/recurring-payment-jobs`
-- added resource `/{projectKey}/recurring-payments`
-- added resource `/{projectKey}/payment-integrations`
-- added resource `/{projectKey}/applications`
-- added resource `/{projectKey}/recurring-payment-jobs/{id}`
-- added resource `/{projectKey}/recurring-payment-jobs/key={key}`
-- added resource `/{projectKey}/recurring-payments/{id}`
-- added resource `/{projectKey}/recurring-payments/key={key}`
-- added resource `/{projectKey}/payment-integrations/{id}`
-- added resource `/{projectKey}/payment-integrations/key={key}`
-- added resource `/{projectKey}/applications/{id}`
-- added resource `/{projectKey}/applications/key={key}`
-</details>
-
-
-<details>
-<summary>Changed MethodResponseBody(s)</summary>
-
-- :warning: changed response body for `400: application/json` of method `post /{projectKey}/transactions` from type `null` to `ErrorResponse`
-- :warning: changed response body for `200: application/json` of method `post /{projectKey}/payment-intents/{paymentId}` from type `any` to `PaymentIntentResponse`
-- :warning: changed response body for `400: application/json` of method `post /{projectKey}/payment-intents/{paymentId}` from type `null` to `ErrorResponse`
-- :warning: changed response body for `400: application/json` of method `get /{projectKey}/transactions/{id}` from type `null` to `ErrorResponse`
-- :warning: changed response body for `400: application/json` of method `get /{projectKey}/transactions/key={key}` from type `null` to `ErrorResponse`
-</details>
-
-
-<details>
 <summary>Added Method(s)</summary>
 
 - added method `$apiRoot->withProjectKey()->recurringPaymentJobs()->get()`
@@ -2342,5 +2370,29 @@
 - added method `$apiRoot->withProjectKey()->applications()->withKey()->post()`
 - added method `$apiRoot->withProjectKey()->applications()->withKey()->head()`
 - added method `$apiRoot->withProjectKey()->applications()->withKey()->delete()`
+</details>
+
+
+<details>
+<summary>Changed MethodResponseBody(s)</summary>
+
+- :warning: changed response body for `400: application/json` of method `post /{projectKey}/transactions` from type `null` to `ErrorResponse`
+- :warning: changed response body for `200: application/json` of method `post /{projectKey}/payment-intents/{paymentId}` from type `any` to `PaymentIntentResponse`
+- :warning: changed response body for `400: application/json` of method `post /{projectKey}/payment-intents/{paymentId}` from type `null` to `ErrorResponse`
+- :warning: changed response body for `400: application/json` of method `get /{projectKey}/transactions/{id}` from type `null` to `ErrorResponse`
+- :warning: changed response body for `400: application/json` of method `get /{projectKey}/transactions/key={key}` from type `null` to `ErrorResponse`
+</details>
+
+
+<details>
+<summary>Added Enum(s)</summary>
+
+- added enum `deployment` to type `ReferenceTypeId`
+- added enum `payment-method` to type `ReferenceTypeId`
+- added enum `recurring-payment` to type `ReferenceTypeId`
+- added enum `recurring-order` to type `ReferenceTypeId`
+- added enum `eu-central-1.aws` to type `Region`
+- added enum `us-east-2.aws` to type `Region`
+- added enum `reversePayment` to type `PaymentIntentOperation`
 </details>
 

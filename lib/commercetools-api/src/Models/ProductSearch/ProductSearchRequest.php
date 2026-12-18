@@ -16,6 +16,7 @@ use Commercetools\Base\JsonObject;
 interface ProductSearchRequest extends JsonObject
 {
     public const FIELD_QUERY = 'query';
+    public const FIELD_USER_QUERY = 'userQuery';
     public const FIELD_SORT = 'sort';
     public const FIELD_LIMIT = 'limit';
     public const FIELD_OFFSET = 'offset';
@@ -31,6 +32,17 @@ interface ProductSearchRequest extends JsonObject
      * @return null|SearchQuery
      */
     public function getQuery();
+
+    /**
+     * <p>Search text entered by a shopper, matched using the selected <a href="ctp:api:type:ProductSearchUserQueryMode">search mode</a>.
+     * The <code>semantic</code> and <code>hybrid</code> modes require the <a href="/api/projects/product-search#ai-product-search-add-on">AI Product Search Add-On</a>.  The <code>lexical</code> mode works on every Project by default.
+     * You can combine <code>userQuery</code> with <code>query</code>, <code>postFilter</code>, <code>facets</code>, <code>sort</code>, and pagination.
+     * If <code>sort</code> is not set, the results are sorted by <code>userQuery</code> relevance.</p>
+     *
+
+     * @return null|ProductSearchUserQuery
+     */
+    public function getUserQuery();
 
     /**
      * <p>Controls how results to your query are <a href="/api/projects/product-search#sorting">sorted</a>.
@@ -97,6 +109,11 @@ interface ProductSearchRequest extends JsonObject
      * @param ?SearchQuery $query
      */
     public function setQuery(?SearchQuery $query): void;
+
+    /**
+     * @param ?ProductSearchUserQuery $userQuery
+     */
+    public function setUserQuery(?ProductSearchUserQuery $userQuery): void;
 
     /**
      * @param ?SearchSortingCollection $sort

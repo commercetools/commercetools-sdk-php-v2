@@ -30,6 +30,12 @@ final class VariantDataModel extends JsonObjectModel implements VariantData
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?ImageCollection
      */
     protected $images;
@@ -52,11 +58,13 @@ final class VariantDataModel extends JsonObjectModel implements VariantData
      */
     public function __construct(
         ?string $sku = null,
+        ?string $taxClass = null,
         ?ImageCollection $images = null,
         ?AttributeCollection $attributes = null,
         ?AssetCollection $assets = null
     ) {
         $this->sku = $sku;
+        $this->taxClass = $taxClass;
         $this->images = $images;
         $this->attributes = $attributes;
         $this->assets = $assets;
@@ -80,6 +88,26 @@ final class VariantDataModel extends JsonObjectModel implements VariantData
         }
 
         return $this->sku;
+    }
+
+    /**
+     * <p>Key of the tax class of the Variant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
     }
 
     /**
@@ -149,6 +177,14 @@ final class VariantDataModel extends JsonObjectModel implements VariantData
     public function setSku(?string $sku): void
     {
         $this->sku = $sku;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

@@ -176,6 +176,12 @@ final class CartDiscountBuilder implements Builder
     private $recurringOrderScope;
 
     /**
+
+     * @var ?bool
+     */
+    private $participateInBestDealSelection;
+
+    /**
      * <p>Unique identifier of the CartDiscount.</p>
      *
 
@@ -438,6 +444,19 @@ final class CartDiscountBuilder implements Builder
     }
 
     /**
+     * <p>Whether the Cart Discount competes against Product Discounts when selecting the <a href="/api/pricing-and-discounts-overview#best-deal">best deal</a>.</p>
+     * <p>If <code>false</code>, the Cart Discount is excluded from competing, and is applied on top of the discount type that offers the best deal.</p>
+     * <p>This is effective only if the <a href="ctp:api:type:DiscountCombinationMode">DiscountCombinationMode</a> of the <a href="ctp:api:type:Project">Project</a> is <code>BestDeal</code> and the Cart Discount targets (Custom) Line Items.</p>
+     *
+
+     * @return null|bool
+     */
+    public function getParticipateInBestDealSelection()
+    {
+        return $this->participateInBestDealSelection;
+    }
+
+    /**
      * @param ?string $id
      * @return $this
      */
@@ -691,6 +710,17 @@ final class CartDiscountBuilder implements Builder
     }
 
     /**
+     * @param ?bool $participateInBestDealSelection
+     * @return $this
+     */
+    public function withParticipateInBestDealSelection(?bool $participateInBestDealSelection)
+    {
+        $this->participateInBestDealSelection = $participateInBestDealSelection;
+
+        return $this;
+    }
+
+    /**
      * @deprecated use withLastModifiedBy() instead
      * @return $this
      */
@@ -814,7 +844,8 @@ final class CartDiscountBuilder implements Builder
             $this->stackingMode,
             $this->custom instanceof CustomFieldsBuilder ? $this->custom->build() : $this->custom,
             $this->discountGroup instanceof DiscountGroupReferenceBuilder ? $this->discountGroup->build() : $this->discountGroup,
-            $this->recurringOrderScope instanceof RecurringOrderScopeBuilder ? $this->recurringOrderScope->build() : $this->recurringOrderScope
+            $this->recurringOrderScope instanceof RecurringOrderScopeBuilder ? $this->recurringOrderScope->build() : $this->recurringOrderScope,
+            $this->participateInBestDealSelection
         );
     }
 

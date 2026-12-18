@@ -97,6 +97,12 @@ final class ProductModel extends JsonObjectModel implements Product
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?StateReference
      */
     protected $state;
@@ -134,6 +140,7 @@ final class ProductModel extends JsonObjectModel implements Product
         ?ProductTypeReference $productType = null,
         ?ProductCatalogData $masterData = null,
         ?TaxCategoryReference $taxCategory = null,
+        ?string $taxClass = null,
         ?StateReference $state = null,
         ?ReviewRatingStatistics $reviewRatingStatistics = null,
         ?string $priceMode = null,
@@ -149,6 +156,7 @@ final class ProductModel extends JsonObjectModel implements Product
         $this->productType = $productType;
         $this->masterData = $masterData;
         $this->taxCategory = $taxCategory;
+        $this->taxClass = $taxClass;
         $this->state = $state;
         $this->reviewRatingStatistics = $reviewRatingStatistics;
         $this->priceMode = $priceMode;
@@ -370,6 +378,27 @@ final class ProductModel extends JsonObjectModel implements Product
     }
 
     /**
+     * <p>Key of the tax class of the Product, as defined in the <code>classRates</code> of its <code>taxCategory</code>.
+     * Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
+    }
+
+    /**
      * <p><a href="ctp:api:type:State">State</a> of the Product.</p>
      *
      *
@@ -531,6 +560,14 @@ final class ProductModel extends JsonObjectModel implements Product
     public function setTaxCategory(?TaxCategoryReference $taxCategory): void
     {
         $this->taxCategory = $taxCategory;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

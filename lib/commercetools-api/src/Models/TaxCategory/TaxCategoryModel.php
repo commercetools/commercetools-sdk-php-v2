@@ -82,6 +82,18 @@ final class TaxCategoryModel extends JsonObjectModel implements TaxCategory
 
     /**
      *
+     * @var ?TaxClassRatesCollection
+     */
+    protected $classRates;
+
+    /**
+     *
+     * @var ?ManagedTaxRatesCollection
+     */
+    protected $managedRates;
+
+    /**
+     *
      * @var ?string
      */
     protected $key;
@@ -100,6 +112,8 @@ final class TaxCategoryModel extends JsonObjectModel implements TaxCategory
         ?string $name = null,
         ?string $description = null,
         ?TaxRateCollection $rates = null,
+        ?TaxClassRatesCollection $classRates = null,
+        ?ManagedTaxRatesCollection $managedRates = null,
         ?string $key = null
     ) {
         $this->id = $id;
@@ -111,6 +125,8 @@ final class TaxCategoryModel extends JsonObjectModel implements TaxCategory
         $this->name = $name;
         $this->description = $description;
         $this->rates = $rates;
+        $this->classRates = $classRates;
+        $this->managedRates = $managedRates;
         $this->key = $key;
     }
 
@@ -305,6 +321,47 @@ final class TaxCategoryModel extends JsonObjectModel implements TaxCategory
     }
 
     /**
+     * <p>Tax classes of the TaxCategory and the countries and states where each deviates from the base <code>rates</code>.
+     * A tax class is applied to a <a href="ctp:api:type:Product">Product</a> or a Product Variant by setting its <code>taxClass</code>.</p>
+     *
+     *
+     * @return null|TaxClassRatesCollection
+     */
+    public function getClassRates()
+    {
+        if (is_null($this->classRates)) {
+            /** @psalm-var ?list<stdClass> $data */
+            $data = $this->raw(self::FIELD_CLASS_RATES);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->classRates = TaxClassRatesCollection::fromArray($data);
+        }
+
+        return $this->classRates;
+    }
+
+    /**
+     * <p>Named TaxRates that the <code>classRates</code> can reference instead of the base <code>rates</code>.</p>
+     *
+     *
+     * @return null|ManagedTaxRatesCollection
+     */
+    public function getManagedRates()
+    {
+        if (is_null($this->managedRates)) {
+            /** @psalm-var ?list<stdClass> $data */
+            $data = $this->raw(self::FIELD_MANAGED_RATES);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->managedRates = ManagedTaxRatesCollection::fromArray($data);
+        }
+
+        return $this->managedRates;
+    }
+
+    /**
      * <p>User-defined unique identifier of the TaxCategory.</p>
      *
      *
@@ -395,6 +452,22 @@ final class TaxCategoryModel extends JsonObjectModel implements TaxCategory
     public function setRates(?TaxRateCollection $rates): void
     {
         $this->rates = $rates;
+    }
+
+    /**
+     * @param ?TaxClassRatesCollection $classRates
+     */
+    public function setClassRates(?TaxClassRatesCollection $classRates): void
+    {
+        $this->classRates = $classRates;
+    }
+
+    /**
+     * @param ?ManagedTaxRatesCollection $managedRates
+     */
+    public function setManagedRates(?ManagedTaxRatesCollection $managedRates): void
+    {
+        $this->managedRates = $managedRates;
     }
 
     /**
