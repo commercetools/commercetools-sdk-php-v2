@@ -47,6 +47,7 @@ final class ProjectUpdateActionModel extends JsonObjectModel implements ProjectU
        'changeShoppingListsConfiguration' => ProjectChangeShoppingListsConfigurationActionModel::class,
        'changeTaxRoundingMode' => ProjectChangeTaxRoundingModeActionModel::class,
        'setDiscountsConfiguration' => ProjectSetDiscountsConfigurationActionModel::class,
+       'setExternalIdpSettings' => ProjectSetExternalIdpSettingsActionModel::class,
        'setExternalOAuth' => ProjectSetExternalOAuthActionModel::class,
        'setMyBusinessUnitAssociateRoleOnCreation' => ProjectSetBusinessUnitAssociateRoleOnCreationActionModel::class,
        'setProductCatalogModel' => ProjectSetProductCatalogModelActionModel::class,

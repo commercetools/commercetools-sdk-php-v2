@@ -262,6 +262,7 @@
 - added property `taxClass` to type `ProductAddVariantAction`
 - added property `priceRoundingMode` to type `CartsConfiguration`
 - added property `taxRoundingMode` to type `CartsConfiguration`
+- added property `externalIdpSettings` to type `Project`
 - added property `inventory` to type `Project`
 - added property `discounts` to type `Project`
 - added property `productCatalogModel` to type `Project`
@@ -551,15 +552,25 @@
 - added type `ParameterOverride`
 - added type `RemoveToolCustomizationTarget`
 - added type `ToolCustomization`
+- added type `UCPShopperMcpServerConfig`
+- added type `UCPShopperMcpServerConfigDraft`
 - added type `McpServerAddToolAction`
 - added type `McpServerAddToolCustomizationAction`
 - added type `McpServerRemoveToolAction`
 - added type `McpServerRemoveToolCustomizationAction`
 - added type `McpServerSetAuthenticationModeAction`
+- added type `McpServerSetCountryAction`
+- added type `McpServerSetCurrencyCodeAction`
 - added type `McpServerSetDescriptionAction`
+- added type `McpServerSetDistributionChannelAction`
+- added type `McpServerSetInventoryModeAction`
 - added type `McpServerSetJsonOutputFilteringAction`
+- added type `McpServerSetLocaleAction`
 - added type `McpServerSetNameAction`
+- added type `McpServerSetRequireStockForChannelAction`
 - added type `McpServerSetStateAction`
+- added type `McpServerSetStoreAction`
+- added type `McpServerSetSupplyChannelAction`
 - added type `McpServerSetToolCustomizationsAction`
 - added type `McpServerSetToolOutputFormattingAction`
 - added type `McpServerSetToolsAction`
@@ -808,11 +819,16 @@
 - added type `ProductSetTaxClassAction`
 - added type `DiscountCombinationMode`
 - added type `DiscountsConfiguration`
+- added type `ExternalIdpSettings`
+- added type `IdpClientCredentials`
+- added type `IdpClientSecretBasic`
+- added type `IdpClientSecretPost`
 - added type `InventoryConfiguration`
 - added type `ProductCatalogModel`
 - added type `ProjectChangePriceRoundingModeAction`
 - added type `ProjectChangeTaxRoundingModeAction`
 - added type `ProjectSetDiscountsConfigurationAction`
+- added type `ProjectSetExternalIdpSettingsAction`
 - added type `ProjectSetProductCatalogModelAction`
 - added type `ProjectSetReleaseExpiredReservationsAction`
 - added type `ProjectSetReservationExpirationInMinutesAction`
