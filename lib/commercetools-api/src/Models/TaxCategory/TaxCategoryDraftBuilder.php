@@ -40,6 +40,18 @@ final class TaxCategoryDraftBuilder implements Builder
 
     /**
 
+     * @var ?ManagedTaxRatesDraftCollection
+     */
+    private $managedRates;
+
+    /**
+
+     * @var ?TaxClassRatesDraftCollection
+     */
+    private $classRates;
+
+    /**
+
      * @var ?string
      */
     private $key;
@@ -76,6 +88,30 @@ final class TaxCategoryDraftBuilder implements Builder
     public function getRates()
     {
         return $this->rates;
+    }
+
+    /**
+     * <p>Named TaxRates that the <code>classRates</code> can reference instead of the base <code>rates</code>.
+     * Each TaxRate of the ManagedTaxRates requires a base TaxRate in <code>rates</code> for the same <code>country</code> and <code>state</code>.</p>
+     *
+
+     * @return null|ManagedTaxRatesDraftCollection
+     */
+    public function getManagedRates()
+    {
+        return $this->managedRates;
+    }
+
+    /**
+     * <p>Tax classes of the TaxCategory and the countries and states where each deviates from the base <code>rates</code>.
+     * A tax class is applied to a <a href="ctp:api:type:Product">Product</a> or a Product Variant by setting its <code>taxClass</code>.</p>
+     *
+
+     * @return null|TaxClassRatesDraftCollection
+     */
+    public function getClassRates()
+    {
+        return $this->classRates;
     }
 
     /**
@@ -124,6 +160,28 @@ final class TaxCategoryDraftBuilder implements Builder
     }
 
     /**
+     * @param ?ManagedTaxRatesDraftCollection $managedRates
+     * @return $this
+     */
+    public function withManagedRates(?ManagedTaxRatesDraftCollection $managedRates)
+    {
+        $this->managedRates = $managedRates;
+
+        return $this;
+    }
+
+    /**
+     * @param ?TaxClassRatesDraftCollection $classRates
+     * @return $this
+     */
+    public function withClassRates(?TaxClassRatesDraftCollection $classRates)
+    {
+        $this->classRates = $classRates;
+
+        return $this;
+    }
+
+    /**
      * @param ?string $key
      * @return $this
      */
@@ -141,6 +199,8 @@ final class TaxCategoryDraftBuilder implements Builder
             $this->name,
             $this->description,
             $this->rates,
+            $this->managedRates,
+            $this->classRates,
             $this->key
         );
     }

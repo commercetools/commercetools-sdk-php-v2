@@ -56,6 +56,12 @@ final class StandalonePriceDraftBuilder implements Builder
 
      * @var ?string
      */
+    private $taxBasis;
+
+    /**
+
+     * @var ?string
+     */
     private $country;
 
     /**
@@ -152,6 +158,18 @@ final class StandalonePriceDraftBuilder implements Builder
     public function getValue()
     {
         return $this->value instanceof MoneyBuilder ? $this->value->build() : $this->value;
+    }
+
+    /**
+     * <p>Sets whether the money values of this Price include tax, independently of <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a>. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxBasis()
+    {
+        return $this->taxBasis;
     }
 
     /**
@@ -306,6 +324,17 @@ final class StandalonePriceDraftBuilder implements Builder
     public function withValue(?Money $value)
     {
         $this->value = $value;
+
+        return $this;
+    }
+
+    /**
+     * @param ?string $taxBasis
+     * @return $this
+     */
+    public function withTaxBasis(?string $taxBasis)
+    {
+        $this->taxBasis = $taxBasis;
 
         return $this;
     }
@@ -514,6 +543,7 @@ final class StandalonePriceDraftBuilder implements Builder
             $this->key,
             $this->sku,
             $this->value instanceof MoneyBuilder ? $this->value->build() : $this->value,
+            $this->taxBasis,
             $this->country,
             $this->customerGroup instanceof CustomerGroupResourceIdentifierBuilder ? $this->customerGroup->build() : $this->customerGroup,
             $this->channel instanceof ChannelResourceIdentifierBuilder ? $this->channel->build() : $this->channel,

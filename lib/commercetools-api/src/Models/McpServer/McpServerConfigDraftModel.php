@@ -32,6 +32,7 @@ final class McpServerConfigDraftModel extends JsonObjectModel implements McpServ
      */
     private static $discriminatorClasses = [
        'CommerceMCP' => CommerceMcpServerConfigDraftModel::class,
+       'UCPShopperMCP' => UCPShopperMcpServerConfigDraftModel::class,
     ];
 
     /**

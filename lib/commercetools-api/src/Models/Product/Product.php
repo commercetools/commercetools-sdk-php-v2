@@ -28,6 +28,7 @@ interface Product extends BaseResource
     public const FIELD_PRODUCT_TYPE = 'productType';
     public const FIELD_MASTER_DATA = 'masterData';
     public const FIELD_TAX_CATEGORY = 'taxCategory';
+    public const FIELD_TAX_CLASS = 'taxClass';
     public const FIELD_STATE = 'state';
     public const FIELD_REVIEW_RATING_STATISTICS = 'reviewRatingStatistics';
     public const FIELD_PRICE_MODE = 'priceMode';
@@ -115,6 +116,15 @@ interface Product extends BaseResource
     public function getTaxCategory();
 
     /**
+     * <p>Key of the tax class of the Product, as defined in the <code>classRates</code> of its <code>taxCategory</code>.
+     * Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass();
+
+    /**
      * <p><a href="ctp:api:type:State">State</a> of the Product.</p>
      *
 
@@ -196,6 +206,11 @@ interface Product extends BaseResource
      * @param ?TaxCategoryReference $taxCategory
      */
     public function setTaxCategory(?TaxCategoryReference $taxCategory): void;
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void;
 
     /**
      * @param ?StateReference $state

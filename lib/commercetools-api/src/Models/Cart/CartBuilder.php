@@ -865,7 +865,7 @@ final class CartBuilder implements Builder
     }
 
     /**
-     * <p>Indicates whether the Cart has been <a href="/api/carts-orders-overview#lock-a-cart">locked</a>, preventing edits.</p>
+     * <p>Indicates whether the Cart has been <a href="/commerce/carts-orders-overview#lock-a-cart">locked</a>, preventing edits.</p>
      *
 
      * @return null|CartLock
@@ -888,7 +888,7 @@ final class CartBuilder implements Builder
 
     /**
      * <p>User-defined identifier of a purchase order.</p>
-     * <p>It is typically set by the <a href="ctp:api:type:Buyer">Buyer</a> or Merchant to track the purchase order during the <a href="/api/quotes-overview#intended-workflow">quote and order flow</a>.</p>
+     * <p>It is typically set by the <a href="ctp:api:type:Buyer">Buyer</a> or Merchant to track the purchase order during the <a href="/commerce/quotes-overview#intended-workflow">quote and order flow</a>.</p>
      *
 
      * @return null|string

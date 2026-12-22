@@ -339,6 +339,7 @@ final class MessagePayloadModel extends JsonObjectModel implements MessagePayloa
        'StandalonePriceKeySet' => StandalonePriceKeySetMessagePayloadModel::class,
        'StandalonePriceStagedChangesApplied' => StandalonePriceStagedChangesAppliedMessagePayloadModel::class,
        'StandalonePriceStagedChangesRemoved' => StandalonePriceStagedChangesRemovedMessagePayloadModel::class,
+       'StandalonePriceTaxBasisSet' => StandalonePriceTaxBasisSetMessagePayloadModel::class,
        'StandalonePriceTierAdded' => StandalonePriceTierAddedMessagePayloadModel::class,
        'StandalonePriceTierRemoved' => StandalonePriceTierRemovedMessagePayloadModel::class,
        'StandalonePriceTiersSet' => StandalonePriceTiersSetMessagePayloadModel::class,

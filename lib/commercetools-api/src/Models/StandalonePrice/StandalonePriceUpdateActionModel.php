@@ -42,6 +42,7 @@ final class StandalonePriceUpdateActionModel extends JsonObjectModel implements 
        'setDiscountedPrice' => StandalonePriceSetDiscountedPriceActionModel::class,
        'setKey' => StandalonePriceSetKeyActionModel::class,
        'setPriceTiers' => StandalonePriceSetPriceTiersActionModel::class,
+       'setTaxBasis' => StandalonePriceSetTaxBasisActionModel::class,
        'setValidFrom' => StandalonePriceSetValidFromActionModel::class,
        'setValidFromAndUntil' => StandalonePriceSetValidFromAndUntilActionModel::class,
        'setValidUntil' => StandalonePriceSetValidUntilActionModel::class,

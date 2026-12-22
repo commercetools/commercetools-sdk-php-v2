@@ -563,7 +563,7 @@ final class QuoteModel extends JsonObjectModel implements Quote
     }
 
     /**
-     * <p>The <a href="/api/quotes-overview#buyer">Buyer</a> who owns the Quote.</p>
+     * <p>The <a href="/commerce/quotes-overview#buyer">Buyer</a> who owns the Quote.</p>
      *
      *
      * @return null|CustomerReference
@@ -631,7 +631,7 @@ final class QuoteModel extends JsonObjectModel implements Quote
     }
 
     /**
-     * <p>Message from the <a href="/api/quotes-overview#seller">Seller</a> included in the offer.</p>
+     * <p>Message from the <a href="/commerce/quotes-overview#seller">Seller</a> included in the offer.</p>
      *
      *
      * @return null|string
@@ -651,7 +651,7 @@ final class QuoteModel extends JsonObjectModel implements Quote
     }
 
     /**
-     * <p>Message from the <a href="/api/quotes-overview#buyer">Buyer</a> included in the <a href="ctp:api:type:QuoteRequestQuoteRenegotiationAction">renegotiation request</a>.</p>
+     * <p>Message from the <a href="/commerce/quotes-overview#buyer">Buyer</a> included in the <a href="ctp:api:type:QuoteRequestQuoteRenegotiationAction">renegotiation request</a>.</p>
      *
      *
      * @return null|string
@@ -671,7 +671,7 @@ final class QuoteModel extends JsonObjectModel implements Quote
     }
 
     /**
-     * <p>The Store to which the <a href="/api/quotes-overview#buyer">Buyer</a> belongs.</p>
+     * <p>The Store to which the <a href="/commerce/quotes-overview#buyer">Buyer</a> belongs.</p>
      *
      *
      * @return null|StoreKeyReference
@@ -1133,7 +1133,7 @@ final class QuoteModel extends JsonObjectModel implements Quote
 
     /**
      * <p>The purchase order number is typically set by the <a href="/quotes-overview#buyer">Buyer</a> on a <a href="ctp:api:type:QuoteRequest">QuoteRequest</a> to
-     * track the purchase order during the <a href="/api/quotes-overview#intended-workflow">quote and order flow</a>.</p>
+     * track the purchase order during the <a href="/commerce/quotes-overview#intended-workflow">quote and order flow</a>.</p>
      *
      *
      * @return null|string

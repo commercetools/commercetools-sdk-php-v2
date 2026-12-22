@@ -407,6 +407,7 @@ final class MessageModel extends JsonObjectModel implements Message
        'StandalonePriceKeySet' => StandalonePriceKeySetMessageModel::class,
        'StandalonePriceStagedChangesApplied' => StandalonePriceStagedChangesAppliedMessageModel::class,
        'StandalonePriceStagedChangesRemoved' => StandalonePriceStagedChangesRemovedMessageModel::class,
+       'StandalonePriceTaxBasisSet' => StandalonePriceTaxBasisSetMessageModel::class,
        'StandalonePriceTierAdded' => StandalonePriceTierAddedMessageModel::class,
        'StandalonePriceTierRemoved' => StandalonePriceTierRemovedMessageModel::class,
        'StandalonePriceTiersSet' => StandalonePriceTiersSetMessageModel::class,

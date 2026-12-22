@@ -30,6 +30,12 @@ final class ProductSearchRequestModel extends JsonObjectModel implements Product
 
     /**
      *
+     * @var ?ProductSearchUserQuery
+     */
+    protected $userQuery;
+
+    /**
+     *
      * @var ?SearchSortingCollection
      */
     protected $sort;
@@ -76,6 +82,7 @@ final class ProductSearchRequestModel extends JsonObjectModel implements Product
      */
     public function __construct(
         ?SearchQuery $query = null,
+        ?ProductSearchUserQuery $userQuery = null,
         ?SearchSortingCollection $sort = null,
         ?int $limit = null,
         ?int $offset = null,
@@ -85,6 +92,7 @@ final class ProductSearchRequestModel extends JsonObjectModel implements Product
         ?SearchQuery $postFilter = null
     ) {
         $this->query = $query;
+        $this->userQuery = $userQuery;
         $this->sort = $sort;
         $this->limit = $limit;
         $this->offset = $offset;
@@ -113,6 +121,30 @@ final class ProductSearchRequestModel extends JsonObjectModel implements Product
         }
 
         return $this->query;
+    }
+
+    /**
+     * <p>Search text entered by a shopper, matched using the selected <a href="ctp:api:type:ProductSearchUserQueryMode">search mode</a>.
+     * The <code>semantic</code> and <code>hybrid</code> modes require the <a href="/api/projects/product-search#ai-product-search-add-on">AI Product Search Add-On</a>.  The <code>lexical</code> mode works on every Project by default.
+     * You can combine <code>userQuery</code> with <code>query</code>, <code>postFilter</code>, <code>facets</code>, <code>sort</code>, and pagination.
+     * If <code>sort</code> is not set, the results are sorted by <code>userQuery</code> relevance.</p>
+     *
+     *
+     * @return null|ProductSearchUserQuery
+     */
+    public function getUserQuery()
+    {
+        if (is_null($this->userQuery)) {
+            /** @psalm-var stdClass|array<string, mixed>|null $data */
+            $data = $this->raw(self::FIELD_USER_QUERY);
+            if (is_null($data)) {
+                return null;
+            }
+
+            $this->userQuery = ProductSearchUserQueryModel::of($data);
+        }
+
+        return $this->userQuery;
     }
 
     /**
@@ -269,6 +301,14 @@ final class ProductSearchRequestModel extends JsonObjectModel implements Product
     public function setQuery(?SearchQuery $query): void
     {
         $this->query = $query;
+    }
+
+    /**
+     * @param ?ProductSearchUserQuery $userQuery
+     */
+    public function setUserQuery(?ProductSearchUserQuery $userQuery): void
+    {
+        $this->userQuery = $userQuery;
     }
 
     /**

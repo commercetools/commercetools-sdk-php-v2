@@ -20,6 +20,7 @@ interface PriceDraft extends JsonObject
 {
     public const FIELD_KEY = 'key';
     public const FIELD_VALUE = 'value';
+    public const FIELD_TAX_BASIS = 'taxBasis';
     public const FIELD_COUNTRY = 'country';
     public const FIELD_CUSTOMER_GROUP = 'customerGroup';
     public const FIELD_CHANNEL = 'channel';
@@ -47,6 +48,15 @@ interface PriceDraft extends JsonObject
      * @return null|Money
      */
     public function getValue();
+
+    /**
+     * <p>Set this field to specify whether the money values of this Price include tax, independently of <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a>. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxBasis();
 
     /**
      * <p>Set this field if this Price is only valid for the specified country.</p>
@@ -137,6 +147,11 @@ interface PriceDraft extends JsonObject
      * @param ?Money $value
      */
     public function setValue(?Money $value): void;
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void;
 
     /**
      * @param ?string $country
