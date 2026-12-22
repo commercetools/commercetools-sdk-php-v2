@@ -280,6 +280,7 @@ use Commercetools\Api\Models\Message\StandalonePriceExternalDiscountSetMessage;
 use Commercetools\Api\Models\Message\StandalonePriceKeySetMessage;
 use Commercetools\Api\Models\Message\StandalonePriceStagedChangesAppliedMessage;
 use Commercetools\Api\Models\Message\StandalonePriceStagedChangesRemovedMessage;
+use Commercetools\Api\Models\Message\StandalonePriceTaxBasisSetMessage;
 use Commercetools\Api\Models\Message\StandalonePriceTierAddedMessage;
 use Commercetools\Api\Models\Message\StandalonePriceTierRemovedMessage;
 use Commercetools\Api\Models\Message\StandalonePriceTiersSetMessage;

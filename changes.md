@@ -163,8 +163,11 @@
 - added property `isPlatformClient` to type `ClientLogging`
 - added property `isPlatformClient` to type `CreatedBy`
 - added property `isPlatformClient` to type `LastModifiedBy`
+- added property `taxBasis` to type `Price`
 - added property `recurrencePolicy` to type `Price`
+- added property `taxBasis` to type `PriceDraft`
 - added property `recurrencePolicy` to type `PriceDraft`
+- added property `taxBasis` to type `ScopedPrice`
 - added property `customerGroupAssignments` to type `Customer`
 - added property `invalidateOlderTokens` to type `CustomerCreateEmailToken`
 - added property `invalidateOlderTokens` to type `CustomerCreatePasswordResetToken`
@@ -277,7 +280,9 @@
 - added property `businessUnit` to type `ShoppingList`
 - added property `businessUnit` to type `ShoppingListDraft`
 - added property `published` to type `ShoppingListLineItem`
+- added property `taxBasis` to type `StandalonePrice`
 - added property `recurrencePolicy` to type `StandalonePrice`
+- added property `taxBasis` to type `StandalonePriceDraft`
 - added property `recurrencePolicy` to type `StandalonePriceDraft`
 - added property `minimumQuantity` to type `StandalonePriceRemovePriceTierAction`
 - added property `storefront` to type `Store`
@@ -442,6 +447,7 @@
 - added type `CategorySetStoresWithDescendantsAction`
 - added type `AddressRole`
 - added type `NonStandardCurrency`
+- added type `TaxBasis`
 - added type `CustomerGroupAssignment`
 - added type `CustomerGroupAssignmentDraft`
 - added type `CustomerAddCustomerGroupAssignmentAction`
@@ -655,6 +661,7 @@
 - added type `RecurringOrderStartsAtSetMessage`
 - added type `RecurringOrderStateChangedMessage`
 - added type `RecurringOrderStateTransitionMessage`
+- added type `StandalonePriceTaxBasisSetMessage`
 - added type `StoreCheckoutUrlTemplateSetMessage`
 - added type `StoreContactUrlSetMessage`
 - added type `StoreCookiePolicyUrlSetMessage`
@@ -752,6 +759,7 @@
 - added type `RecurringOrderStartsAtSetMessagePayload`
 - added type `RecurringOrderStateChangedMessagePayload`
 - added type `RecurringOrderStateTransitionMessagePayload`
+- added type `StandalonePriceTaxBasisSetMessagePayload`
 - added type `StoreCheckoutUrlTemplateSetMessagePayload`
 - added type `StoreContactUrlSetMessagePayload`
 - added type `StoreCookiePolicyUrlSetMessagePayload`
@@ -902,6 +910,7 @@
 - added type `ShippingMethodSetCarrierAction`
 - added type `ShippingMethodSetStoresAction`
 - added type `ShoppingListSetBusinessUnitAction`
+- added type `StandalonePriceSetTaxBasisAction`
 - added type `Storefront`
 - added type `StoreSetCheckoutUrlTemplateAction`
 - added type `StoreSetContactUrlAction`
