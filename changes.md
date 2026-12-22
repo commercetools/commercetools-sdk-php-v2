@@ -2133,6 +2133,7 @@
 - added property `merchantReference` to type `PaymentIntentCaptureAction`
 - added property `transactionId` to type `PaymentIntentRefundAction`
 - added property `merchantReference` to type `PaymentIntentRefundAction`
+- added property `refundReason` to type `PaymentIntentRefundAction`
 - added property `payload` to type `PaymentCancelled`
 - added property `payload` to type `PaymentFailed`
 - added property `payload` to type `PaymentValidationFailed`
