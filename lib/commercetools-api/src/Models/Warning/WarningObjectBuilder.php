@@ -8,12 +8,18 @@ declare(strict_types=1);
 
 namespace Commercetools\Api\Models\Warning;
 
+use Commercetools\Api\Models\Agent\AgentCustomFieldsMisconfiguredWarning;
+use Commercetools\Api\Models\Agent\AgentCustomFieldsMisconfiguredWarningBuilder;
+use Commercetools\Api\Models\Agent\AgentCustomFieldsNotExtractedWarning;
+use Commercetools\Api\Models\Agent\AgentCustomFieldsNotExtractedWarningBuilder;
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarning;
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarningBuilder;
 use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarning;
 use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarningBuilder;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarning;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarningBuilder;
+use Commercetools\Api\Models\Agent\AgentRequiredCustomFieldsMissingWarning;
+use Commercetools\Api\Models\Agent\AgentRequiredCustomFieldsMissingWarningBuilder;
 use Commercetools\Base\Builder;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;

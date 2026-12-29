@@ -37,7 +37,7 @@ interface AssociateRoleDraft extends JsonObject
     public function getName();
 
     /**
-     * <p>Whether the AssociateRole can be assigned to an Associate by a <a href="/api/business-units-and-associates-overview#buyer">buyer</a>.</p>
+     * <p>Whether the AssociateRole can be assigned to an Associate by a <a href="/commerce/business-units-and-associates-overview#buyer">buyer</a>.</p>
      *
 
      * @return null|bool

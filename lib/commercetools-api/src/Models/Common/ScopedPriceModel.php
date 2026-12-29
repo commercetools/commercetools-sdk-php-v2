@@ -48,6 +48,12 @@ final class ScopedPriceModel extends JsonObjectModel implements ScopedPrice
      *
      * @var ?string
      */
+    protected $taxBasis;
+
+    /**
+     *
+     * @var ?string
+     */
     protected $country;
 
     /**
@@ -94,6 +100,7 @@ final class ScopedPriceModel extends JsonObjectModel implements ScopedPrice
         ?string $id = null,
         ?TypedMoney $value = null,
         ?TypedMoney $currentValue = null,
+        ?string $taxBasis = null,
         ?string $country = null,
         ?CustomerGroupReference $customerGroup = null,
         ?ChannelReference $channel = null,
@@ -105,6 +112,7 @@ final class ScopedPriceModel extends JsonObjectModel implements ScopedPrice
         $this->id = $id;
         $this->value = $value;
         $this->currentValue = $currentValue;
+        $this->taxBasis = $taxBasis;
         $this->country = $country;
         $this->customerGroup = $customerGroup;
         $this->channel = $channel;
@@ -174,6 +182,26 @@ final class ScopedPriceModel extends JsonObjectModel implements ScopedPrice
         }
 
         return $this->currentValue;
+    }
+
+    /**
+     * <p>Whether the money values of this Price include tax. Copied from <code>taxBasis</code> of the <a href="ctp:api:type:Price">Price</a> from which this Scoped Price is derived. For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxBasis()
+    {
+        if (is_null($this->taxBasis)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_BASIS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxBasis = (string) $data;
+        }
+
+        return $this->taxBasis;
     }
 
     /**
@@ -352,6 +380,14 @@ final class ScopedPriceModel extends JsonObjectModel implements ScopedPrice
     public function setCurrentValue(?TypedMoney $currentValue): void
     {
         $this->currentValue = $currentValue;
+    }
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void
+    {
+        $this->taxBasis = $taxBasis;
     }
 
     /**

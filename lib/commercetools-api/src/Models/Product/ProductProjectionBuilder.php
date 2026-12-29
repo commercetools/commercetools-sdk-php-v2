@@ -156,6 +156,12 @@ final class ProductProjectionBuilder implements Builder
 
     /**
 
+     * @var ?string
+     */
+    private $taxClass;
+
+    /**
+
      * @var null|StateReference|StateReferenceBuilder
      */
     private $state;
@@ -401,6 +407,18 @@ final class ProductProjectionBuilder implements Builder
     public function getTaxCategory()
     {
         return $this->taxCategory instanceof TaxCategoryReferenceBuilder ? $this->taxCategory->build() : $this->taxCategory;
+    }
+
+    /**
+     * <p>Key of the tax class of the <a href="ctp:api:type:Product">Product</a>, as defined in the <code>classRates</code> of its <code>taxCategory</code>.
+     * Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        return $this->taxClass;
     }
 
     /**
@@ -669,6 +687,17 @@ final class ProductProjectionBuilder implements Builder
     }
 
     /**
+     * @param ?string $taxClass
+     * @return $this
+     */
+    public function withTaxClass(?string $taxClass)
+    {
+        $this->taxClass = $taxClass;
+
+        return $this;
+    }
+
+    /**
      * @param ?StateReference $state
      * @return $this
      */
@@ -878,6 +907,7 @@ final class ProductProjectionBuilder implements Builder
             $this->masterVariant instanceof ProductVariantBuilder ? $this->masterVariant->build() : $this->masterVariant,
             $this->variants,
             $this->taxCategory instanceof TaxCategoryReferenceBuilder ? $this->taxCategory->build() : $this->taxCategory,
+            $this->taxClass,
             $this->state instanceof StateReferenceBuilder ? $this->state->build() : $this->state,
             $this->reviewRatingStatistics instanceof ReviewRatingStatisticsBuilder ? $this->reviewRatingStatistics->build() : $this->reviewRatingStatistics,
             $this->priceMode,

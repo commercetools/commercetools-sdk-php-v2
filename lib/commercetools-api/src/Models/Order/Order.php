@@ -118,7 +118,7 @@ interface Order extends BaseResource
 
     /**
      * <p>User-defined identifier of a purchase Order.</p>
-     * <p>It is typically set by the <a href="ctp:api:type:Buyer">Buyer</a> and can be used with <a href="/quotes-overview">Quotes</a> to track the purchase Order during the <a href="/api/quotes-overview#intended-workflow">quote and order flow</a>.</p>
+     * <p>It is typically set by the <a href="ctp:api:type:Buyer">Buyer</a> and can be used with <a href="/quotes-overview">Quotes</a> to track the purchase Order during the <a href="/commerce/quotes-overview#intended-workflow">quote and order flow</a>.</p>
      *
 
      * @return null|string

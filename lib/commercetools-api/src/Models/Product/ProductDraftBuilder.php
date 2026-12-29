@@ -109,6 +109,12 @@ final class ProductDraftBuilder implements Builder
 
     /**
 
+     * @var ?string
+     */
+    private $taxClass;
+
+    /**
+
      * @var null|SearchKeywords|SearchKeywordsBuilder
      */
     private $searchKeywords;
@@ -174,7 +180,7 @@ final class ProductDraftBuilder implements Builder
 
     /**
      * <p>User-defined unique identifier for the Product.</p>
-     * <p>This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Products with the <a href="/api/import-export/overview">Import API</a> and the <a href="/merchant-center/import-data">Merchant Center</a>.</p>
+     * <p>This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Products with the <a href="/import-api/overview">Import API</a> and the <a href="/merchant-center/import-data">Merchant Center</a>.</p>
      *
 
      * @return null|string
@@ -283,6 +289,18 @@ final class ProductDraftBuilder implements Builder
     public function getTaxCategory()
     {
         return $this->taxCategory instanceof TaxCategoryResourceIdentifierBuilder ? $this->taxCategory->build() : $this->taxCategory;
+    }
+
+    /**
+     * <p>Key of the tax class to be assigned to the Product. Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     * <p>The Product must have a <code>taxCategory</code> that defines the tax class in its <code>classRates</code>; otherwise, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        return $this->taxClass;
     }
 
     /**
@@ -482,6 +500,17 @@ final class ProductDraftBuilder implements Builder
     public function withTaxCategory(?TaxCategoryResourceIdentifier $taxCategory)
     {
         $this->taxCategory = $taxCategory;
+
+        return $this;
+    }
+
+    /**
+     * @param ?string $taxClass
+     * @return $this
+     */
+    public function withTaxClass(?string $taxClass)
+    {
+        $this->taxClass = $taxClass;
 
         return $this;
     }
@@ -689,6 +718,7 @@ final class ProductDraftBuilder implements Builder
             $this->masterVariant instanceof ProductVariantDraftBuilder ? $this->masterVariant->build() : $this->masterVariant,
             $this->variants,
             $this->taxCategory instanceof TaxCategoryResourceIdentifierBuilder ? $this->taxCategory->build() : $this->taxCategory,
+            $this->taxClass,
             $this->searchKeywords instanceof SearchKeywordsBuilder ? $this->searchKeywords->build() : $this->searchKeywords,
             $this->state instanceof StateResourceIdentifierBuilder ? $this->state->build() : $this->state,
             $this->publish,

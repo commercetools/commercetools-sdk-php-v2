@@ -61,6 +61,12 @@ final class ProductAddVariantActionModel extends JsonObjectModel implements Prod
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?bool
      */
     protected $staged;
@@ -81,6 +87,7 @@ final class ProductAddVariantActionModel extends JsonObjectModel implements Prod
         ?PriceDraftCollection $prices = null,
         ?ImageCollection $images = null,
         ?AttributeCollection $attributes = null,
+        ?string $taxClass = null,
         ?bool $staged = null,
         ?AssetDraftCollection $assets = null,
         ?string $action = null
@@ -90,6 +97,7 @@ final class ProductAddVariantActionModel extends JsonObjectModel implements Prod
         $this->prices = $prices;
         $this->images = $images;
         $this->attributes = $attributes;
+        $this->taxClass = $taxClass;
         $this->staged = $staged;
         $this->assets = $assets;
         $this->action = $action ?? self::DISCRIMINATOR_VALUE;
@@ -214,6 +222,27 @@ final class ProductAddVariantActionModel extends JsonObjectModel implements Prod
     }
 
     /**
+     * <p>Key of the tax class of the Product Variant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     * <p>If the <code>taxCategory</code> of the Product doesn't define the tax class in its <code>classRates</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
+    }
+
+    /**
      * <p>Whether the new Product Variant is only staged. If <code>false</code> the new Product Variant is both current and staged.</p>
      *
      *
@@ -292,6 +321,14 @@ final class ProductAddVariantActionModel extends JsonObjectModel implements Prod
     public function setAttributes(?AttributeCollection $attributes): void
     {
         $this->attributes = $attributes;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

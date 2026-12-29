@@ -31,6 +31,12 @@ final class ProductSearchRequestBuilder implements Builder
 
     /**
 
+     * @var null|ProductSearchUserQuery|ProductSearchUserQueryBuilder
+     */
+    private $userQuery;
+
+    /**
+
      * @var ?SearchSortingCollection
      */
     private $sort;
@@ -80,6 +86,20 @@ final class ProductSearchRequestBuilder implements Builder
     public function getQuery()
     {
         return $this->query instanceof SearchQueryBuilder ? $this->query->build() : $this->query;
+    }
+
+    /**
+     * <p>Search text entered by a shopper, matched using the selected <a href="ctp:api:type:ProductSearchUserQueryMode">search mode</a>.
+     * The <code>semantic</code> and <code>hybrid</code> modes require the <a href="/api/projects/product-search#ai-product-search-add-on">AI Product Search Add-On</a>.  The <code>lexical</code> mode works on every Project by default.
+     * You can combine <code>userQuery</code> with <code>query</code>, <code>postFilter</code>, <code>facets</code>, <code>sort</code>, and pagination.
+     * If <code>sort</code> is not set, the results are sorted by <code>userQuery</code> relevance.</p>
+     *
+
+     * @return null|ProductSearchUserQuery
+     */
+    public function getUserQuery()
+    {
+        return $this->userQuery instanceof ProductSearchUserQueryBuilder ? $this->userQuery->build() : $this->userQuery;
     }
 
     /**
@@ -176,6 +196,17 @@ final class ProductSearchRequestBuilder implements Builder
     }
 
     /**
+     * @param ?ProductSearchUserQuery $userQuery
+     * @return $this
+     */
+    public function withUserQuery(?ProductSearchUserQuery $userQuery)
+    {
+        $this->userQuery = $userQuery;
+
+        return $this;
+    }
+
+    /**
      * @param ?SearchSortingCollection $sort
      * @return $this
      */
@@ -264,6 +295,17 @@ final class ProductSearchRequestBuilder implements Builder
     }
 
     /**
+     * @deprecated use withUserQuery() instead
+     * @return $this
+     */
+    public function withUserQueryBuilder(?ProductSearchUserQueryBuilder $userQuery)
+    {
+        $this->userQuery = $userQuery;
+
+        return $this;
+    }
+
+    /**
      * @deprecated use withProductProjectionParameters() instead
      * @return $this
      */
@@ -289,6 +331,7 @@ final class ProductSearchRequestBuilder implements Builder
     {
         return new ProductSearchRequestModel(
             $this->query instanceof SearchQueryBuilder ? $this->query->build() : $this->query,
+            $this->userQuery instanceof ProductSearchUserQueryBuilder ? $this->userQuery->build() : $this->userQuery,
             $this->sort,
             $this->limit,
             $this->offset,

@@ -367,7 +367,7 @@ final class QuoteRequestBuilder implements Builder
     }
 
     /**
-     * <p>The <a href="/api/quotes-overview#buyer">Buyer</a> who owns the request.</p>
+     * <p>The <a href="/commerce/quotes-overview#buyer">Buyer</a> who owns the request.</p>
      *
 
      * @return null|CustomerReference
@@ -391,7 +391,7 @@ final class QuoteRequestBuilder implements Builder
     }
 
     /**
-     * <p>The Store to which the <a href="/api/quotes-overview#buyer">Buyer</a> belongs.</p>
+     * <p>The Store to which the <a href="/commerce/quotes-overview#buyer">Buyer</a> belongs.</p>
      *
 
      * @return null|StoreKeyReference

@@ -21,6 +21,7 @@ interface Price extends JsonObject
     public const FIELD_ID = 'id';
     public const FIELD_KEY = 'key';
     public const FIELD_VALUE = 'value';
+    public const FIELD_TAX_BASIS = 'taxBasis';
     public const FIELD_COUNTRY = 'country';
     public const FIELD_CUSTOMER_GROUP = 'customerGroup';
     public const FIELD_CHANNEL = 'channel';
@@ -54,6 +55,15 @@ interface Price extends JsonObject
      * @return null|TypedMoney
      */
     public function getValue();
+
+    /**
+     * <p>Whether the money values of this Price include tax. If set, it overrides <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a> applied to a <a href="ctp:api:type:LineItem">LineItem</a> that uses this Price. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>The override applies only to Line Items with the <code>Platform</code> <a href="ctp:api:type:TaxMode">TaxMode</a> and the <code>Platform</code> <a href="ctp:api:type:LineItemPriceMode">LineItemPriceMode</a>. For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxBasis();
 
     /**
      * <p>Country for which this Price is valid.</p>
@@ -142,6 +152,11 @@ interface Price extends JsonObject
      * @param ?TypedMoney $value
      */
     public function setValue(?TypedMoney $value): void;
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void;
 
     /**
      * @param ?string $country

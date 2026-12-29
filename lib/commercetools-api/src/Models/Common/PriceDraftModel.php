@@ -44,6 +44,12 @@ final class PriceDraftModel extends JsonObjectModel implements PriceDraft
      *
      * @var ?string
      */
+    protected $taxBasis;
+
+    /**
+     *
+     * @var ?string
+     */
     protected $country;
 
     /**
@@ -101,6 +107,7 @@ final class PriceDraftModel extends JsonObjectModel implements PriceDraft
     public function __construct(
         ?string $key = null,
         ?Money $value = null,
+        ?string $taxBasis = null,
         ?string $country = null,
         ?CustomerGroupResourceIdentifier $customerGroup = null,
         ?ChannelResourceIdentifier $channel = null,
@@ -113,6 +120,7 @@ final class PriceDraftModel extends JsonObjectModel implements PriceDraft
     ) {
         $this->key = $key;
         $this->value = $value;
+        $this->taxBasis = $taxBasis;
         $this->country = $country;
         $this->customerGroup = $customerGroup;
         $this->channel = $channel;
@@ -165,6 +173,27 @@ final class PriceDraftModel extends JsonObjectModel implements PriceDraft
         }
 
         return $this->value;
+    }
+
+    /**
+     * <p>Set this field to specify whether the money values of this Price include tax, independently of <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a>. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxBasis()
+    {
+        if (is_null($this->taxBasis)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_BASIS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxBasis = (string) $data;
+        }
+
+        return $this->taxBasis;
     }
 
     /**
@@ -383,6 +412,14 @@ final class PriceDraftModel extends JsonObjectModel implements PriceDraft
     public function setValue(?Money $value): void
     {
         $this->value = $value;
+    }
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void
+    {
+        $this->taxBasis = $taxBasis;
     }
 
     /**

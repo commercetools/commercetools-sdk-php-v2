@@ -31,12 +31,19 @@ final class TaxCategoryUpdateActionModel extends JsonObjectModel implements TaxC
      *
      */
     private static $discriminatorClasses = [
+       'addManagedTaxRate' => TaxCategoryAddManagedTaxRateActionModel::class,
+       'addTaxClass' => TaxCategoryAddTaxClassActionModel::class,
        'addTaxRate' => TaxCategoryAddTaxRateActionModel::class,
+       'changeManagedTaxRate' => TaxCategoryChangeManagedTaxRateActionModel::class,
        'changeName' => TaxCategoryChangeNameActionModel::class,
+       'removeManagedTaxRate' => TaxCategoryRemoveManagedTaxRateActionModel::class,
+       'removeTaxClass' => TaxCategoryRemoveTaxClassActionModel::class,
+       'removeTaxClassRate' => TaxCategoryRemoveTaxClassRateActionModel::class,
        'removeTaxRate' => TaxCategoryRemoveTaxRateActionModel::class,
        'replaceTaxRate' => TaxCategoryReplaceTaxRateActionModel::class,
        'setDescription' => TaxCategorySetDescriptionActionModel::class,
        'setKey' => TaxCategorySetKeyActionModel::class,
+       'setTaxClassRate' => TaxCategorySetTaxClassRateActionModel::class,
     ];
 
     /**

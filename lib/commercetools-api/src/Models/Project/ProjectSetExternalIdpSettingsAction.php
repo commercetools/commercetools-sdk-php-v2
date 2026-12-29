@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+/**
+ * This file has been auto generated
+ * Do not change it.
+ */
+
+namespace Commercetools\Api\Models\Project;
+
+use Commercetools\Base\DateTimeImmutableCollection;
+use Commercetools\Base\JsonObject;
+
+interface ProjectSetExternalIdpSettingsAction extends ProjectUpdateAction
+{
+    public const FIELD_EXTERNAL_IDP_SETTINGS = 'externalIdpSettings';
+
+    /**
+     * <p>Value to set. If omitted, any existing value is removed.</p>
+     *
+
+     * @return null|ExternalIdpSettings
+     */
+    public function getExternalIdpSettings();
+
+    /**
+     * @param ?ExternalIdpSettings $externalIdpSettings
+     */
+    public function setExternalIdpSettings(?ExternalIdpSettings $externalIdpSettings): void;
+}

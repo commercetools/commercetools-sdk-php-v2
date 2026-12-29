@@ -20,6 +20,7 @@ interface ScopedPrice extends JsonObject
     public const FIELD_ID = 'id';
     public const FIELD_VALUE = 'value';
     public const FIELD_CURRENT_VALUE = 'currentValue';
+    public const FIELD_TAX_BASIS = 'taxBasis';
     public const FIELD_COUNTRY = 'country';
     public const FIELD_CUSTOMER_GROUP = 'customerGroup';
     public const FIELD_CHANNEL = 'channel';
@@ -51,6 +52,14 @@ interface ScopedPrice extends JsonObject
      * @return null|TypedMoney
      */
     public function getCurrentValue();
+
+    /**
+     * <p>Whether the money values of this Price include tax. Copied from <code>taxBasis</code> of the <a href="ctp:api:type:Price">Price</a> from which this Scoped Price is derived. For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxBasis();
 
     /**
      * <p>Country code of the geographic location.</p>
@@ -123,6 +132,11 @@ interface ScopedPrice extends JsonObject
      * @param ?TypedMoney $currentValue
      */
     public function setCurrentValue(?TypedMoney $currentValue): void;
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void;
 
     /**
      * @param ?string $country

@@ -552,6 +552,8 @@ use Commercetools\Api\Models\Message\StandalonePriceStagedChangesAppliedMessage;
 use Commercetools\Api\Models\Message\StandalonePriceStagedChangesAppliedMessageModel;
 use Commercetools\Api\Models\Message\StandalonePriceStagedChangesRemovedMessage;
 use Commercetools\Api\Models\Message\StandalonePriceStagedChangesRemovedMessageModel;
+use Commercetools\Api\Models\Message\StandalonePriceTaxBasisSetMessage;
+use Commercetools\Api\Models\Message\StandalonePriceTaxBasisSetMessageModel;
 use Commercetools\Api\Models\Message\StandalonePriceTierAddedMessage;
 use Commercetools\Api\Models\Message\StandalonePriceTierAddedMessageModel;
 use Commercetools\Api\Models\Message\StandalonePriceTierRemovedMessage;

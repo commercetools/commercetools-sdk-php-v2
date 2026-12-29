@@ -50,6 +50,12 @@ final class PriceModel extends JsonObjectModel implements Price
      *
      * @var ?string
      */
+    protected $taxBasis;
+
+    /**
+     *
+     * @var ?string
+     */
     protected $country;
 
     /**
@@ -108,6 +114,7 @@ final class PriceModel extends JsonObjectModel implements Price
         ?string $id = null,
         ?string $key = null,
         ?TypedMoney $value = null,
+        ?string $taxBasis = null,
         ?string $country = null,
         ?CustomerGroupReference $customerGroup = null,
         ?ChannelReference $channel = null,
@@ -121,6 +128,7 @@ final class PriceModel extends JsonObjectModel implements Price
         $this->id = $id;
         $this->key = $key;
         $this->value = $value;
+        $this->taxBasis = $taxBasis;
         $this->country = $country;
         $this->customerGroup = $customerGroup;
         $this->channel = $channel;
@@ -191,6 +199,27 @@ final class PriceModel extends JsonObjectModel implements Price
         }
 
         return $this->value;
+    }
+
+    /**
+     * <p>Whether the money values of this Price include tax. If set, it overrides <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a> applied to a <a href="ctp:api:type:LineItem">LineItem</a> that uses this Price. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>The override applies only to Line Items with the <code>Platform</code> <a href="ctp:api:type:TaxMode">TaxMode</a> and the <code>Platform</code> <a href="ctp:api:type:LineItemPriceMode">LineItemPriceMode</a>. For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxBasis()
+    {
+        if (is_null($this->taxBasis)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_BASIS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxBasis = (string) $data;
+        }
+
+        return $this->taxBasis;
     }
 
     /**
@@ -410,6 +439,14 @@ final class PriceModel extends JsonObjectModel implements Price
     public function setValue(?TypedMoney $value): void
     {
         $this->value = $value;
+    }
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void
+    {
+        $this->taxBasis = $taxBasis;
     }
 
     /**

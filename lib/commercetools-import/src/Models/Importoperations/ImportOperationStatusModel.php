@@ -93,7 +93,7 @@ final class ImportOperationStatusModel extends JsonObjectModel implements Import
     }
 
     /**
-     * <p><a href="/import-export/error">Errors</a> for the <a href="#importoperation">ImportOperation</a>.</p>
+     * <p><a href="/api/errors#import-api-specific-errors">Errors</a> for the <a href="#importoperation">ImportOperation</a>.</p>
      *
      *
      * @return null|ErrorObjectCollection

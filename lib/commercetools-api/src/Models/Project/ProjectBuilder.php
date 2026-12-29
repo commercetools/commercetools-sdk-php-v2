@@ -103,6 +103,12 @@ final class ProjectBuilder implements Builder
 
     /**
 
+     * @var null|ExternalIdpSettings|ExternalIdpSettingsBuilder
+     */
+    private $externalIdpSettings;
+
+    /**
+
      * @var null|SearchIndexingConfiguration|SearchIndexingConfigurationBuilder
      */
     private $searchIndexing;
@@ -272,6 +278,17 @@ final class ProjectBuilder implements Builder
     public function getExternalOAuth()
     {
         return $this->externalOAuth instanceof ExternalOAuthBuilder ? $this->externalOAuth->build() : $this->externalOAuth;
+    }
+
+    /**
+     * <p>Settings of an external OpenID Connect identity provider.</p>
+     *
+
+     * @return null|ExternalIdpSettings
+     */
+    public function getExternalIdpSettings()
+    {
+        return $this->externalIdpSettings instanceof ExternalIdpSettingsBuilder ? $this->externalIdpSettings->build() : $this->externalIdpSettings;
     }
 
     /**
@@ -474,6 +491,17 @@ final class ProjectBuilder implements Builder
     }
 
     /**
+     * @param ?ExternalIdpSettings $externalIdpSettings
+     * @return $this
+     */
+    public function withExternalIdpSettings(?ExternalIdpSettings $externalIdpSettings)
+    {
+        $this->externalIdpSettings = $externalIdpSettings;
+
+        return $this;
+    }
+
+    /**
      * @param ?SearchIndexingConfiguration $searchIndexing
      * @return $this
      */
@@ -584,6 +612,17 @@ final class ProjectBuilder implements Builder
     }
 
     /**
+     * @deprecated use withExternalIdpSettings() instead
+     * @return $this
+     */
+    public function withExternalIdpSettingsBuilder(?ExternalIdpSettingsBuilder $externalIdpSettings)
+    {
+        $this->externalIdpSettings = $externalIdpSettings;
+
+        return $this;
+    }
+
+    /**
      * @deprecated use withSearchIndexing() instead
      * @return $this
      */
@@ -643,6 +682,7 @@ final class ProjectBuilder implements Builder
             $this->shoppingLists instanceof ShoppingListsConfigurationBuilder ? $this->shoppingLists->build() : $this->shoppingLists,
             $this->shippingRateInputType instanceof ShippingRateInputTypeBuilder ? $this->shippingRateInputType->build() : $this->shippingRateInputType,
             $this->externalOAuth instanceof ExternalOAuthBuilder ? $this->externalOAuth->build() : $this->externalOAuth,
+            $this->externalIdpSettings instanceof ExternalIdpSettingsBuilder ? $this->externalIdpSettings->build() : $this->externalIdpSettings,
             $this->searchIndexing instanceof SearchIndexingConfigurationBuilder ? $this->searchIndexing->build() : $this->searchIndexing,
             $this->businessUnits instanceof BusinessUnitConfigurationBuilder ? $this->businessUnits->build() : $this->businessUnits,
             $this->inventory instanceof InventoryConfigurationBuilder ? $this->inventory->build() : $this->inventory,

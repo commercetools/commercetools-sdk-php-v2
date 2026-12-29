@@ -37,6 +37,7 @@ interface ProductProjection extends BaseResource
     public const FIELD_MASTER_VARIANT = 'masterVariant';
     public const FIELD_VARIANTS = 'variants';
     public const FIELD_TAX_CATEGORY = 'taxCategory';
+    public const FIELD_TAX_CLASS = 'taxClass';
     public const FIELD_STATE = 'state';
     public const FIELD_REVIEW_RATING_STATISTICS = 'reviewRatingStatistics';
     public const FIELD_PRICE_MODE = 'priceMode';
@@ -208,6 +209,15 @@ interface ProductProjection extends BaseResource
     public function getTaxCategory();
 
     /**
+     * <p>Key of the tax class of the <a href="ctp:api:type:Product">Product</a>, as defined in the <code>classRates</code> of its <code>taxCategory</code>.
+     * Applies to all ProductVariants that do not set their own <code>taxClass</code>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass();
+
+    /**
      * <p><a href="ctp:api:type:State">State</a> of the <a href="ctp:api:type:Product">Product</a>.</p>
      *
 
@@ -339,6 +349,11 @@ interface ProductProjection extends BaseResource
      * @param ?TaxCategoryReference $taxCategory
      */
     public function setTaxCategory(?TaxCategoryReference $taxCategory): void;
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void;
 
     /**
      * @param ?StateReference $state

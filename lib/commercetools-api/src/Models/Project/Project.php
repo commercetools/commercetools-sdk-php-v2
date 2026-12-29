@@ -28,6 +28,7 @@ interface Project extends JsonObject
     public const FIELD_SHOPPING_LISTS = 'shoppingLists';
     public const FIELD_SHIPPING_RATE_INPUT_TYPE = 'shippingRateInputType';
     public const FIELD_EXTERNAL_O_AUTH = 'externalOAuth';
+    public const FIELD_EXTERNAL_IDP_SETTINGS = 'externalIdpSettings';
     public const FIELD_SEARCH_INDEXING = 'searchIndexing';
     public const FIELD_BUSINESS_UNITS = 'businessUnits';
     public const FIELD_INVENTORY = 'inventory';
@@ -139,6 +140,14 @@ interface Project extends JsonObject
     public function getExternalOAuth();
 
     /**
+     * <p>Settings of an external OpenID Connect identity provider.</p>
+     *
+
+     * @return null|ExternalIdpSettings
+     */
+    public function getExternalIdpSettings();
+
+    /**
      * <p>Controls indexing of resources to be provided on high performance read-only search endpoints.</p>
      *
 
@@ -243,6 +252,11 @@ interface Project extends JsonObject
      * @param ?ExternalOAuth $externalOAuth
      */
     public function setExternalOAuth(?ExternalOAuth $externalOAuth): void;
+
+    /**
+     * @param ?ExternalIdpSettings $externalIdpSettings
+     */
+    public function setExternalIdpSettings(?ExternalIdpSettings $externalIdpSettings): void;
 
     /**
      * @param ?SearchIndexingConfiguration $searchIndexing

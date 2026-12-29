@@ -17,6 +17,7 @@ use Commercetools\Base\JsonObject;
 interface VariantData extends JsonObject
 {
     public const FIELD_SKU = 'sku';
+    public const FIELD_TAX_CLASS = 'taxClass';
     public const FIELD_IMAGES = 'images';
     public const FIELD_ATTRIBUTES = 'attributes';
     public const FIELD_ASSETS = 'assets';
@@ -28,6 +29,14 @@ interface VariantData extends JsonObject
      * @return null|string
      */
     public function getSku();
+
+    /**
+     * <p>Key of the tax class of the Variant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass();
 
     /**
      * <p>Images of the Variant.</p>
@@ -57,6 +66,11 @@ interface VariantData extends JsonObject
      * @param ?string $sku
      */
     public function setSku(?string $sku): void;
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void;
 
     /**
      * @param ?ImageCollection $images

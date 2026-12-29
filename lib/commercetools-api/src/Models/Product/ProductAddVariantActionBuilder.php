@@ -55,6 +55,12 @@ final class ProductAddVariantActionBuilder implements Builder
 
     /**
 
+     * @var ?string
+     */
+    private $taxClass;
+
+    /**
+
      * @var ?bool
      */
     private $staged;
@@ -118,6 +124,18 @@ final class ProductAddVariantActionBuilder implements Builder
     public function getAttributes()
     {
         return $this->attributes;
+    }
+
+    /**
+     * <p>Key of the tax class of the Product Variant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     * <p>If the <code>taxCategory</code> of the Product doesn't define the tax class in its <code>classRates</code>, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        return $this->taxClass;
     }
 
     /**
@@ -198,6 +216,17 @@ final class ProductAddVariantActionBuilder implements Builder
     }
 
     /**
+     * @param ?string $taxClass
+     * @return $this
+     */
+    public function withTaxClass(?string $taxClass)
+    {
+        $this->taxClass = $taxClass;
+
+        return $this;
+    }
+
+    /**
      * @param ?bool $staged
      * @return $this
      */
@@ -228,6 +257,7 @@ final class ProductAddVariantActionBuilder implements Builder
             $this->prices,
             $this->images,
             $this->attributes,
+            $this->taxClass,
             $this->staged,
             $this->assets
         );

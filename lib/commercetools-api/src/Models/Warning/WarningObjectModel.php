@@ -8,12 +8,18 @@ declare(strict_types=1);
 
 namespace Commercetools\Api\Models\Warning;
 
+use Commercetools\Api\Models\Agent\AgentCustomFieldsMisconfiguredWarning;
+use Commercetools\Api\Models\Agent\AgentCustomFieldsMisconfiguredWarningModel;
+use Commercetools\Api\Models\Agent\AgentCustomFieldsNotExtractedWarning;
+use Commercetools\Api\Models\Agent\AgentCustomFieldsNotExtractedWarningModel;
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarning;
 use Commercetools\Api\Models\Agent\AgentFileNotProcessedWarningModel;
 use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarning;
 use Commercetools\Api\Models\Agent\AgentProductsNotAvailableWarningModel;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarning;
 use Commercetools\Api\Models\Agent\AgentProductsNotFoundWarningModel;
+use Commercetools\Api\Models\Agent\AgentRequiredCustomFieldsMissingWarning;
+use Commercetools\Api\Models\Agent\AgentRequiredCustomFieldsMissingWarningModel;
 use Commercetools\Base\DateTimeImmutableCollection;
 use Commercetools\Base\JsonObject;
 use Commercetools\Base\JsonObjectModel;
@@ -46,10 +52,13 @@ final class WarningObjectModel extends JsonObjectModel implements WarningObject
        'CannotChangeReservationExpiry' => CannotChangeReservationExpiryWarningModel::class,
        'CannotCreateReservation' => CannotCreateReservationWarningModel::class,
        'CannotUpdateReservation' => CannotUpdateReservationWarningModel::class,
+       'CustomFieldsMisconfigured' => AgentCustomFieldsMisconfiguredWarningModel::class,
+       'CustomFieldsNotExtracted' => AgentCustomFieldsNotExtractedWarningModel::class,
        'FileNotProcessed' => AgentFileNotProcessedWarningModel::class,
        'ImageProcessingOngoing' => ImageProcessingOngoingWarningModel::class,
        'ProductsNotAvailable' => AgentProductsNotAvailableWarningModel::class,
        'ProductsNotFound' => AgentProductsNotFoundWarningModel::class,
+       'RequiredCustomFieldsMissing' => AgentRequiredCustomFieldsMissingWarningModel::class,
        'StoreSettingOngoing' => StoreSettingOngoingWarningModel::class,
     ];
 

@@ -51,6 +51,12 @@ final class PriceBuilder implements Builder
 
      * @var ?string
      */
+    private $taxBasis;
+
+    /**
+
+     * @var ?string
+     */
     private $country;
 
     /**
@@ -132,6 +138,18 @@ final class PriceBuilder implements Builder
     public function getValue()
     {
         return $this->value instanceof TypedMoneyBuilder ? $this->value->build() : $this->value;
+    }
+
+    /**
+     * <p>Whether the money values of this Price include tax. If set, it overrides <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a> applied to a <a href="ctp:api:type:LineItem">LineItem</a> that uses this Price. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>The override applies only to Line Items with the <code>Platform</code> <a href="ctp:api:type:TaxMode">TaxMode</a> and the <code>Platform</code> <a href="ctp:api:type:LineItemPriceMode">LineItemPriceMode</a>. For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxBasis()
+    {
+        return $this->taxBasis;
     }
 
     /**
@@ -263,6 +281,17 @@ final class PriceBuilder implements Builder
     public function withValue(?TypedMoney $value)
     {
         $this->value = $value;
+
+        return $this;
+    }
+
+    /**
+     * @param ?string $taxBasis
+     * @return $this
+     */
+    public function withTaxBasis(?string $taxBasis)
+    {
+        $this->taxBasis = $taxBasis;
 
         return $this;
     }
@@ -438,6 +467,7 @@ final class PriceBuilder implements Builder
             $this->id,
             $this->key,
             $this->value instanceof TypedMoneyBuilder ? $this->value->build() : $this->value,
+            $this->taxBasis,
             $this->country,
             $this->customerGroup instanceof CustomerGroupReferenceBuilder ? $this->customerGroup->build() : $this->customerGroup,
             $this->channel instanceof ChannelReferenceBuilder ? $this->channel->build() : $this->channel,

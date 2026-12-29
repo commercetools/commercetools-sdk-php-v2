@@ -24,6 +24,7 @@ interface ProductVariant extends JsonObject
     public const FIELD_PRICES = 'prices';
     public const FIELD_ATTRIBUTES = 'attributes';
     public const FIELD_PRICE = 'price';
+    public const FIELD_TAX_CLASS = 'taxClass';
     public const FIELD_IMAGES = 'images';
     public const FIELD_ASSETS = 'assets';
     public const FIELD_AVAILABILITY = 'availability';
@@ -82,6 +83,14 @@ interface ProductVariant extends JsonObject
      * @return null|Price
      */
     public function getPrice();
+
+    /**
+     * <p>Key of the tax class of the ProductVariant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxClass();
 
     /**
      * <p>Images of the Product Variant.</p>
@@ -175,6 +184,11 @@ interface ProductVariant extends JsonObject
      * @param ?Price $price
      */
     public function setPrice(?Price $price): void;
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void;
 
     /**
      * @param ?ImageCollection $images

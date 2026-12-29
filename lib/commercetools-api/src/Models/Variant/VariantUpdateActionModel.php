@@ -53,6 +53,7 @@ final class VariantUpdateActionModel extends JsonObjectModel implements VariantU
        'setImages' => VariantSetImagesActionModel::class,
        'setKey' => VariantSetKeyActionModel::class,
        'setSku' => VariantSetSkuActionModel::class,
+       'setTaxClass' => VariantSetTaxClassActionModel::class,
        'unpublish' => VariantUnpublishActionModel::class,
     ];
 

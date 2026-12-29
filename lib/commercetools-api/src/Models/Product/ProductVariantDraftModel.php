@@ -48,6 +48,12 @@ final class ProductVariantDraftModel extends JsonObjectModel implements ProductV
 
     /**
      *
+     * @var ?string
+     */
+    protected $taxClass;
+
+    /**
+     *
      * @var ?ImageCollection
      */
     protected $images;
@@ -67,6 +73,7 @@ final class ProductVariantDraftModel extends JsonObjectModel implements ProductV
         ?string $key = null,
         ?PriceDraftCollection $prices = null,
         ?AttributeCollection $attributes = null,
+        ?string $taxClass = null,
         ?ImageCollection $images = null,
         ?AssetDraftCollection $assets = null
     ) {
@@ -74,6 +81,7 @@ final class ProductVariantDraftModel extends JsonObjectModel implements ProductV
         $this->key = $key;
         $this->prices = $prices;
         $this->attributes = $attributes;
+        $this->taxClass = $taxClass;
         $this->images = $images;
         $this->assets = $assets;
     }
@@ -160,6 +168,27 @@ final class ProductVariantDraftModel extends JsonObjectModel implements ProductV
     }
 
     /**
+     * <p>Key of the tax class of the ProductVariant, as defined in the <code>classRates</code> of the <code>taxCategory</code> of the Product. Overrides the <code>taxClass</code> of the Product.</p>
+     * <p>The Product must have a <code>taxCategory</code> that defines the tax class in its <code>classRates</code>; otherwise, an <a href="ctp:api:type:InvalidOperationError">InvalidOperation</a> error is returned.</p>
+     *
+     *
+     * @return null|string
+     */
+    public function getTaxClass()
+    {
+        if (is_null($this->taxClass)) {
+            /** @psalm-var ?string $data */
+            $data = $this->raw(self::FIELD_TAX_CLASS);
+            if (is_null($data)) {
+                return null;
+            }
+            $this->taxClass = (string) $data;
+        }
+
+        return $this->taxClass;
+    }
+
+    /**
      * <p>Images for the Product Variant.</p>
      *
      *
@@ -230,6 +259,14 @@ final class ProductVariantDraftModel extends JsonObjectModel implements ProductV
     public function setAttributes(?AttributeCollection $attributes): void
     {
         $this->attributes = $attributes;
+    }
+
+    /**
+     * @param ?string $taxClass
+     */
+    public function setTaxClass(?string $taxClass): void
+    {
+        $this->taxClass = $taxClass;
     }
 
     /**

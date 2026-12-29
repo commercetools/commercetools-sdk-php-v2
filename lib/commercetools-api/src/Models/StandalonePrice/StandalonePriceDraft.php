@@ -24,6 +24,7 @@ interface StandalonePriceDraft extends JsonObject
     public const FIELD_KEY = 'key';
     public const FIELD_SKU = 'sku';
     public const FIELD_VALUE = 'value';
+    public const FIELD_TAX_BASIS = 'taxBasis';
     public const FIELD_COUNTRY = 'country';
     public const FIELD_CUSTOMER_GROUP = 'customerGroup';
     public const FIELD_CHANNEL = 'channel';
@@ -62,6 +63,15 @@ interface StandalonePriceDraft extends JsonObject
      * @return null|Money
      */
     public function getValue();
+
+    /**
+     * <p>Sets whether the money values of this Price include tax, independently of <code>includedInPrice</code> of the <a href="ctp:api:type:TaxRate">TaxRate</a>. If not set, <code>includedInPrice</code> of the TaxRate applies.</p>
+     * <p>For more information, see <a href="/api/carts-orders-apis-overview#tax-basis-of-prices">Tax basis of Prices</a>.</p>
+     *
+
+     * @return null|string
+     */
+    public function getTaxBasis();
 
     /**
      * <p>Sets the country for which this Price is valid.</p>
@@ -167,6 +177,11 @@ interface StandalonePriceDraft extends JsonObject
      * @param ?Money $value
      */
     public function setValue(?Money $value): void;
+
+    /**
+     * @param ?string $taxBasis
+     */
+    public function setTaxBasis(?string $taxBasis): void;
 
     /**
      * @param ?string $country

@@ -205,7 +205,7 @@ final class QuoteRenegotiationRequestedMessageBuilder implements Builder
     }
 
     /**
-     * <p>Message from the <a href="/api/quotes-overview#buyer">Buyer</a> regarding the Quote renegotiation request.</p>
+     * <p>Message from the <a href="/commerce/quotes-overview#buyer">Buyer</a> regarding the Quote renegotiation request.</p>
      *
 
      * @return null|string

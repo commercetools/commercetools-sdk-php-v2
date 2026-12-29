@@ -102,6 +102,12 @@ final class ProjectModel extends JsonObjectModel implements Project
 
     /**
      *
+     * @var ?ExternalIdpSettings
+     */
+    protected $externalIdpSettings;
+
+    /**
+     *
      * @var ?SearchIndexingConfiguration
      */
     protected $searchIndexing;
@@ -148,6 +154,7 @@ final class ProjectModel extends JsonObjectModel implements Project
         ?ShoppingListsConfiguration $shoppingLists = null,
         ?ShippingRateInputType $shippingRateInputType = null,
         ?ExternalOAuth $externalOAuth = null,
+        ?ExternalIdpSettings $externalIdpSettings = null,
         ?SearchIndexingConfiguration $searchIndexing = null,
         ?BusinessUnitConfiguration $businessUnits = null,
         ?InventoryConfiguration $inventory = null,
@@ -167,6 +174,7 @@ final class ProjectModel extends JsonObjectModel implements Project
         $this->shoppingLists = $shoppingLists;
         $this->shippingRateInputType = $shippingRateInputType;
         $this->externalOAuth = $externalOAuth;
+        $this->externalIdpSettings = $externalIdpSettings;
         $this->searchIndexing = $searchIndexing;
         $this->businessUnits = $businessUnits;
         $this->inventory = $inventory;
@@ -444,6 +452,27 @@ final class ProjectModel extends JsonObjectModel implements Project
     }
 
     /**
+     * <p>Settings of an external OpenID Connect identity provider.</p>
+     *
+     *
+     * @return null|ExternalIdpSettings
+     */
+    public function getExternalIdpSettings()
+    {
+        if (is_null($this->externalIdpSettings)) {
+            /** @psalm-var stdClass|array<string, mixed>|null $data */
+            $data = $this->raw(self::FIELD_EXTERNAL_IDP_SETTINGS);
+            if (is_null($data)) {
+                return null;
+            }
+
+            $this->externalIdpSettings = ExternalIdpSettingsModel::of($data);
+        }
+
+        return $this->externalIdpSettings;
+    }
+
+    /**
      * <p>Controls indexing of resources to be provided on high performance read-only search endpoints.</p>
      *
      *
@@ -651,6 +680,14 @@ final class ProjectModel extends JsonObjectModel implements Project
     public function setExternalOAuth(?ExternalOAuth $externalOAuth): void
     {
         $this->externalOAuth = $externalOAuth;
+    }
+
+    /**
+     * @param ?ExternalIdpSettings $externalIdpSettings
+     */
+    public function setExternalIdpSettings(?ExternalIdpSettings $externalIdpSettings): void
+    {
+        $this->externalIdpSettings = $externalIdpSettings;
     }
 
     /**
